@@ -7,6 +7,7 @@ test("a keeper makes an account, signs out and signs back in", async ({ page }) 
   await page.goto("/");
   await page.getByRole("link", { name: "sign in" }).click();
   await page.getByRole("link", { name: "make an account" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("make an account");
   await page.getByLabel("keeper name").fill("mossandmud");
   await page.getByLabel("email").fill(email);
   await page.getByLabel("password").fill(password);
@@ -24,6 +25,7 @@ test("a keeper makes an account, signs out and signs back in", async ({ page }) 
   await expect(page.getByLabel("email")).toHaveAccessibleDescription("that email already has an account. sign in instead.");
 
   await page.getByRole("banner").getByRole("link", { name: "sign in" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("sign in");
   await page.getByLabel("email").fill(email);
   await page.getByLabel("password").fill("not the password at all");
   await page.getByRole("button", { name: "sign in" }).click();
