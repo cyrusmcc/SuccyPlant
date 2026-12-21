@@ -1,56 +1,7 @@
-HELP.md
-target/
-!.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
-
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-
-### IntelliJ IDEA ###
-.idea
-*.iws
-*.iml
-*.ipr
-
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
-
-### VS Code ###
-.vscode/
-
-## Application ##
-src/main/resources/application.properties
-
-### Vue ###
-# gitignore template for Vue.js projects
-#
-# Recommended template: Node.gitignore
-docs/_book
-test/
-
-### Vuejs ###
-# Recommended template: Node.gitignore
 node_modules/
-dist/
-npm-debug.log
-yarn-error.log
-
-### User Generated ###
-uploads/blogs/blogImg/**
-uploads/blogs/blogText/**
-uploads/profilePictures/**
-*.jpg
+build/
+.react-router/
+.env
+.env.local
+playwright-report/
+test-results/
