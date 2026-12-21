@@ -21,6 +21,12 @@ Current LTS line, matching the owner's other projects.
 Loading from Google Fonts sends every visitor's IP address to Google, which has been ruled a GDPR
 breach in Germany. The fonts ship in the bundle instead.
 
+### Better Auth for accounts, with its telemetry off
+Self-hosted, stores everything in our own Postgres through the Drizzle adapter, and needs no
+third-party service. Its anonymous usage telemetry is switched off; nothing about keepers leaves the
+server. Email verification and password reset are not on yet: both need a mail provider, which is
+still to be chosen.
+
 ### Realms at paths, not subdomains
 One cookie and one deploy, and a keeper moving between realms stays signed in without cross-domain
 session work.

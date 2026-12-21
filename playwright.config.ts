@@ -23,7 +23,7 @@ export default defineConfig({
   ],
   webServer: {
     command: "npm run build && npx tsx scripts/migrate.ts && npx tsx scripts/seed.ts && npm start",
-    env: { DATABASE_URL: testDatabase, PORT: String(port) },
+    env: { DATABASE_URL: testDatabase, PORT: String(port), BETTER_AUTH_URL: `http://localhost:${port}` },
     url: `http://localhost:${port}/healthz`,
     reuseExistingServer: false,
     timeout: 120_000,

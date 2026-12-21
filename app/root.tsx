@@ -1,12 +1,17 @@
-import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration, useRouteLoaderData } from "react-router";
 import type { Route } from "./+types/root";
 import "./app.css";
+import { currentKeeper } from "./auth/auth.server";
 import { SiteHeader } from "./ui/SiteHeader";
 
 export const meta: Route.MetaFunction = () => [
   { title: "succy" },
   { name: "description", content: "keep track of what you keep: shrimp, fish, plants and reptiles." },
 ];
+
+export async function loader({ request }: Route.LoaderArgs) {
+  return { keeper: await currentKeeper(request) };
+}
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -18,7 +23,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body className="min-h-dvh">
-        <SiteHeader />
+        <SiteHeader keeper={useRouteLoaderData<typeof loader>("root")?.keeper ?? null} />
         {children}
         <ScrollRestoration />
         <Scripts />

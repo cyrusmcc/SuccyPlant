@@ -1,7 +1,8 @@
-import { NavLink } from "react-router";
+import { Form, NavLink } from "react-router";
 import { realms } from "~/realms/realms";
+import { TextLink } from "./TextLink";
 
-export function SiteHeader() {
+export function SiteHeader({ keeper }: { keeper: { name: string } | null }) {
   return (
     <header className="border-b border-hairline bg-card">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-2 px-6 py-3">
@@ -20,6 +21,20 @@ export function SiteHeader() {
             </NavLink>
           ))}
         </nav>
+        <div className="ml-auto flex items-center gap-4 text-sm">
+          {keeper ? (
+            <>
+              <span>hi {keeper.name}</span>
+              <Form method="post" action="/sign-out">
+                <button type="submit" className="underline decoration-hairline decoration-2 underline-offset-4">
+                  sign out
+                </button>
+              </Form>
+            </>
+          ) : (
+            <TextLink to="/sign-in">sign in</TextLink>
+          )}
+        </div>
       </div>
     </header>
   );

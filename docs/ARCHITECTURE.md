@@ -14,6 +14,8 @@ Grouped by feature, not by kind.
 | `app/care/` | care resolution: inheriting values down group, species and variant (DESIGN.md §4.1) |
 | `app/catalogue/` | the catalogue tables: care groups, taxa, variants, grades, lineage, hobby names, tankmates |
 | `app/db/` | the Postgres pool (`client.server.ts`) and the migrated test database helper (`testing.ts`) |
+| `app/auth/` | accounts: Better Auth setup (`auth.server.ts`), its tables, form schemas and cookie handling |
+| `app/env.server.ts` | `requireEnv`, the one way server code reads a required setting |
 | `app/ui/` | shared components |
 | `app/theme.css` | every colour, font, radius and shadow, as Tailwind 4 `@theme` tokens |
 | `public/doodles/` | the original pot doodles |
@@ -30,7 +32,8 @@ from the loader's data. `/healthz` answers `ok` for the deploy's health check.
 Every realm page sits under `app/routes/realm/layout.tsx`, which turns an unknown realm into a 404
 and sets `data-realm` so the accent follows. Under it: the realm home, `care/:group`, `tankmates`,
 `:species` and `:species/:variant`. Static segments win over `:species`, so no species slug may be
-`care` or `tankmates`.
+`care` or `tankmates`, and no realm slug may be `healthz`, `api`, `sign-in`, `sign-up` or
+`sign-out`.
 
 Queries live in `app/catalogue/queries.server.ts`. Anything a component also needs, such as building
 care layers from rows (`layers.ts`) or wording tankmate questions (`tankmates.ts`), stays outside
@@ -59,3 +62,11 @@ shrimp.
 
 The seed is checked by `seed/validate.ts` before it loads, so a care value off its realm's scale or
 a parent that doesn't exist fails the unit tests, not the deploy.
+
+## Accounts
+
+Better Auth, email and password, sessions in a cookie. `getAuth()` builds it on first use from
+`BETTER_AUTH_SECRET` and `BETTER_AUTH_URL`, on the same pool as everything else. Its own endpoints
+answer under `/api/auth/*`; the site's forms don't call them over HTTP but through `auth.api` in
+their actions, then pass its `Set-Cookie` headers on with the redirect (`session.server.ts`). The
+root loader reads the session for every page so the header can greet the keeper.

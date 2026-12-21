@@ -1,8 +1,10 @@
 import { drizzle } from "drizzle-orm/node-postgres";
 import pg from "pg";
+import * as auth from "~/auth/schema";
+import { requireEnv } from "~/env.server";
 import * as catalogue from "~/catalogue/schema";
 
-export const schema = { ...catalogue };
+export const schema = { ...catalogue, ...auth };
 
 export function createDb(connectionString: string) {
   const pool = new pg.Pool({ connectionString });
@@ -11,11 +13,6 @@ export function createDb(connectionString: string) {
 
 export type Db = ReturnType<typeof createDb>["db"];
 
-function requireEnv(name: string): string {
-  const value = process.env[name];
-  if (!value) throw new Error(`${name} is not set; see .env.example`);
-  return value;
-}
 
 let shared: Db | undefined;
 

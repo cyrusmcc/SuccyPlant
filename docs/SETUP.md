@@ -23,7 +23,8 @@ createdb --owner succy succy
 createdb --owner succy succy_test
 ```
 
-Then set `DATABASE_URL` and `TEST_DATABASE_URL` in `.env.local` (see `.env.example`). The app,
+Then set `DATABASE_URL` and `TEST_DATABASE_URL` in `.env.local` (see `.env.example`), and give
+`BETTER_AUTH_SECRET` a long random value (`openssl rand -base64 32`). The app,
 the scripts and Vitest all read that file; it is gitignored.
 
 ## Checks
