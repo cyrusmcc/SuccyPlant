@@ -1,14 +1,11 @@
 // DESIGN.md §4, §5 and §6: care groups, the taxonomic tree, variants, hobby names and tankmates.
 import { sql } from "drizzle-orm";
 import { type AnyPgColumn, check, integer, jsonb, pgEnum, pgTable, primaryKey, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
-import type { CareValues } from "~/care/resolve";
+import type { CareSources, CareValues } from "~/care/resolve";
 
 export const realmEnum = pgEnum("realm", ["shrimp", "fish", "plants", "reptiles"]);
 export const rankEnum = pgEnum("rank", ["genus", "species"]);
 export const tankmateVerdictEnum = pgEnum("tankmate_verdict", ["safe", "adults_only", "eats"]);
-
-/** Field key to citation. A care value whose key is missing here is shown as needing a source. */
-export type CareSources = Partial<Record<string, string>>;
 
 const care = {
   care: jsonb("care").$type<CareValues>().notNull().default({}),

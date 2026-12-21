@@ -1,5 +1,4 @@
-import { validateCareValues, type CareValues } from "~/care/resolve";
-import type { CareSources } from "~/catalogue/schema";
+import { validateCareValues, type CareSources, type CareValues } from "~/care/resolve";
 import { getRealm, realms } from "~/realms/realms";
 import type { SeedCatalogue } from "./types";
 

@@ -1,5 +1,4 @@
-import type { CareSources } from "~/catalogue/schema";
-import type { CareValues, ChoiceValue, RangeValue } from "~/care/resolve";
+import type { CareSources, CareValues, ChoiceValue, RangeValue } from "~/care/resolve";
 import type { RealmSlug } from "~/realms/schema";
 
 export type SeedCareGroup = {

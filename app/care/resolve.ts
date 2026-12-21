@@ -5,6 +5,8 @@ export type RangeValue = { kind: "range"; min: number; max: number };
 export type ChoiceValue = { kind: "choice"; value: string };
 export type CareValue = RangeValue | ChoiceValue;
 export type CareValues = Partial<Record<string, CareValue>>;
+/** Field key to citation. A value whose key is missing has no source yet. */
+export type CareSources = Partial<Record<string, string>>;
 
 export type CareLevel = "group" | "species" | "variant";
 
@@ -12,6 +14,7 @@ export type CareLayer = {
   level: CareLevel;
   name: string;
   values: CareValues;
+  sources?: CareSources;
 };
 
 export type ResolvedCare = {
@@ -19,6 +22,7 @@ export type ResolvedCare = {
   value: CareValue | undefined;
   setBy: CareLayer | undefined;
   replaced: CareValue | undefined;
+  source: string | undefined;
 };
 
 export function sameValue(a: CareValue, b: CareValue): boolean {
@@ -41,7 +45,7 @@ export function resolveCare(fields: readonly CareField[], layers: readonly CareL
       value = next;
       setBy = layer;
     }
-    return { field, value, setBy, replaced };
+    return { field, value, setBy, replaced, source: setBy?.sources?.[field.key] };
   });
 }
 

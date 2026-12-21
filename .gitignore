@@ -5,3 +5,4 @@ build/
 .env.local
 playwright-report/
 test-results/
+Claude outputs/

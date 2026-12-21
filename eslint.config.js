@@ -16,6 +16,11 @@ export default tseslint.config(
     rules: {
       ...reactHooks.configs.recommended.rules,
       "@typescript-eslint/restrict-template-expressions": ["error", { allowNumber: true }],
+      // React Router answers a loader with a status by throwing data(); nothing else non-Error may be thrown.
+      "@typescript-eslint/only-throw-error": [
+        "error",
+        { allow: [{ from: "package", package: "react-router", name: "DataWithResponseInit" }] },
+      ],
       "no-restricted-syntax": [
         "error",
         { selector: "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]", message: "Colours come from app/theme.css tokens." },

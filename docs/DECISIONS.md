@@ -39,9 +39,16 @@ The owner develops in a Firefox-based browser, and Chromium-only testing missed 
 projects. Where a container has no Playwright build of Chromium, `PW_CHROMIUM_EXECUTABLE` points at a
 system one; it changes the binary, not what is tested.
 
-### End-to-end tests run against the built server
-`playwright.config.ts` builds and starts the production server, because the dev server passing is
-not evidence of what ships.
+### End-to-end tests run against the built server and the test database
+`playwright.config.ts` builds the production server, migrates and seeds the database named by
+`TEST_DATABASE_URL`, and starts the server on it, because the dev server passing is not evidence of
+what ships. The browser tests and the Vitest database tests share that database; `verify` runs them
+one after the other, never at once.
+
+### `only-throw-error` allows React Router's `data()`
+A loader answers with a status, such as a 404, by throwing `data(null, { status })`. That is the
+framework's contract, not a shortcut, so the rule allows exactly that type from `react-router` and
+still rejects every other non-Error throw.
 
 ## Data
 

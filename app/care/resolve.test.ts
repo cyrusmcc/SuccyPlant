@@ -84,3 +84,12 @@ describe("formatting", () => {
     expect(scalePosition(ph, 12)).toBe(1);
   });
 });
+
+describe("sources", () => {
+  it("reports the citation of the layer that set each value", () => {
+    const cited: CareLayer = { ...group, sources: { ph: "a keeper's survey" } };
+    const resolved = resolveCare(fields, [cited, { level: "variant", name: "crystal red", values: {} }]);
+    expect(resolved.find((r) => r.field.key === "ph")?.source).toBe("a keeper's survey");
+    expect(resolved.find((r) => r.field.key === "tds")?.source).toBeUndefined();
+  });
+});

@@ -29,7 +29,8 @@ the scripts and Vitest all read that file; it is gitignored.
 ## Checks
 
 `npm run verify` runs the type check, lint, unit tests and the Playwright suite in Chromium and
-Firefox. The Playwright suite builds the app and starts the built server on port 5275 itself.
+Firefox. The Playwright suite builds the app, migrates and seeds `TEST_DATABASE_URL`, and starts the
+built server on port 5275 itself. Both test suites wipe that database's catalogue.
 
 If Playwright can't download its browsers (a locked-down container), set
 `PW_CHROMIUM_EXECUTABLE` to a local Chromium and run `npx playwright test --project chromium`. That

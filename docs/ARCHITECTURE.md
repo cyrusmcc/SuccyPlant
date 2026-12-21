@@ -25,7 +25,17 @@ Grouped by feature, not by kind.
 ## Request flow
 
 A route's `loader` reads data on the server and its `action` handles form posts; components render
-from `useLoaderData`. `/healthz` answers `ok` for the deploy's health check.
+from the loader's data. `/healthz` answers `ok` for the deploy's health check.
+
+Every realm page sits under `app/routes/realm/layout.tsx`, which turns an unknown realm into a 404
+and sets `data-realm` so the accent follows. Under it: the realm home, `care/:group`, `tankmates`,
+`:species` and `:species/:variant`. Static segments win over `:species`, so no species slug may be
+`care` or `tankmates`.
+
+Queries live in `app/catalogue/queries.server.ts`. Anything a component also needs, such as building
+care layers from rows (`layers.ts`) or wording tankmate questions (`tankmates.ts`), stays outside
+`.server` files, because React Router refuses a build where a component reaches server-only code.
+A loader that finds nothing throws `notFound()` from `app/realms/params.ts`.
 
 ## Realms
 
