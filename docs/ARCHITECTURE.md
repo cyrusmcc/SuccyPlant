@@ -23,6 +23,7 @@ Grouped by feature, not by kind.
 | `seed/` | the starting catalogue for all four realms, its checks, and the loader |
 | `scripts/` | `migrate.ts` and `seed.ts`, run through `npm run db:migrate` and `npm run db:seed` |
 | `e2e/` | Playwright specs |
+| `Dockerfile`, `.github/workflows/` | the production image and the CI that verifies and builds it |
 
 ## Request flow
 

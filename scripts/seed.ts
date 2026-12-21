@@ -1,3 +1,5 @@
+import { sql } from "drizzle-orm";
+import { taxa } from "~/catalogue/schema";
 import { createDb } from "~/db/client.server";
 import { requireEnv } from "~/env.server";
 import { catalogue } from "../seed/catalogue";
@@ -9,6 +11,10 @@ if (process.env["NODE_ENV"] === "production" && !process.argv.includes("--first-
 }
 
 const { db, pool } = createDb(url);
+if (process.argv.includes("--first-deploy")) {
+  const [row] = await db.select({ n: sql<number>`count(*)::int` }).from(taxa);
+  if ((row?.n ?? 0) > 0) throw new Error("the catalogue already has taxa; a first-deploy seed would replace keepers' work");
+}
 await loadCatalogue(db, catalogue);
 await pool.end();
 console.log(`seeded ${catalogue.taxa.length} taxa and ${catalogue.careGroups.length} care groups`);

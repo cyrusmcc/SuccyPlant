@@ -31,6 +31,13 @@ still to be chosen.
 One cookie and one deploy, and a keeper moving between realms stays signed in without cross-domain
 session work.
 
+### One Docker image, migrations on start
+Coolify builds the `Dockerfile`. The container applies pending migrations before it serves, so a
+deploy can never run new code on an old schema. Migrations and the first-deploy seed run from their
+TypeScript source through `tsx`, which is why `tsx` is a runtime dependency and the image carries
+`app/`, `seed/`, `scripts/` and `drizzle/`; compiling them separately would mean a second build for
+two scripts.
+
 ## Testing
 
 ### Database tests use a real Postgres named by `TEST_DATABASE_URL`, not Testcontainers
