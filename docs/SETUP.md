@@ -6,8 +6,25 @@
 nvm use                 # Node 24
 npm install
 npx playwright install chromium firefox
+cp .env.example .env.local
+npm run db:migrate
+npm run db:seed
 npm run dev             # http://localhost:5274
 ```
+
+## Postgres
+
+Any Postgres 16 or newer. Create a role and two databases, one for development and one the tests
+are free to wipe:
+
+```
+createuser --login --pwprompt succy
+createdb --owner succy succy
+createdb --owner succy succy_test
+```
+
+Then set `DATABASE_URL` and `TEST_DATABASE_URL` in `.env.local` (see `.env.example`). The app,
+the scripts and Vitest all read that file; it is gitignored.
 
 ## Checks
 

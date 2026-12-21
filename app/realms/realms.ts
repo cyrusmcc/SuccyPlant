@@ -44,6 +44,7 @@ const definitions = [
         label: "light",
         options: [
           { value: "low", label: "copes with low light" },
+          { value: "shade", label: "indirect, copes with some shade" },
           { value: "indirect", label: "bright, indirect" },
           { value: "partial_sun", label: "bright, some direct sun" },
           { value: "full_sun", label: "full sun" },
@@ -66,6 +67,26 @@ const definitions = [
         options: [
           { value: "safe", label: "not known to be toxic to pets" },
           { value: "toxic", label: "toxic to pets" },
+        ],
+      },
+      {
+        kind: "choice",
+        key: "size",
+        label: "size indoors",
+        options: [
+          { value: "small", label: "small, under about 60 cm" },
+          { value: "medium", label: "medium, about 60 cm to 1.5 m" },
+          { value: "large", label: "large, over 1.5 m" },
+        ],
+      },
+      {
+        kind: "choice",
+        key: "difficulty",
+        label: "difficulty",
+        options: [
+          { value: "easy", label: "easy" },
+          { value: "moderate", label: "moderate" },
+          { value: "advanced", label: "advanced" },
         ],
       },
     ],

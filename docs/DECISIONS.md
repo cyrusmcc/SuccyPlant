@@ -27,6 +27,13 @@ session work.
 
 ## Testing
 
+### Database tests use a real Postgres named by `TEST_DATABASE_URL`, not Testcontainers
+The plan named Testcontainers. Docker isn't always available where the code is worked on, and a
+Postgres URL works the same against a local server, a CI service container or anything else. The
+database tests run one file at a time against that database and wipe the catalogue tables, so the
+URL must never point at real data. With the URL unset they skip locally; in CI they fail instead,
+since a skipped suite proves nothing.
+
 ### Playwright runs Chromium and Firefox
 The owner develops in a Firefox-based browser, and Chromium-only testing missed real bugs on other
 projects. Where a container has no Playwright build of Chromium, `PW_CHROMIUM_EXECUTABLE` points at a
@@ -35,3 +42,12 @@ system one; it changes the binary, not what is tested.
 ### End-to-end tests run against the built server
 `playwright.config.ts` builds and starts the production server, because the dev server passing is
 not evidence of what ships.
+
+## Data
+
+### The 2021 plant profiles were carried over with three fixes
+All 50 profiles moved into `seed/data/plants-2021.json`, with their codes mapped onto the plants
+realm's fields (size and difficulty became care fields so nothing was dropped). The dragon tree's
+summary described a different plant and was rewritten; an outdated, offensive common name became
+"inch plant"; "peace lilly" was corrected. The remaining summaries are Wikipedia text and carry that
+attribution in `summary_source`, which CC BY-SA requires us to show.
