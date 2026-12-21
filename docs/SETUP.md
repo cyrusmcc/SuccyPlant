@@ -45,18 +45,24 @@ against its own Postgres, seeds it and fetches `/healthz` and `/shrimp`.
 
 ## Deploying on Coolify
 
-The site ships as the `Dockerfile` image: a Node 24 server on port 3000 that applies pending
-migrations every time it starts, then serves. Its health check is `/healthz`.
+Live at https://succy.icdtea.com. The site ships as the `Dockerfile` image: a Node 24 server on
+port 3000 that applies pending migrations every time it starts, then serves.
 
-1. In Coolify, add a **PostgreSQL 16** database resource. Note its internal connection URL.
-2. Add an **application** from this repository, build pack **Dockerfile**, port **3000**.
-3. Set its environment variables:
-   - `DATABASE_URL`: the database's internal URL
-   - `BETTER_AUTH_SECRET`: `openssl rand -base64 32`, generated once and kept
-   - `BETTER_AUTH_URL`: `https://succy.icdtea.com`
-4. Domain: `https://succy.icdtea.com`. Point a DNS `A` record for `succy.icdtea.com` at the Hetzner
-   server; Coolify issues the certificate.
-5. Deploy. Once it is up, seed the catalogue once, from the application's terminal in Coolify:
-   `node_modules/.bin/tsx scripts/seed.ts --first-deploy`. It refuses if the catalogue already has
-   anything in it.
-6. Turn on Coolify's scheduled backups for the database before anyone signs up.
+How it is set up:
+
+- **Database:** its own login and database in the shared private Postgres 17 (`shared-postgres`,
+  Coolify project `shared`), never a database shared with another app. Backups run daily at 03:00
+  UTC, keep 14, and are stored locally only.
+- **Application:** repository `cyrusmcc/SuccyPlant`, spelled with that casing because Coolify's
+  push webhooks match on it. Build pack Dockerfile, port 3000, auto-deploy on push. It follows
+  `claude/project-thread-plsrjt`; when that branch merges, switch the app's branch to `main` or it
+  keeps deploying the old one.
+- **Health check:** `/healthz` on host `127.0.0.1`. Docker containers have no IPv6 by default, and
+  on Alpine `localhost` resolves to `::1` first, so a probe of `localhost` finds nothing listening.
+- **Environment:** `DATABASE_URL`, `BETTER_AUTH_SECRET` (generated once with
+  `openssl rand -base64 32` and kept), `BETTER_AUTH_URL=https://succy.icdtea.com`.
+- **DNS:** a wildcard `*.icdtea.com` record already points at the server; Coolify issues the
+  certificate.
+- **Catalogue:** seeded once on the first deploy, from the app's terminal:
+  `node_modules/.bin/tsx scripts/seed.ts --first-deploy`. It refuses if the catalogue already has
+  anything in it, so running it again is harmless.
