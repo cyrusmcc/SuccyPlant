@@ -15,6 +15,9 @@ enclosure, and a family tree for every line you breed.
   breeding keeps them (§3).
 - **Keepers write it, carefully.** Edits are reviewed and every value has a source or says it needs
   one (§7).
+- **Every page leads somewhere.** succy is an encyclopedia you fall into: each page hands you the
+  next one, through its relatives, look-alikes, tankmates and shared genes, and nothing is a dead
+  end (§11). The dive is what brings keepers in; their collection is what keeps them.
 - **Room for photos.** Keepers' photos are the most alive thing on the site and get space on every
   page that can use them.
 
@@ -90,6 +93,21 @@ Keepers' names (crystal red, "snake plant", trade names) are separate from scien
 name can point at a species or a variant, several names can point at one thing, and search finds
 either.
 
+### 5.4 Genus and family pages ⚑ WIP
+Every level of the tree above species has a page: what is in it, with photos, a short summary, and
+the way up and down the tree.
+
+### 5.5 Genes and traits ⚑ WIP
+A gene (piebald, mack snow) or a selected trait bred up over generations (tangerine) has a page of
+its own: how it is inherited (recessive, co-dominant, dominant, or polygenic), what it looks like
+alone, its super form where there is one, known health problems stated plainly with a source, and
+every variant that carries it.
+
+### 5.6 Morph combinations ⚑ WIP
+A combination is a variant made of named genes. Its page lists those genes and links to each, so a
+reader can climb from any combination to its parts and down to everything else built from them. A
+morph calculator stays later (§8.2); this is the data it would run on.
+
 ## 6. Tankmates
 A tankmate entry pairs two species and says one of: **safe**, **safe with adults only**, or **eats
 them**, with a source. The shrimp realm's "which fish are safe with shrimp?" guide is built from these
@@ -104,8 +122,9 @@ and how trust is earned, is open.
 ## 8. Launch scope
 
 ### 8.1 At launch
-All four realms; care guides with inheritance; species and variant pages; hobby names and search;
-the tankmate guide; collections with journals, photos, QR labels, offline quick log, reminders and
+All four realms; care guides with inheritance; species and variant pages; genus, gene and
+combination pages; hobby names and search; the tankmate guide; exploring (§11); favourites and
+lists (§12); the open-data catalogue for all four realms (§13); collections with journals, photos, QR labels, offline quick log, reminders and
 CSV import; keeper tips; reviewed edits; a public read API and exports of your own data.
 
 ### 8.2 Not at launch
@@ -121,9 +140,50 @@ reading test strips from a photo, and an MCP server for assistants come later.
 | 2026-12 | `succy.icdtea.com`, realms at paths | owner's domain; one cookie, one deploy |
 | 2026-12 | Field guide look | chosen from three directions; keeps the original pastel, hand-lettered charm |
 | 2026-12 | Keeper tips instead of comment threads; no blog; no breeder flag at launch | moderation load for one maintainer, and none of them serve the core loop |
+| 2026-12-22 | succy is an encyclopedia you fall into, built before collections: §11 to §13 and §5.4 to §5.6 | owner's direction: the dive brings keepers in and collections keep them; 102 pages give nothing to fall into |
 
 ## 10. Open questions
 - Collection fields per realm, reminder kinds and the CSV import format (§3).
 - Who reviews edits and how trust is earned (§7).
 - Photo storage, sizes and moderation.
 - Which sources count for a care value.
+
+## 11. Exploring ⚑ WIP
+The pull of an encyclopedia, built from the data so it grows with the catalogue.
+
+- **See also.** Every page ends in a shelf of short rows, one per kind of relation (family tree,
+  look-alikes, genus siblings, shared genes, tankmates, same care), photos first.
+- **Links in the text.** Names in summaries link to their pages from the hobby-name table, without
+  writers having to link them.
+- **What links here.** Every page lists the pages that point at it.
+- **Indexes.** A to Z per realm, every gene, every line, newest pages.
+- **The trail.** A strip under the header shows the last pages the reader came through. It lives
+  in the browser for the visit only; nothing is stored or sent.
+- **Random page,** scoped to the realm the reader is in.
+- **Keep going.** The foot of every page offers one unseen page a hop or two away.
+- **Realm ring.** A webring row at the foot of each realm, the one way realms point at each other
+  besides links between things that share a tank.
+
+Realms still never mix on one page (§2.3); crossing between them is always a link out.
+
+## 12. Favourites and lists ⚑ WIP
+A signed-in keeper can heart any page and sort favourites into named lists, which may mix realms. A
+favourite can carry a private one-line note. Lists are private by default; a shared list gets its
+own page and is shown on the pages of what it holds. Each page shows how many keepers have it in a
+list. There are no likes on lists and no follower counts. Favourites are separate from "i keep
+these", which belongs to the collection (§3).
+
+## 13. Where pages come from ⚑ WIP
+Pages are filled in layers, each credited where it shows:
+
+| layer | source | licence |
+|---|---|---|
+| taxonomy and synonyms | GBIF Backbone Taxonomy | CC BY 4.0 |
+| common names, links to articles and photos | Wikidata | CC0 |
+| a short intro | Wikipedia | CC BY-SA |
+| a first photo | Wikimedia Commons | per photo, with its credit line |
+| care, variants, grades, genes, tankmates | keepers and succy | succy's own |
+
+Only groups the hobby keeps are imported, listed per realm, by a script run on the server, never a
+call per page view. A page with no care written yet says so and invites a keeper to start it. Gene
+and morph content is written, never copied from other morph sites.
