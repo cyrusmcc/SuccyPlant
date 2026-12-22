@@ -51,6 +51,17 @@ container after migrating. A few hundred pages rebuild in well under a second, a
 that is only ever rebuilt can't drift. When pages start being edited on the site, the edit's action
 will rebuild it the same way until that is measurably too slow.
 
+### Imported species need an English Wikipedia article
+A hobby genus can hold hundreds of species that only taxonomists know (Ficus has over 800). Having
+an article is a plain, checkable sign that people keep or talk about a species, and it is also
+where the intro comes from, so a kept species never arrives without one. The list of genera in
+`opendata/groups.ts` is the other half of the filter.
+
+### Photos are linked from Commons, not copied
+Each imported photo is shown from Commons' own thumbnail with its author, licence and a link back,
+which is what the licences ask. Copying files in would mean storage and keeping credits in step
+with Commons, for no gain until keepers upload photos of their own.
+
 ## Testing
 
 ### Database tests use a real Postgres named by `TEST_DATABASE_URL`, not Testcontainers

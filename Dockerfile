@@ -14,11 +14,12 @@ ENV NODE_ENV=production PORT=3000
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 COPY --from=build /app/build ./build
-# Migrations and the first-deploy seed run from source through tsx, so their inputs ship too.
+# Migrations, the first-deploy seed and the open-data import run from source through tsx, so their inputs ship too.
 COPY tsconfig.json ./
 COPY drizzle ./drizzle
 COPY scripts ./scripts
 COPY seed ./seed
+COPY opendata ./opendata
 COPY app ./app
 USER node
 EXPOSE 3000

@@ -68,3 +68,7 @@ How it is set up:
 - **Catalogue:** seeded once on the first deploy, from the app's terminal:
   `node_modules/.bin/tsx scripts/seed.ts --first-deploy`. It refuses if the catalogue already has
   anything in it, so running it again is harmless.
+- **Open data:** `node_modules/.bin/tsx scripts/import-open-data.ts --dry-run [realm...]` reads
+  GBIF, Wikidata, Wikipedia and Commons for the hobby groups in `opendata/groups.ts` and prints what
+  it found without writing. Without `--dry-run` it adds missing species as stubs and fills only empty
+  fields, so it is safe to run again; take a database backup first all the same.

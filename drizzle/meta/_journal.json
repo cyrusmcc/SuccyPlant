@@ -36,6 +36,13 @@
       "when": 1797955070713,
       "tag": "0004_lists",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797959792574,
+      "tag": "0005_open_data",
+      "breakpoints": true
     }
   ]
 }

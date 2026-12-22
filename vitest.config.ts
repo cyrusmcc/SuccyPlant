@@ -1,7 +1,7 @@
 import { loadEnv } from "vite";
 import { defineConfig } from "vitest/config";
 
-const sources = ["app/**/*.test.ts", "seed/**/*.test.ts"];
+const sources = ["app/**/*.test.ts", "seed/**/*.test.ts", "opendata/**/*.test.ts"];
 const dbTests = sources.map((s) => s.replace("*.test.ts", "*.db.test.ts"));
 
 export default defineConfig({

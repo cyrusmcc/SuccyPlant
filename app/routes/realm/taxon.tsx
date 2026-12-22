@@ -7,6 +7,7 @@ import { taxonPage, tankmateGuide } from "~/catalogue/queries.server";
 import { speciesShelves } from "~/catalogue/relations.server";
 import { Names } from "~/catalogue/ui/Names";
 import { Heart } from "~/lists/ui/Heart";
+import { Photo } from "~/catalogue/ui/Photo";
 import { PageFoot } from "~/catalogue/ui/PageFoot";
 import { SeeAlso } from "~/catalogue/ui/Shelf";
 import { Summary } from "~/catalogue/ui/Summary";
@@ -80,9 +81,15 @@ export default function Taxon({ loaderData }: Route.ComponentProps) {
               </>
             ) : null}
           </p>
+          {taxon.synonyms.length > 0 ? (
+            <p className="mt-1 text-sm text-muted">
+              also published as <span className="italic">{taxon.synonyms.join(", ")}</span>
+            </p>
+          ) : null}
           <Summary segments={summary} source={taxon.summarySource} />
+          {taxon.rank === "species" && !hasCare ? <p className="mt-4 text-muted">no care written for this one yet.</p> : null}
         </div>
-        <PhotoSlot label="no photos yet" />
+        <Photo photo={taxon.photo} alt={names[0] ?? taxon.scientificName} />
       </div>
 
       {children.length > 0 ? (

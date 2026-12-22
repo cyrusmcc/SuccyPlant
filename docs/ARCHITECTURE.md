@@ -23,8 +23,9 @@ Grouped by feature, not by kind.
 | `app/theme.css` | every colour, font, radius and shadow, as Tailwind 4 `@theme` tokens |
 | `public/doodles/` | the original pot doodles |
 | `drizzle/` | generated SQL migrations; never edited by hand |
+| `opendata/` | the open-data importer: hobby groups, one reader per source, and the writer (DESIGN.md §13) |
 | `seed/` | the starting catalogue for all four realms, its checks, and the loader |
-| `scripts/` | `migrate.ts`, `seed.ts` and `rebuild-links.ts`; the first two run through `npm run db:migrate` and `npm run db:seed` |
+| `scripts/` | `migrate.ts`, `seed.ts`, `rebuild-links.ts` and `import-open-data.ts`; the first two run through `npm run db:migrate` and `npm run db:seed` |
 | `e2e/` | Playwright specs |
 | `Dockerfile`, `.github/workflows/` | the production image and the CI that verifies and builds it |
 
@@ -105,6 +106,17 @@ Better Auth, email and password, sessions in a cookie. `getAuth()` builds it on 
 answer under `/api/auth/*`; the site's forms don't call them over HTTP but through `auth.api` in
 their actions, then pass its `Set-Cookie` headers on with the redirect (`session.server.ts`). The
 root loader reads the session for every page so the header can greet the keeper.
+
+## Open data
+
+`scripts/import-open-data.ts` fills the catalogue from open sources, one realm at a time: GBIF
+matches each hobby genus and lists its accepted species, one Wikidata query per hundred species
+finds names, the English Wikipedia article and a Commons photo, then each kept species gets its
+article's intro and the photo's credit. A species without an article is left out. Every source
+answer is parsed with Zod, and all network access goes through one `FetchJson`, which the tests
+replace with recorded answers in `opendata/fixtures/`; the browser tests load the same sample.
+The writer adds what is missing and fills only empty fields, so it never overwrites the seed or a
+keeper, and running it twice changes nothing. Photos stay on Commons and show their credit.
 
 ## Favourites and lists
 

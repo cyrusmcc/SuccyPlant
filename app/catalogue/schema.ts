@@ -7,6 +7,9 @@ export const realmEnum = pgEnum("realm", ["shrimp", "fish", "plants", "reptiles"
 export const rankEnum = pgEnum("rank", ["genus", "species"]);
 export const tankmateVerdictEnum = pgEnum("tankmate_verdict", ["safe", "adults_only", "eats"]);
 
+/** A photo hosted elsewhere, with the credit its licence asks for (DESIGN.md §13). */
+export type Photo = { url: string; page: string; credit: string; licence: string };
+
 const care = {
   care: jsonb("care").$type<CareValues>().notNull().default({}),
   careSources: jsonb("care_sources").$type<CareSources>().notNull().default({}),
@@ -46,6 +49,10 @@ export const taxa = pgTable(
     careGroupId: integer("care_group_id").references(() => careGroups.id, { onDelete: "restrict" }),
     summary: text("summary").notNull().default(""),
     summarySource: text("summary_source"),
+    synonyms: text("synonyms").array().notNull().default(sql`'{}'::text[]`),
+    photo: jsonb("photo").$type<Photo>(),
+    gbifKey: integer("gbif_key"),
+    wikidataId: text("wikidata_id"),
     ...care,
     ...stamps,
   },
