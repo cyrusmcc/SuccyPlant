@@ -15,7 +15,9 @@ export default [
     route("a-to-z", "routes/realm/a-to-z.tsx"),
     route("newest", "routes/realm/newest.tsx"),
     route("random", "routes/realm/random.ts"),
+    route("genes", "routes/realm/genes.tsx"),
     route(":species", "routes/realm/taxon.tsx"),
     route(":species/:variant", "routes/realm/variant.tsx"),
+    route(":species/genes/:gene", "routes/realm/gene.tsx"),
   ]),
 ] satisfies RouteConfig;

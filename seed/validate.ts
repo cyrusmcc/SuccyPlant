@@ -54,6 +54,15 @@ export function checkCatalogue(catalogue: SeedCatalogue): string[] {
     }
     issues.push(...careIssues(where, [taxon.realm], taxon.care ?? {}, taxon.careSources ?? {}));
 
+    const genes = taxon.genes ?? [];
+    if (genes.length > 0 && taxon.rank !== "species") issues.push(`${where}: only a species has genes`);
+    for (const d of duplicates(genes.map((g) => g.slug))) issues.push(`${where}: gene ${d} is listed twice`);
+    for (const gene of genes) {
+      const at = `${where} gene ${gene.slug}`;
+      if (gene.health !== undefined && gene.healthSource === undefined) issues.push(`${at}: a health problem needs a source`);
+      if (gene.superForm !== undefined && gene.inheritance !== "co-dominant") issues.push(`${at}: only a co-dominant gene has a super form`);
+    }
+
     const variants = taxon.variants ?? [];
     if (variants.length > 0 && taxon.rank !== "species") issues.push(`${where}: only a species has variants`);
     const variantSlugs = variants.map((v) => v.slug);
@@ -64,6 +73,11 @@ export function checkCatalogue(catalogue: SeedCatalogue): string[] {
       for (const parent of variant.parents ?? []) {
         if (parent === variant.slug) issues.push(`${at}: listed as its own parent`);
         else if (!variantSlugs.includes(parent)) issues.push(`${at}: parent ${parent} is not a variant of ${taxon.slug}`);
+      }
+      for (const { gene: slug, copies } of variant.genes ?? []) {
+        const gene = genes.find((g) => g.slug === slug);
+        if (!gene) issues.push(`${at}: gene ${slug} is not a gene of ${taxon.slug}`);
+        else if (gene.inheritance === "polygenic" && copies !== 1) issues.push(`${at}: ${slug} is polygenic, so it has no copies to count`);
       }
       issues.push(...careIssues(at, [taxon.realm], variant.care ?? {}, {}));
     }

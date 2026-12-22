@@ -1,7 +1,8 @@
 // DESIGN.md §5 and §5.4: a species or genus page, ending in see also (§11).
 import { linkedText } from "~/catalogue/links.server";
 import { pageFoot } from "~/explore/explore.server";
-import { taxonPath } from "~/catalogue/paths";
+import { speciesGenes } from "~/genes/queries.server";
+import { genePath, taxonPath } from "~/catalogue/paths";
 import { taxonPage, tankmateGuide } from "~/catalogue/queries.server";
 import { speciesShelves } from "~/catalogue/relations.server";
 import { Names } from "~/catalogue/ui/Names";
@@ -38,6 +39,7 @@ export async function loader({ params }: Route.LoaderArgs) {
     tankmates,
     summary: await linkedText(db, realm.slug, page.taxon.summary, path),
     shelves: await speciesShelves(db, page.taxon),
+    genes: await speciesGenes(db, page.taxon.id),
     foot: await pageFoot(db, path),
   };
 }
@@ -47,7 +49,7 @@ export const meta: Route.MetaFunction = ({ loaderData: data }) => [
 ];
 
 export default function Taxon({ loaderData }: Route.ComponentProps) {
-  const { realm, taxon, group, parent, children, names, variants, layers, tankmates, summary, shelves, path, foot } =
+  const { realm, taxon, group, parent, children, names, variants, layers, tankmates, summary, shelves, genes, path, foot } =
     loaderData;
   const kinds = [...new Set(variants.map((v) => v.kind))];
   const hasCare = group !== undefined || Object.keys(taxon.care).length > 0;
@@ -128,6 +130,22 @@ export default function Taxon({ loaderData }: Route.ComponentProps) {
           </ul>
         </section>
       ))}
+
+      {genes.length > 0 ? (
+        <section aria-labelledby="genes" className="mt-10">
+          <h2 id="genes" className="font-hand text-4xl">
+            genes
+          </h2>
+          <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+            {genes.map((g) => (
+              <li key={g.id}>
+                <TextLink to={genePath(realm.slug, taxon.slug, g.slug)}>{g.name}</TextLink>{" "}
+                <span className="text-sm text-muted">{g.inheritance}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {tankmates.length > 0 ? (
         <section aria-labelledby="mates" className="mt-10">

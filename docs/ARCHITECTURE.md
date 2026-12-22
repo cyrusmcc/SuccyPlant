@@ -12,6 +12,7 @@ Grouped by feature, not by kind.
 | `app/routes.ts` | the route table; route modules live in `app/routes/` |
 | `app/realms/` | the realm configs (`realms.ts`) and their Zod schema; the only place a realm's fields are defined |
 | `app/care/` | care resolution: inheriting values down group, species and variant (DESIGN.md §4.1) |
+| `app/genes/` | genes and traits of a species and the genes each variant is made of (DESIGN.md §5.5, §5.6) |
 | `app/explore/` | the trail, keep going, random page and realm ring (DESIGN.md §11) |
 | `app/catalogue/` | the catalogue tables: care groups, taxa, variants, grades, lineage, hobby names, tankmates |
 | `app/db/` | the Postgres pool (`client.server.ts`) and the migrated test database helper (`testing.ts`) |
@@ -33,7 +34,7 @@ from the loader's data. `/healthz` answers `ok` for the deploy's health check.
 
 Every realm page sits under `app/routes/realm/layout.tsx`, which turns an unknown realm into a 404
 and sets `data-realm` so the accent follows. Under it: the realm home, `care/:group`, `tankmates`,
-`a-to-z`, `newest`, `random`, `:species` and `:species/:variant`. `:species` is any taxon, so a genus page and
+`a-to-z`, `newest`, `random`, `genes`, `:species`, `:species/:variant` and `:species/genes/:gene`. `:species` is any taxon, so a genus page and
 a species page are the same route (`taxon.tsx`), which lists the taxa under it. Static segments win
 over `:species`, so no taxon slug may be one of `realmPageSlugs` in `paths.ts` (seed validation refuses it), and no realm slug
 may be `healthz`, `api`, `sign-in`, `sign-up`, `sign-out` or `what-links-here`.
@@ -82,6 +83,11 @@ pool at module load; `getDb()` opens it on first use, so a page that needs no da
 
 Care values are stored as JSON on the row that owns them (`care`), with a parallel `care_sources`
 map from field key to citation. A value with no citation is shown as needing a source.
+
+A gene belongs to one species and says how it passes on. `variant_genes` gives each variant its
+genes and how many copies it carries (1 or 2), so a combination is data rather than a name:
+"banana pied" is one banana and two piebald. `geneLabel` turns copies into what keepers say ("het
+clown", "super pastel"), and the same rows are what a morph calculator would run on later.
 
 A tankmate row is read from the subject's side: it says what the companion does to the subject
 (`safe`, `adults_only`, `eats`), so "which fish are safe with shrimp" is every row whose subject is a

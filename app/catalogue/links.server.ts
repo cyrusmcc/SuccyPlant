@@ -3,21 +3,24 @@ import { asc, eq, sql } from "drizzle-orm";
 import type { Db } from "~/db/client.server";
 import type { RealmSlug } from "~/realms/schema";
 import { linkify, type Segment, type Term } from "./linkify";
-import { groupPath, taxonPath, variantPath } from "./paths";
+import { genes, variantGenes } from "~/genes/schema";
+import { genePath, groupPath, taxonPath, variantPath } from "./paths";
 import { careGroups, hobbyNames, pageLinks, tankmates, taxa, variantParents, variants } from "./schema";
 
 type Catalogue = Awaited<ReturnType<typeof loadAll>>;
 
 async function loadAll(db: Db) {
-  const [groups, taxonRows, variantRows, names, mates, parents] = await Promise.all([
+  const [groups, taxonRows, variantRows, names, mates, parents, geneRows, carriers] = await Promise.all([
     db.select().from(careGroups),
     db.select().from(taxa).orderBy(asc(taxa.id)),
     db.select().from(variants).orderBy(asc(variants.id)),
     db.select().from(hobbyNames).orderBy(asc(hobbyNames.id)),
     db.select().from(tankmates),
     db.select().from(variantParents),
+    db.select().from(genes).orderBy(asc(genes.id)),
+    db.select().from(variantGenes),
   ]);
-  return { groups, taxa: taxonRows, variants: variantRows, names, mates, parents };
+  return { groups, taxa: taxonRows, variants: variantRows, names, mates, parents, genes: geneRows, carriers };
 }
 
 type TermSource = {
@@ -121,6 +124,21 @@ function linksFrom(c: Catalogue): Link[] {
     for (const p of c.parents) {
       const other = p.variantId === v.id ? variantById.get(p.parentId) : p.parentId === v.id ? variantById.get(p.variantId) : undefined;
       if (other) add(from, v.name, variantPath(t.realm, t.slug, other.slug), "family tree");
+    }
+  }
+  for (const g of c.genes) {
+    const t = taxonById.get(g.taxonId);
+    if (!t) continue;
+    const from = genePath(t.realm, t.slug, g.slug);
+    const species = taxonPath(t.realm, t.slug);
+    add(from, g.name, species, "species");
+    add(species, firstName(t.id) ?? t.scientificName, from, "gene");
+    for (const carrier of c.carriers) {
+      const v = carrier.geneId === g.id ? variantById.get(carrier.variantId) : undefined;
+      if (!v) continue;
+      const variant = variantPath(t.realm, t.slug, v.slug);
+      add(from, g.name, variant, "built on it");
+      add(variant, v.name, from, "made of");
     }
   }
   return links;

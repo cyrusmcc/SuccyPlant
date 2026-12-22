@@ -1,4 +1,5 @@
 import type { CareSources, CareValues, ChoiceValue, RangeValue } from "~/care/resolve";
+import type { Copies, Inheritance } from "~/genes/recipe";
 import type { RealmSlug } from "~/realms/schema";
 
 export type SeedCareGroup = {
@@ -9,6 +10,19 @@ export type SeedCareGroup = {
   care: CareValues;
   careSources?: CareSources;
 };
+
+export type SeedGene = {
+  slug: string;
+  name: string;
+  inheritance: Inheritance;
+  look: string;
+  superForm?: string;
+  health?: string;
+  healthSource?: string;
+};
+
+/** A gene of the same species, by slug, and how many copies the variant carries. */
+export type SeedVariantGene = { gene: string; copies: Copies };
 
 export type SeedGrade = { name: string; description: string };
 
@@ -22,6 +36,7 @@ export type SeedVariant = {
   parents?: string[];
   grades?: SeedGrade[];
   names?: string[];
+  genes?: SeedVariantGene[];
 };
 
 export type SeedTaxon = {
@@ -36,6 +51,7 @@ export type SeedTaxon = {
   care?: CareValues;
   careSources?: CareSources;
   names?: string[];
+  genes?: SeedGene[];
   variants?: SeedVariant[];
 };
 

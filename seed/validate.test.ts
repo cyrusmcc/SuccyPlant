@@ -53,3 +53,29 @@ it("refuses a taxon whose address is already one of the realm's own pages", () =
   };
   expect(checkCatalogue(clash)).toEqual(["plants/random: that address is already a page of the realm"]);
 });
+
+it("holds genes to what their pages promise", () => {
+  const genes: SeedCatalogue = {
+    careGroups: [],
+    taxa: [
+      {
+        realm: "reptiles",
+        rank: "species",
+        scientificName: "p r",
+        slug: "p-r",
+        genes: [
+          { slug: "a", name: "a", inheritance: "recessive", look: "", superForm: "super a" },
+          { slug: "b", name: "b", inheritance: "polygenic", look: "", health: "wobbles" },
+        ],
+        variants: [{ slug: "ab", name: "ab", kind: "morph", genes: [{ gene: "a", copies: 2 }, { gene: "b", copies: 2 }, { gene: "c", copies: 1 }] }],
+      },
+    ],
+    tankmates: [],
+  };
+  expect(checkCatalogue(genes)).toEqual([
+    "reptiles/p-r gene a: only a co-dominant gene has a super form",
+    "reptiles/p-r gene b: a health problem needs a source",
+    "reptiles/p-r/ab: b is polygenic, so it has no copies to count",
+    "reptiles/p-r/ab: gene c is not a gene of p-r",
+  ]);
+});

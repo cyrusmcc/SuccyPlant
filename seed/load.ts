@@ -1,6 +1,7 @@
 import { sql } from "drizzle-orm";
 import { careGroups, grades, hobbyNames, tankmates, taxa, variantParents, variants } from "~/catalogue/schema";
 import { rebuildLinks } from "~/catalogue/links.server";
+import { genes, variantGenes } from "~/genes/schema";
 import type { Db } from "~/db/client.server";
 import type { SeedCatalogue } from "./types";
 import { checkCatalogue } from "./validate";
@@ -12,7 +13,7 @@ export async function loadCatalogue(db: Db, catalogue: SeedCatalogue): Promise<v
 
   await db.transaction(async (tx) => {
     await tx.execute(
-      sql`truncate ${tankmates}, ${hobbyNames}, ${grades}, ${variantParents}, ${variants}, ${taxa}, ${careGroups} restart identity`,
+      sql`truncate ${variantGenes}, ${genes}, ${tankmates}, ${hobbyNames}, ${grades}, ${variantParents}, ${variants}, ${taxa}, ${careGroups} restart identity`,
     );
 
     const groupIds = new Map<string, number>();
@@ -46,6 +47,24 @@ export async function loadCatalogue(db: Db, catalogue: SeedCatalogue): Promise<v
       taxonIds.set(`${t.realm}/${t.slug}`, row.id);
       for (const name of t.names ?? []) await tx.insert(hobbyNames).values({ name, taxonId: row.id });
 
+      const geneIds = new Map<string, number>();
+      for (const g of t.genes ?? []) {
+        const [grow] = await tx
+          .insert(genes)
+          .values({
+            taxonId: row.id,
+            slug: g.slug,
+            name: g.name,
+            inheritance: g.inheritance,
+            look: g.look,
+            superForm: g.superForm ?? null,
+            health: g.health ?? null,
+            healthSource: g.healthSource ?? null,
+          })
+          .returning({ id: genes.id });
+        if (grow) geneIds.set(g.slug, grow.id);
+      }
+
       const variantIds = new Map<string, number>();
       for (const v of t.variants ?? []) {
         const [vrow] = await tx
@@ -55,6 +74,11 @@ export async function loadCatalogue(db: Db, catalogue: SeedCatalogue): Promise<v
         if (!vrow) continue;
         variantIds.set(v.slug, vrow.id);
         for (const name of v.names ?? []) await tx.insert(hobbyNames).values({ name, variantId: vrow.id });
+        const geneRows = (v.genes ?? []).flatMap(({ gene, copies }) => {
+          const geneId = geneIds.get(gene);
+          return geneId === undefined ? [] : [{ variantId: vrow.id, geneId, copies }];
+        });
+        if (geneRows.length > 0) await tx.insert(variantGenes).values(geneRows);
         const gradeRows = (v.grades ?? []).map((g, position) => ({ variantId: vrow.id, position, ...g }));
         if (gradeRows.length > 0) await tx.insert(grades).values(gradeRows);
       }

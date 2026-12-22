@@ -1,6 +1,8 @@
 // DESIGN.md §5.2: a variant page leads with identification, grades and lineage.
 import { linkedText } from "~/catalogue/links.server";
 import { pageFoot } from "~/explore/explore.server";
+import { variantRecipe } from "~/genes/queries.server";
+import { Recipe } from "~/genes/ui/Recipe";
 import { variantPath } from "~/catalogue/paths";
 import { variantPage } from "~/catalogue/queries.server";
 import { variantShelves } from "~/catalogue/relations.server";
@@ -27,6 +29,7 @@ export async function loader({ params }: Route.LoaderArgs) {
     path,
     identification: await linkedText(db, realm.slug, page.variant.identification, path),
     shelves: await variantShelves(db, page.taxon, page.variant),
+    recipe: await variantRecipe(db, page.variant.id),
     foot: await pageFoot(db, path),
   };
 }
@@ -37,7 +40,7 @@ export const meta: Route.MetaFunction = ({ loaderData: data }) => [
 
 export default function Variant({ loaderData }: Route.ComponentProps) {
   const { realm, taxon, group, names, variant, variantNames, parents, children, grades, layers } = loaderData;
-  const { identification, shelves, path, foot } = loaderData;
+  const { identification, shelves, recipe, path, foot } = loaderData;
   const speciesHasOwnCare = Object.keys(taxon.care).length > 0;
   const speciesName = names[0] ?? taxon.scientificName;
   const speciesTo = `/${realm.slug}/${taxon.slug}`;
@@ -58,6 +61,12 @@ export default function Variant({ loaderData }: Route.ComponentProps) {
         <div>
           <Names names={[variant.name, ...variantNames]} scientificName={taxon.scientificName} />
           <p className="text-sm text-muted">a {variant.kind} of {speciesName}</p>
+          {recipe.length > 0 ? (
+            <p className="mt-3">
+              <span className="text-muted">made of </span>
+              <Recipe realm={realm.slug} taxonSlug={taxon.slug} parts={recipe} />
+            </p>
+          ) : null}
           {variant.identification ? (
             <section aria-labelledby="id-heading" className="mt-6">
               <h2 id="id-heading" className="font-hand text-4xl">
