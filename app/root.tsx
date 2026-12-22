@@ -2,6 +2,7 @@ import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration, 
 import type { Route } from "./+types/root";
 import "./app.css";
 import { currentKeeper } from "./auth/auth.server";
+import { Trail } from "./explore/ui/Trail";
 import { SiteHeader } from "./ui/SiteHeader";
 
 export const meta: Route.MetaFunction = () => [
@@ -24,6 +25,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body className="min-h-dvh">
         <SiteHeader keeper={useRouteLoaderData<typeof loader>("root")?.keeper ?? null} />
+        <Trail />
         {children}
         <ScrollRestoration />
         <Scripts />

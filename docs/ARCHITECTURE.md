@@ -12,6 +12,7 @@ Grouped by feature, not by kind.
 | `app/routes.ts` | the route table; route modules live in `app/routes/` |
 | `app/realms/` | the realm configs (`realms.ts`) and their Zod schema; the only place a realm's fields are defined |
 | `app/care/` | care resolution: inheriting values down group, species and variant (DESIGN.md §4.1) |
+| `app/explore/` | the trail, keep going, random page and realm ring (DESIGN.md §11) |
 | `app/catalogue/` | the catalogue tables: care groups, taxa, variants, grades, lineage, hobby names, tankmates |
 | `app/db/` | the Postgres pool (`client.server.ts`) and the migrated test database helper (`testing.ts`) |
 | `app/auth/` | accounts: Better Auth setup (`auth.server.ts`), its tables, form schemas and cookie handling |
@@ -32,9 +33,9 @@ from the loader's data. `/healthz` answers `ok` for the deploy's health check.
 
 Every realm page sits under `app/routes/realm/layout.tsx`, which turns an unknown realm into a 404
 and sets `data-realm` so the accent follows. Under it: the realm home, `care/:group`, `tankmates`,
-`a-to-z`, `newest`, `:species` and `:species/:variant`. `:species` is any taxon, so a genus page and
+`a-to-z`, `newest`, `random`, `:species` and `:species/:variant`. `:species` is any taxon, so a genus page and
 a species page are the same route (`taxon.tsx`), which lists the taxa under it. Static segments win
-over `:species`, so no taxon slug may be `care`, `tankmates`, `a-to-z` or `newest`, and no realm slug
+over `:species`, so no taxon slug may be one of `realmPageSlugs` in `paths.ts` (seed validation refuses it), and no realm slug
 may be `healthz`, `api`, `sign-in`, `sign-up`, `sign-out` or `what-links-here`.
 
 Queries live in `app/catalogue/queries.server.ts`. Anything a component also needs, such as building
@@ -57,6 +58,12 @@ Every page leads somewhere (DESIGN.md §11). Three things do it:
   the catalogue it was built from. `/what-links-here?to=` and each page's foot read it.
 
 Paths to pages come from `paths.ts`, the one place a catalogue URL is spelled.
+
+`page_links` also drives exploring. `/:realm/random` redirects to any page whose path is in that
+realm. Keep going asks for pages one and two links away, farthest first and in a fixed order, and
+the browser offers the first one not on the trail. The trail itself is only in `sessionStorage`:
+the realm layout records each page after it renders, and `useTrail` gives the server and the first
+client render an empty trail, so hydration matches and the strip appears a moment later.
 
 ## Realms
 

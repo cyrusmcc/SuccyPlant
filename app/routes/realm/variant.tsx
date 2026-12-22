@@ -1,5 +1,6 @@
 // DESIGN.md §5.2: a variant page leads with identification, grades and lineage.
-import { countLinksTo, linkedText } from "~/catalogue/links.server";
+import { linkedText } from "~/catalogue/links.server";
+import { pageFoot } from "~/explore/explore.server";
 import { variantPath } from "~/catalogue/paths";
 import { variantPage } from "~/catalogue/queries.server";
 import { variantShelves } from "~/catalogue/relations.server";
@@ -26,7 +27,7 @@ export async function loader({ params }: Route.LoaderArgs) {
     path,
     identification: await linkedText(db, realm.slug, page.variant.identification, path),
     shelves: await variantShelves(db, page.taxon, page.variant),
-    linksHere: await countLinksTo(db, path),
+    foot: await pageFoot(db, path),
   };
 }
 
@@ -36,7 +37,7 @@ export const meta: Route.MetaFunction = ({ loaderData: data }) => [
 
 export default function Variant({ loaderData }: Route.ComponentProps) {
   const { realm, taxon, group, names, variant, variantNames, parents, children, grades, layers } = loaderData;
-  const { identification, shelves, path, linksHere } = loaderData;
+  const { identification, shelves, path, foot } = loaderData;
   const speciesHasOwnCare = Object.keys(taxon.care).length > 0;
   const speciesName = names[0] ?? taxon.scientificName;
   const speciesTo = `/${realm.slug}/${taxon.slug}`;
@@ -128,7 +129,7 @@ export default function Variant({ loaderData }: Route.ComponentProps) {
         <CareSheet fields={realm.careFields} layers={layers} level="variant" inheritsFrom={inheritsFrom} />
       </div>
       <SeeAlso shelves={shelves} />
-      <PageFoot realm={realm.slug} path={path} linksHere={linksHere} />
+      <PageFoot realm={realm.slug} path={path} foot={foot} />
     </main>
   );
 }

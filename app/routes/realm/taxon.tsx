@@ -1,5 +1,6 @@
 // DESIGN.md §5 and §5.4: a species or genus page, ending in see also (§11).
-import { countLinksTo, linkedText } from "~/catalogue/links.server";
+import { linkedText } from "~/catalogue/links.server";
+import { pageFoot } from "~/explore/explore.server";
 import { taxonPath } from "~/catalogue/paths";
 import { taxonPage, tankmateGuide } from "~/catalogue/queries.server";
 import { speciesShelves } from "~/catalogue/relations.server";
@@ -37,7 +38,7 @@ export async function loader({ params }: Route.LoaderArgs) {
     tankmates,
     summary: await linkedText(db, realm.slug, page.taxon.summary, path),
     shelves: await speciesShelves(db, page.taxon),
-    linksHere: await countLinksTo(db, path),
+    foot: await pageFoot(db, path),
   };
 }
 
@@ -46,7 +47,7 @@ export const meta: Route.MetaFunction = ({ loaderData: data }) => [
 ];
 
 export default function Taxon({ loaderData }: Route.ComponentProps) {
-  const { realm, taxon, group, parent, children, names, variants, layers, tankmates, summary, shelves, path, linksHere } =
+  const { realm, taxon, group, parent, children, names, variants, layers, tankmates, summary, shelves, path, foot } =
     loaderData;
   const kinds = [...new Set(variants.map((v) => v.kind))];
   const hasCare = group !== undefined || Object.keys(taxon.care).length > 0;
@@ -140,7 +141,7 @@ export default function Taxon({ loaderData }: Route.ComponentProps) {
       ) : null}
 
       <SeeAlso shelves={shelves} />
-      <PageFoot realm={realm.slug} path={path} linksHere={linksHere} />
+      <PageFoot realm={realm.slug} path={path} foot={foot} />
     </main>
   );
 }

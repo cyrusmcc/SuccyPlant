@@ -1,3 +1,4 @@
+import { realmPageSlugs } from "~/catalogue/paths";
 import { validateCareValues, type CareSources, type CareValues } from "~/care/resolve";
 import { getRealm, realms } from "~/realms/realms";
 import type { SeedCatalogue } from "./types";
@@ -38,6 +39,7 @@ export function checkCatalogue(catalogue: SeedCatalogue): string[] {
 
   for (const taxon of catalogue.taxa) {
     const where = `${taxon.realm}/${taxon.slug}`;
+    if ((realmPageSlugs as readonly string[]).includes(taxon.slug)) issues.push(`${where}: that address is already a page of the realm`);
     const realm = getRealm(taxon.realm);
     if (!realm) continue;
     if (taxon.parent !== undefined) {

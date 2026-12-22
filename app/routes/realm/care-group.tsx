@@ -1,5 +1,6 @@
 // DESIGN.md §4.1: a care group is where shared care is written.
-import { countLinksTo, linkedText } from "~/catalogue/links.server";
+import { linkedText } from "~/catalogue/links.server";
+import { pageFoot } from "~/explore/explore.server";
 import { groupPath } from "~/catalogue/paths";
 import { careGroupPage, tankmateGuide } from "~/catalogue/queries.server";
 import { careGroupShelves } from "~/catalogue/relations.server";
@@ -44,14 +45,14 @@ export async function loader({ params }: Route.LoaderArgs) {
     path,
     summary: await linkedText(db, realm.slug, page.group.summary, path),
     shelves: await careGroupShelves(db, realm.slug, page.group.id),
-    linksHere: await countLinksTo(db, path),
+    foot: await pageFoot(db, path),
   };
 }
 
 export const meta: Route.MetaFunction = ({ loaderData: data }) => [{ title: `${data.group.name} · ${data.realm.brand}` }];
 
 export default function CareGroup({ loaderData }: Route.ComponentProps) {
-  const { realm, group, layers, members, tankmates, summary, shelves, path, linksHere } = loaderData;
+  const { realm, group, layers, members, tankmates, summary, shelves, path, foot } = loaderData;
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
       <nav aria-label="breadcrumb" className="text-sm text-muted">
@@ -106,7 +107,7 @@ export default function CareGroup({ loaderData }: Route.ComponentProps) {
         </section>
       ) : null}
       <SeeAlso shelves={shelves} />
-      <PageFoot realm={realm.slug} path={path} linksHere={linksHere} />
+      <PageFoot realm={realm.slug} path={path} foot={foot} />
     </main>
   );
 }

@@ -70,7 +70,7 @@ export default function RealmHome({ loaderData }: Route.ComponentProps) {
           ))}
         </ul>
       </section>
-      <PageFoot realm={realm.slug} path={`/${realm.slug}`} linksHere={0} />
+      <PageFoot realm={realm.slug} path={`/${realm.slug}`} foot={{ linksHere: 0, nearby: [] }} />
     </main>
   );
 }

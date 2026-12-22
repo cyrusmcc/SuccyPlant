@@ -44,3 +44,12 @@ describe("checkCatalogue", () => {
     ]);
   });
 });
+
+it("refuses a taxon whose address is already one of the realm's own pages", () => {
+  const clash: SeedCatalogue = {
+    careGroups: [],
+    taxa: [{ realm: "plants", rank: "genus", scientificName: "random", slug: "random" }],
+    tankmates: [],
+  };
+  expect(checkCatalogue(clash)).toEqual(["plants/random: that address is already a page of the realm"]);
+});

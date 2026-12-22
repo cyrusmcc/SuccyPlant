@@ -14,6 +14,7 @@ export default [
     route("tankmates", "routes/realm/tankmates.tsx"),
     route("a-to-z", "routes/realm/a-to-z.tsx"),
     route("newest", "routes/realm/newest.tsx"),
+    route("random", "routes/realm/random.ts"),
     route(":species", "routes/realm/taxon.tsx"),
     route(":species/:variant", "routes/realm/variant.tsx"),
   ]),
