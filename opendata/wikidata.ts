@@ -20,22 +20,30 @@ const answer = z.object({
 
 export type WikidataEntry = { id: string; names: string[]; article?: string; image?: string };
 
-export function query(gbifKeys: readonly number[]): string {
-  const values = gbifKeys.map((k) => `"${k}"`).join(" ");
+const BATCH = 40;
+
+type Wanted = { key: number; canonical: string };
+
+/**
+ * Finds each species by its GBIF key or, failing that, by its scientific name: Wikidata often links
+ * a species to an older GBIF key, and the name still finds it.
+ */
+export function query(species: readonly Wanted[]): string {
+  const values = species.map((s) => `("${s.key}" "${s.canonical.replace(/"/g, "")}")`).join(" ");
   return `SELECT ?item ?gbif ?name ?article ?image WHERE {
-  VALUES ?gbif { ${values} }
-  ?item wdt:P846 ?gbif.
+  VALUES (?gbif ?taxon) { ${values} }
+  { ?item wdt:P846 ?gbif. } UNION { ?item wdt:P225 ?taxon. }
   OPTIONAL { ?item wdt:P1843 ?name. FILTER(LANG(?name) = "en") }
   OPTIONAL { ?article schema:about ?item; schema:isPartOf <https://en.wikipedia.org/>. }
   OPTIONAL { ?item wdt:P18 ?image. }
 }`;
 }
 
-/** What Wikidata knows of each species, keyed by GBIF key. One query per batch, never per page. */
-export async function entriesFor(get: FetchJson, gbifKeys: readonly number[]): Promise<Map<number, WikidataEntry>> {
+/** What Wikidata knows of each species, keyed by GBIF key. One query per batch of species, never per page. */
+export async function entriesFor(get: FetchJson, species: readonly Wanted[]): Promise<Map<number, WikidataEntry>> {
   const found = new Map<number, WikidataEntry>();
-  for (let i = 0; i < gbifKeys.length; i += 100) {
-    const batch = gbifKeys.slice(i, i + 100);
+  for (let i = 0; i < species.length; i += BATCH) {
+    const batch = species.slice(i, i + BATCH);
     const a = answer.parse(await get(`${ENDPOINT}?format=json&query=${encodeURIComponent(query(batch))}`));
     for (const b of a.results.bindings) {
       const key = Number(b.gbif.value);

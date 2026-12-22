@@ -23,7 +23,7 @@ describe.runIf(handle)("writing an import into the catalogue", () => {
 
   beforeAll(async () => {
     await loadCatalogue(db, catalogue);
-    const genus = await gatherGenus(sampleFetch, "caridina", 300);
+    const genus = await gatherGenus(sampleFetch, "caridina", { kingdom: "Animalia", class: "Malacostraca" }, 300);
     if (!genus) throw new Error("expected the sample genus");
     expect(await writeImport(db, "shrimp", [genus])).toEqual({ created: 1, filled: 1, unchanged: 0, skipped: 0 });
   });
@@ -55,7 +55,7 @@ describe.runIf(handle)("writing an import into the catalogue", () => {
   });
 
   it("running again changes nothing and repeats no names", async () => {
-    const genus = await gatherGenus(sampleFetch, "caridina", 300);
+    const genus = await gatherGenus(sampleFetch, "caridina", { kingdom: "Animalia", class: "Malacostraca" }, 300);
     if (!genus) throw new Error("expected the sample genus");
     expect(await writeImport(db, "shrimp", [genus])).toEqual({ created: 0, filled: 0, unchanged: 2, skipped: 0 });
     const amano = await species("caridina-multidentata");

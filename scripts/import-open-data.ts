@@ -4,7 +4,7 @@ import { requireEnv } from "~/env.server";
 import { isRealmSlug } from "~/realms/realms";
 import { politeFetch } from "../opendata/fetch";
 import { gatherGenus, type ImportedGenus } from "../opendata/gather";
-import { hobbyGroups, SPECIES_PER_GROUP } from "../opendata/groups";
+import { groupHints, hobbyGroups, SPECIES_PER_GROUP } from "../opendata/groups";
 import { writeImport } from "../opendata/write";
 
 const dryRun = process.argv.includes("--dry-run");
@@ -19,7 +19,7 @@ try {
   for (const realm of realms) {
     const genera: ImportedGenus[] = [];
     for (const name of hobbyGroups[realm]) {
-      const genus = await gatherGenus(get, name, SPECIES_PER_GROUP);
+      const genus = await gatherGenus(get, name, groupHints[realm], SPECIES_PER_GROUP);
       if (!genus) console.log(`${realm}: gbif has no genus ${name}, skipped`);
       else {
         genera.push(genus);

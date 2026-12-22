@@ -7,7 +7,7 @@ import { gatherGenus } from "../opendata/gather";
 import { writeImport } from "../opendata/write";
 
 const { db, pool } = createDb(requireEnv("DATABASE_URL"));
-const genus = await gatherGenus(sampleFetch, "caridina", 300);
+const genus = await gatherGenus(sampleFetch, "caridina", { kingdom: "Animalia", class: "Malacostraca" }, 300);
 if (!genus) throw new Error("the sample genus did not gather");
 await writeImport(db, "shrimp", [genus]);
 await pool.end();

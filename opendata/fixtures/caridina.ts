@@ -3,8 +3,17 @@
 import type { FetchJson } from "../fetch";
 
 const answers: [string, unknown][] = [
-  ["/species/match?rank=GENUS&strict=true&name=caridina", { usageKey: 100, rank: "GENUS", matchType: "EXACT" }],
-  ["/species/match?rank=GENUS&strict=true&name=nowhere", { matchType: "NONE" }],
+  [
+    "rank=GENUS&status=ACCEPTED&limit=20&q=caridina",
+    {
+      results: [
+        { key: 90, canonicalName: "Caridina", rank: "GENUS", taxonomicStatus: "ACCEPTED", kingdom: "Plantae" },
+        { key: 91, canonicalName: "Caridinae", rank: "GENUS", taxonomicStatus: "ACCEPTED", kingdom: "Animalia", class: "Malacostraca" },
+        { key: 100, canonicalName: "Caridina", rank: "GENUS", taxonomicStatus: "ACCEPTED", kingdom: "Animalia", class: "Malacostraca" },
+      ],
+    },
+  ],
+  ["rank=GENUS&status=ACCEPTED&limit=20&q=nowhere", { results: [] }],
   [
     "higherTaxonKey=100&rank=SPECIES&status=ACCEPTED&limit=100&offset=0",
     {
@@ -33,6 +42,7 @@ const answers: [string, unknown][] = [
           },
           { item: { value: "http://www.wikidata.org/entity/Q2" }, gbif: { value: "102" }, name: { value: "Japanese swamp shrimp" } },
           { item: { value: "http://www.wikidata.org/entity/Q3" }, gbif: { value: "103" } },
+          { item: { value: "http://www.wikidata.org/entity/Q4" }, gbif: { value: "104" }, article: { value: "https://en.wikipedia.org/wiki/Not_asked_for" } },
         ],
       },
     },
