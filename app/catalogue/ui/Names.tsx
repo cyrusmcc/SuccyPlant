@@ -4,10 +4,12 @@ export function Names({ names, scientificName }: { names: readonly string[]; sci
   return (
     <>
       <h1 className="font-hand text-7xl leading-none">{lead ?? scientificName}</h1>
-      <p className="mt-2 text-muted">
-        <span className="italic">{scientificName}</span>
-        {rest.length > 0 ? <span>, also called {rest.join(", ")}</span> : null}
-      </p>
+      {lead === undefined ? null : (
+        <p className="mt-2 text-muted">
+          <span className="italic">{scientificName}</span>
+          {rest.length > 0 ? <span>, also called {rest.join(", ")}</span> : null}
+        </p>
+      )}
     </>
   );
 }

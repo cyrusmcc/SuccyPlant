@@ -3,6 +3,7 @@ import { realmOverview, tankmateGuide } from "~/catalogue/queries.server";
 import { tankmateQuestions } from "~/catalogue/tankmates";
 import { getDb } from "~/db/client.server";
 import { realmFrom } from "~/realms/params";
+import { PageFoot } from "~/catalogue/ui/PageFoot";
 import { PhotoSlot } from "~/ui/PhotoSlot";
 import { TextLink } from "~/ui/TextLink";
 import type { Route } from "./+types/home";
@@ -69,6 +70,7 @@ export default function RealmHome({ loaderData }: Route.ComponentProps) {
           ))}
         </ul>
       </section>
+      <PageFoot realm={realm.slug} path={`/${realm.slug}`} linksHere={0} />
     </main>
   );
 }

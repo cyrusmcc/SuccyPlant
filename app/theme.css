@@ -28,8 +28,6 @@
   --color-ok-dot: #3f9b3a;
   --color-warn-dot: #d98c1f;
 
-  --color-accent: var(--realm-accent);
-  --color-accent-soft: var(--realm-accent-soft);
 
   --font-hand: "Amatic SC", cursive;
   --font-sans: "Rubik", system-ui, sans-serif;
@@ -39,6 +37,15 @@
   --radius-pill: 999px;
 
   --shadow-hero: 6px 6px 0 var(--color-ink);
+}
+
+/*
+ * Inline so utilities read --realm-accent on the element itself. A plain @theme token would resolve
+ * the var once on :root, and every realm would inherit the default accent.
+ */
+@theme inline {
+  --color-accent: var(--realm-accent);
+  --color-accent-soft: var(--realm-accent-soft);
 }
 
 :root {

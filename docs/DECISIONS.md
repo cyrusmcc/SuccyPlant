@@ -43,7 +43,13 @@ Coolify builds the `Dockerfile`. The container applies pending migrations before
 deploy can never run new code on an old schema. Migrations and the first-deploy seed run from their
 TypeScript source through `tsx`, which is why `tsx` is a runtime dependency and the image carries
 `app/`, `seed/`, `scripts/` and `drizzle/`; compiling them separately would mean a second build for
-two scripts.
+a few scripts.
+
+### Page links rebuilt whole on every start, not kept up to date row by row
+`page_links` is derived from the catalogue, so it is rebuilt from scratch: by the seed, and by the
+container after migrating. A few hundred pages rebuild in well under a second, and a derived table
+that is only ever rebuilt can't drift. When pages start being edited on the site, the edit's action
+will rebuild it the same way until that is measurably too slow.
 
 ## Testing
 

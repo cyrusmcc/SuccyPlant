@@ -10,7 +10,7 @@ test("a keeper walks from a realm to a line and sees its care is shared", async 
   await expect(page.getByText("same as soft water caridina, no differences.")).toBeVisible();
   await expect(page.getByRole("img", { name: /^ph: 5.8 to 6.8/ })).toBeVisible();
   await expect(page.getByRole("region", { name: "grades" }).getByRole("listitem")).toHaveCount(7);
-  await page.getByRole("link", { name: "crystal black" }).click();
+  await page.getByRole("region", { name: "family tree" }).getByRole("link", { name: "crystal black" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("crystal black");
 });
 

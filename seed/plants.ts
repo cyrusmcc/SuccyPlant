@@ -15,6 +15,11 @@ const legacyPlant = z.object({
   summarySource: z.string().nullable(),
 });
 
+// Names keepers use that the 2021 data, with one common name per plant, did not carry.
+const moreNames: Partial<Record<string, string[]>> = {
+  "monstera deliciosa": ["swiss cheese plant"],
+};
+
 const slugify = (name: string) => name.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export const plantCareGroups: SeedCareGroup[] = [
@@ -35,7 +40,7 @@ function toTaxa(): SeedTaxon[] {
     summary: p.summary,
     ...(p.summarySource ? { summarySource: p.summarySource } : {}),
     care: Object.fromEntries(Object.entries(p.care).map(([key, value]) => [key, choice(value)])),
-    names: [p.commonName],
+    names: [p.commonName, ...(moreNames[p.scientificName] ?? [])],
   }));
   const listed = new Set(species.map((t) => t.slug));
   const genera = [...new Set(plants.filter((p) => p.rank === "species").map((p) => p.genus))]

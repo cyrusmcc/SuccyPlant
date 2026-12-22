@@ -1,5 +1,11 @@
 // DESIGN.md §5.2: a variant page leads with identification, grades and lineage.
+import { countLinksTo, linkedText } from "~/catalogue/links.server";
+import { variantPath } from "~/catalogue/paths";
 import { variantPage } from "~/catalogue/queries.server";
+import { variantShelves } from "~/catalogue/relations.server";
+import { LinkedText } from "~/catalogue/ui/LinkedText";
+import { PageFoot } from "~/catalogue/ui/PageFoot";
+import { SeeAlso } from "~/catalogue/ui/Shelf";
 import { Names } from "~/catalogue/ui/Names";
 import { CareSheet } from "~/care/CareSheet";
 import { getDb } from "~/db/client.server";
@@ -10,9 +16,18 @@ import type { Route } from "./+types/variant";
 
 export async function loader({ params }: Route.LoaderArgs) {
   const realm = realmFrom(params);
-  const page = await variantPage(getDb(), realm.slug, params.species, params.variant);
+  const db = getDb();
+  const page = await variantPage(db, realm.slug, params.species, params.variant);
   if (!page) notFound();
-  return { realm, ...page };
+  const path = variantPath(realm.slug, page.taxon.slug, page.variant.slug);
+  return {
+    realm,
+    ...page,
+    path,
+    identification: await linkedText(db, realm.slug, page.variant.identification, path),
+    shelves: await variantShelves(db, page.taxon, page.variant),
+    linksHere: await countLinksTo(db, path),
+  };
 }
 
 export const meta: Route.MetaFunction = ({ loaderData: data }) => [
@@ -21,6 +36,7 @@ export const meta: Route.MetaFunction = ({ loaderData: data }) => [
 
 export default function Variant({ loaderData }: Route.ComponentProps) {
   const { realm, taxon, group, names, variant, variantNames, parents, children, grades, layers } = loaderData;
+  const { identification, shelves, path, linksHere } = loaderData;
   const speciesHasOwnCare = Object.keys(taxon.care).length > 0;
   const speciesName = names[0] ?? taxon.scientificName;
   const speciesTo = `/${realm.slug}/${taxon.slug}`;
@@ -46,7 +62,9 @@ export default function Variant({ loaderData }: Route.ComponentProps) {
               <h2 id="id-heading" className="font-hand text-4xl">
                 how to tell
               </h2>
-              <p className="mt-1 max-w-2xl">{variant.identification}</p>
+              <p className="mt-1 max-w-2xl">
+                <LinkedText segments={identification} />
+              </p>
             </section>
           ) : null}
         </div>
@@ -109,6 +127,8 @@ export default function Variant({ loaderData }: Route.ComponentProps) {
       <div className="mt-10 max-w-3xl">
         <CareSheet fields={realm.careFields} layers={layers} level="variant" inheritsFrom={inheritsFrom} />
       </div>
+      <SeeAlso shelves={shelves} />
+      <PageFoot realm={realm.slug} path={path} linksHere={linksHere} />
     </main>
   );
 }

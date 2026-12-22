@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
 import { careGroups, grades, hobbyNames, tankmates, taxa, variantParents, variants } from "~/catalogue/schema";
+import { rebuildLinks } from "~/catalogue/links.server";
 import type { Db } from "~/db/client.server";
 import type { SeedCatalogue } from "./types";
 import { checkCatalogue } from "./validate";
@@ -73,4 +74,5 @@ export async function loadCatalogue(db: Db, catalogue: SeedCatalogue): Promise<v
       await tx.insert(tankmates).values({ subjectId, companionId, verdict: m.verdict, note: m.note });
     }
   });
+  await rebuildLinks(db);
 }

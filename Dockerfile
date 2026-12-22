@@ -23,4 +23,4 @@ COPY app ./app
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s CMD wget -qO- http://127.0.0.1:3000/healthz || exit 1
-CMD ["sh", "-c", "node_modules/.bin/tsx scripts/migrate.ts && exec node_modules/.bin/react-router-serve ./build/server/index.js"]
+CMD ["sh", "-c", "node_modules/.bin/tsx scripts/migrate.ts && node_modules/.bin/tsx scripts/rebuild-links.ts && exec node_modules/.bin/react-router-serve ./build/server/index.js"]

@@ -7,11 +7,14 @@ export default [
   route("sign-up", "routes/account/sign-up.tsx"),
   route("sign-in", "routes/account/sign-in.tsx"),
   route("sign-out", "routes/account/sign-out.ts"),
+  route("what-links-here", "routes/what-links-here.tsx"),
   route(":realm", "routes/realm/layout.tsx", [
     index("routes/realm/home.tsx"),
     route("care/:group", "routes/realm/care-group.tsx"),
     route("tankmates", "routes/realm/tankmates.tsx"),
-    route(":species", "routes/realm/species.tsx"),
+    route("a-to-z", "routes/realm/a-to-z.tsx"),
+    route("newest", "routes/realm/newest.tsx"),
+    route(":species", "routes/realm/taxon.tsx"),
     route(":species/:variant", "routes/realm/variant.tsx"),
   ]),
 ] satisfies RouteConfig;

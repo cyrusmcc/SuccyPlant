@@ -21,7 +21,7 @@ Grouped by feature, not by kind.
 | `public/doodles/` | the original pot doodles |
 | `drizzle/` | generated SQL migrations; never edited by hand |
 | `seed/` | the starting catalogue for all four realms, its checks, and the loader |
-| `scripts/` | `migrate.ts` and `seed.ts`, run through `npm run db:migrate` and `npm run db:seed` |
+| `scripts/` | `migrate.ts`, `seed.ts` and `rebuild-links.ts`; the first two run through `npm run db:migrate` and `npm run db:seed` |
 | `e2e/` | Playwright specs |
 | `Dockerfile`, `.github/workflows/` | the production image and the CI that verifies and builds it |
 
@@ -32,20 +32,39 @@ from the loader's data. `/healthz` answers `ok` for the deploy's health check.
 
 Every realm page sits under `app/routes/realm/layout.tsx`, which turns an unknown realm into a 404
 and sets `data-realm` so the accent follows. Under it: the realm home, `care/:group`, `tankmates`,
-`:species` and `:species/:variant`. Static segments win over `:species`, so no species slug may be
-`care` or `tankmates`, and no realm slug may be `healthz`, `api`, `sign-in`, `sign-up` or
-`sign-out`.
+`a-to-z`, `newest`, `:species` and `:species/:variant`. `:species` is any taxon, so a genus page and
+a species page are the same route (`taxon.tsx`), which lists the taxa under it. Static segments win
+over `:species`, so no taxon slug may be `care`, `tankmates`, `a-to-z` or `newest`, and no realm slug
+may be `healthz`, `api`, `sign-in`, `sign-up`, `sign-out` or `what-links-here`.
 
 Queries live in `app/catalogue/queries.server.ts`. Anything a component also needs, such as building
 care layers from rows (`layers.ts`) or wording tankmate questions (`tankmates.ts`), stays outside
 `.server` files, because React Router refuses a build where a component reaches server-only code.
 A loader that finds nothing throws `notFound()` from `app/realms/params.ts`.
 
+## Links between pages
+
+Every page leads somewhere (DESIGN.md §11). Three things do it:
+
+- **Names in text.** `linkify.ts` finds every other page's names in a summary, longest phrase first
+  and whole words only, and links each target once. A name the page is about, or one that belongs to
+  more than one page, stays plain rather than guessing.
+- **Shelves.** `relations.server.ts` builds the see-also rows: the same genus, the same care guide,
+  other lines or morphs of one species. They are queried per page and never stored.
+- **What links here.** `links.server.ts` turns every relation and every linked name into rows of
+  `page_links` (from, to, why). `rebuildLinks` replaces the whole table in one transaction; the seed
+  calls it and the container runs `scripts/rebuild-links.ts` on start, so the table always matches
+  the catalogue it was built from. `/what-links-here?to=` and each page's foot read it.
+
+Paths to pages come from `paths.ts`, the one place a catalogue URL is spelled.
+
 ## Realms
 
 `app/realms/realms.ts` defines each realm and parses it through `realmSchema` at import, so a bad
 config fails at startup and in tests rather than on a page. Components set `data-realm` on an
-element to switch the accent colour for everything inside it.
+element to switch the accent colour for everything inside it. The accent tokens are declared with
+`@theme inline` so each utility reads `--realm-accent` where it is used; a plain `@theme` token
+resolves the variable once at the root, and every realm showed the default accent.
 
 ## Database
 

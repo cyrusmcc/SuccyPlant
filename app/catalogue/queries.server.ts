@@ -71,15 +71,17 @@ export async function careGroupPage(db: Db, realm: RealmSlug, slug: string) {
   };
 }
 
-export async function speciesPage(db: Db, realm: RealmSlug, slug: string) {
+export async function taxonPage(db: Db, realm: RealmSlug, slug: string) {
   const [taxon] = await db.select().from(taxa).where(and(eq(taxa.realm, realm), eq(taxa.slug, slug)));
   if (!taxon) return undefined;
   const [group] = taxon.careGroupId === null ? [] : await db.select().from(careGroups).where(eq(careGroups.id, taxon.careGroupId));
   const [parent] = taxon.parentId === null ? [] : await db.select().from(taxa).where(eq(taxa.id, taxon.parentId));
   const variantRows = await db.select().from(variants).where(eq(variants.taxonId, taxon.id)).orderBy(asc(variants.name));
-  const names = await namesFor(db, "taxonId", [taxon.id]);
+  const childRows = await db.select().from(taxa).where(eq(taxa.parentId, taxon.id)).orderBy(asc(taxa.scientificName));
+  const names = await namesFor(db, "taxonId", [taxon.id, ...childRows.map((c) => c.id)]);
   return {
     taxon,
+    children: childRows.map((c) => ({ ...c, names: names.get(c.id) ?? [] })),
     group,
     parent,
     names: names.get(taxon.id) ?? [],
@@ -89,7 +91,7 @@ export async function speciesPage(db: Db, realm: RealmSlug, slug: string) {
 }
 
 export async function variantPage(db: Db, realm: RealmSlug, speciesSlug: string, slug: string) {
-  const parentPage = await speciesPage(db, realm, speciesSlug);
+  const parentPage = await taxonPage(db, realm, speciesSlug);
   if (!parentPage) return undefined;
   const variant = parentPage.variants.find((v) => v.slug === slug);
   if (!variant) return undefined;

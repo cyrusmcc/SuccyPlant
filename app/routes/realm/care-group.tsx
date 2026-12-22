@@ -1,5 +1,11 @@
 // DESIGN.md §4.1: a care group is where shared care is written.
+import { countLinksTo, linkedText } from "~/catalogue/links.server";
+import { groupPath } from "~/catalogue/paths";
 import { careGroupPage, tankmateGuide } from "~/catalogue/queries.server";
+import { careGroupShelves } from "~/catalogue/relations.server";
+import { LinkedText } from "~/catalogue/ui/LinkedText";
+import { PageFoot } from "~/catalogue/ui/PageFoot";
+import { SeeAlso } from "~/catalogue/ui/Shelf";
 import { TankmateList } from "~/catalogue/ui/TankmateList";
 import { CareSheet } from "~/care/CareSheet";
 import { getDb } from "~/db/client.server";
@@ -30,13 +36,22 @@ export async function loader({ params }: Route.LoaderArgs) {
     verdict: r.verdict,
     note: r.note,
   }));
-  return { realm, ...page, tankmates };
+  const path = groupPath(realm.slug, page.group.slug);
+  return {
+    realm,
+    ...page,
+    tankmates,
+    path,
+    summary: await linkedText(db, realm.slug, page.group.summary, path),
+    shelves: await careGroupShelves(db, realm.slug, page.group.id),
+    linksHere: await countLinksTo(db, path),
+  };
 }
 
 export const meta: Route.MetaFunction = ({ loaderData: data }) => [{ title: `${data.group.name} · ${data.realm.brand}` }];
 
 export default function CareGroup({ loaderData }: Route.ComponentProps) {
-  const { realm, group, layers, members, tankmates } = loaderData;
+  const { realm, group, layers, members, tankmates, summary, shelves, path, linksHere } = loaderData;
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
       <nav aria-label="breadcrumb" className="text-sm text-muted">
@@ -45,7 +60,9 @@ export default function CareGroup({ loaderData }: Route.ComponentProps) {
       <div className="mt-4 grid gap-8 md:grid-cols-[1fr_20rem]">
         <div>
           <h1 className="font-hand text-7xl leading-none">{group.name}</h1>
-          <p className="mt-4 max-w-2xl">{group.summary}</p>
+          <p className="mt-4 max-w-2xl">
+            <LinkedText segments={summary} />
+          </p>
         </div>
         <PhotoSlot label="no photos yet" />
       </div>
@@ -88,6 +105,8 @@ export default function CareGroup({ loaderData }: Route.ComponentProps) {
           </div>
         </section>
       ) : null}
+      <SeeAlso shelves={shelves} />
+      <PageFoot realm={realm.slug} path={path} linksHere={linksHere} />
     </main>
   );
 }

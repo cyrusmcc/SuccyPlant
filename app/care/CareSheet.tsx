@@ -39,6 +39,7 @@ export function CareSheet({ fields, layers, level, inheritsFrom }: Props) {
   const resolved = resolveCare(fields, layers);
   const shown = resolved.filter((r) => r.value !== undefined);
   const ownValues = shown.filter((r) => r.setBy?.level === level);
+  const inherits = inheritsFrom !== undefined && ownValues.length < shown.length;
   const sourced = shown.filter((r) => r.source !== undefined);
 
   return (
@@ -46,7 +47,7 @@ export function CareSheet({ fields, layers, level, inheritsFrom }: Props) {
       <h2 id="care-heading" className="font-hand text-4xl">
         care
       </h2>
-      {inheritsFrom ? (
+      {inherits ? (
         <p className="mt-1">
           {ownValues.length === 0 ? "same as " : "mostly the same as "}
           <TextLink to={inheritsFrom.to}>

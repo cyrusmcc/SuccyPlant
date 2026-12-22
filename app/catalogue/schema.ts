@@ -1,6 +1,6 @@
 // DESIGN.md §4, §5 and §6: care groups, the taxonomic tree, variants, hobby names and tankmates.
 import { sql } from "drizzle-orm";
-import { type AnyPgColumn, check, integer, jsonb, pgEnum, pgTable, primaryKey, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
+import { type AnyPgColumn, check, index, integer, jsonb, pgEnum, pgTable, primaryKey, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
 import type { CareSources, CareValues } from "~/care/resolve";
 
 export const realmEnum = pgEnum("realm", ["shrimp", "fish", "plants", "reptiles"]);
@@ -132,4 +132,19 @@ export const tankmates = pgTable(
     source: text("source"),
   },
   (t) => [primaryKey({ columns: [t.subjectId, t.companionId] }), check("tankmate_not_self", sql`${t.subjectId} <> ${t.companionId}`)],
+);
+
+/**
+ * DESIGN.md §11: every link a catalogue page shows, so "what links here" is one lookup. Derived
+ * from the rest of the catalogue and rebuilt whole by `rebuildLinks`; never edited directly.
+ */
+export const pageLinks = pgTable(
+  "page_links",
+  {
+    fromPath: text("from_path").notNull(),
+    fromTitle: text("from_title").notNull(),
+    toPath: text("to_path").notNull(),
+    relation: text("relation").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.fromPath, t.toPath, t.relation] }), index("page_links_to").on(t.toPath)],
 );
