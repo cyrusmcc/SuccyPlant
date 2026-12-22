@@ -1,5 +1,6 @@
 // DESIGN.md §5.5 and §5.6: a gene's page, how it passes on and every variant built on it.
 import { genePath, taxonPath, variantPath } from "~/catalogue/paths";
+import { Heart } from "~/lists/ui/Heart";
 import { PageFoot } from "~/catalogue/ui/PageFoot";
 import { getDb } from "~/db/client.server";
 import { pageFoot } from "~/explore/explore.server";
@@ -11,13 +12,13 @@ import { PhotoSlot } from "~/ui/PhotoSlot";
 import { TextLink } from "~/ui/TextLink";
 import type { Route } from "./+types/gene";
 
-export async function loader({ params }: Route.LoaderArgs) {
+export async function loader({ request, params }: Route.LoaderArgs) {
   const realm = realmFrom(params);
   const db = getDb();
   const page = await genePage(db, realm.slug, params.species, params.gene);
   if (!page) notFound();
   const path = genePath(realm.slug, page.taxon.slug, page.gene.slug);
-  return { realm, ...page, path, foot: await pageFoot(db, path) };
+  return { realm, ...page, path, foot: await pageFoot(db, path, request) };
 }
 
 export const meta: Route.MetaFunction = ({ loaderData: data }) => [{ title: `${data.gene.name} · ${data.realm.brand}` }];
@@ -38,6 +39,7 @@ export default function Gene({ loaderData }: Route.ComponentProps) {
         <div>
           <p className="font-mono text-xs text-muted">a gene in {speciesName}</p>
           <h1 className="font-hand text-7xl leading-none">{gene.name}</h1>
+          <Heart path={path} state={foot.favourite} />
           <p className="mt-3 max-w-2xl">{gene.look}</p>
           <dl className="mt-6 grid max-w-2xl gap-x-6 gap-y-2 sm:grid-cols-[9rem_1fr]">
             <dt className="text-muted">inherited</dt>

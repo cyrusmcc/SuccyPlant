@@ -6,6 +6,7 @@ import { genePath, taxonPath } from "~/catalogue/paths";
 import { taxonPage, tankmateGuide } from "~/catalogue/queries.server";
 import { speciesShelves } from "~/catalogue/relations.server";
 import { Names } from "~/catalogue/ui/Names";
+import { Heart } from "~/lists/ui/Heart";
 import { PageFoot } from "~/catalogue/ui/PageFoot";
 import { SeeAlso } from "~/catalogue/ui/Shelf";
 import { Summary } from "~/catalogue/ui/Summary";
@@ -17,7 +18,7 @@ import { PhotoSlot } from "~/ui/PhotoSlot";
 import { TextLink } from "~/ui/TextLink";
 import type { Route } from "./+types/taxon";
 
-export async function loader({ params }: Route.LoaderArgs) {
+export async function loader({ request, params }: Route.LoaderArgs) {
   const realm = realmFrom(params);
   const db = getDb();
   const page = await taxonPage(db, realm.slug, params.species);
@@ -40,7 +41,7 @@ export async function loader({ params }: Route.LoaderArgs) {
     summary: await linkedText(db, realm.slug, page.taxon.summary, path),
     shelves: await speciesShelves(db, page.taxon),
     genes: await speciesGenes(db, page.taxon.id),
-    foot: await pageFoot(db, path),
+    foot: await pageFoot(db, path, request),
   };
 }
 
@@ -67,6 +68,7 @@ export default function Taxon({ loaderData }: Route.ComponentProps) {
       <div className="mt-4 grid gap-8 md:grid-cols-[1fr_20rem]">
         <div>
           <Names names={names} scientificName={taxon.scientificName} />
+          <Heart path={path} state={foot.favourite} />
           <p className="text-sm text-muted">
             {taxon.rank}
             {parent ? (

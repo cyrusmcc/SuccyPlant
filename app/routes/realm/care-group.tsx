@@ -5,6 +5,7 @@ import { groupPath } from "~/catalogue/paths";
 import { careGroupPage, tankmateGuide } from "~/catalogue/queries.server";
 import { careGroupShelves } from "~/catalogue/relations.server";
 import { LinkedText } from "~/catalogue/ui/LinkedText";
+import { Heart } from "~/lists/ui/Heart";
 import { PageFoot } from "~/catalogue/ui/PageFoot";
 import { SeeAlso } from "~/catalogue/ui/Shelf";
 import { TankmateList } from "~/catalogue/ui/TankmateList";
@@ -15,7 +16,7 @@ import { PhotoSlot } from "~/ui/PhotoSlot";
 import { TextLink } from "~/ui/TextLink";
 import type { Route } from "./+types/care-group";
 
-export async function loader({ params }: Route.LoaderArgs) {
+export async function loader({ request, params }: Route.LoaderArgs) {
   const realm = realmFrom(params);
   const db = getDb();
   const page = await careGroupPage(db, realm.slug, params.group);
@@ -45,7 +46,7 @@ export async function loader({ params }: Route.LoaderArgs) {
     path,
     summary: await linkedText(db, realm.slug, page.group.summary, path),
     shelves: await careGroupShelves(db, realm.slug, page.group.id),
-    foot: await pageFoot(db, path),
+    foot: await pageFoot(db, path, request),
   };
 }
 
@@ -61,6 +62,7 @@ export default function CareGroup({ loaderData }: Route.ComponentProps) {
       <div className="mt-4 grid gap-8 md:grid-cols-[1fr_20rem]">
         <div>
           <h1 className="font-hand text-7xl leading-none">{group.name}</h1>
+          <Heart path={path} state={foot.favourite} />
           <p className="mt-4 max-w-2xl">
             <LinkedText segments={summary} />
           </p>

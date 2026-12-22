@@ -13,6 +13,7 @@ Grouped by feature, not by kind.
 | `app/realms/` | the realm configs (`realms.ts`) and their Zod schema; the only place a realm's fields are defined |
 | `app/care/` | care resolution: inheriting values down group, species and variant (DESIGN.md §4.1) |
 | `app/genes/` | genes and traits of a species and the genes each variant is made of (DESIGN.md §5.5, §5.6) |
+| `app/lists/` | favourites, their private notes and named lists (DESIGN.md §12) |
 | `app/explore/` | the trail, keep going, random page and realm ring (DESIGN.md §11) |
 | `app/catalogue/` | the catalogue tables: care groups, taxa, variants, grades, lineage, hobby names, tankmates |
 | `app/db/` | the Postgres pool (`client.server.ts`) and the migrated test database helper (`testing.ts`) |
@@ -37,7 +38,8 @@ and sets `data-realm` so the accent follows. Under it: the realm home, `care/:gr
 `a-to-z`, `newest`, `random`, `genes`, `:species`, `:species/:variant` and `:species/genes/:gene`. `:species` is any taxon, so a genus page and
 a species page are the same route (`taxon.tsx`), which lists the taxa under it. Static segments win
 over `:species`, so no taxon slug may be one of `realmPageSlugs` in `paths.ts` (seed validation refuses it), and no realm slug
-may be `healthz`, `api`, `sign-in`, `sign-up`, `sign-out` or `what-links-here`.
+may be `healthz`, `api`, `sign-in`, `sign-up`, `sign-out`, `what-links-here`, `favourite`, `my` or
+`lists`.
 
 Queries live in `app/catalogue/queries.server.ts`. Anything a component also needs, such as building
 care layers from rows (`layers.ts`) or wording tankmate questions (`tankmates.ts`), stays outside
@@ -103,3 +105,13 @@ Better Auth, email and password, sessions in a cookie. `getAuth()` builds it on 
 answer under `/api/auth/*`; the site's forms don't call them over HTTP but through `auth.api` in
 their actions, then pass its `Set-Cookie` headers on with the redirect (`session.server.ts`). The
 root loader reads the session for every page so the header can greet the keeper.
+
+## Favourites and lists
+
+A favourite points at a page by its path, like `page_links`, so one table holds species, morphs,
+genes and care guides alike, and a reloaded catalogue keeps them as long as pages keep their
+addresses. Titles come from `page_links` when read, and the favourite action refuses a path that
+isn't a page. Lists have random ids, so a private list's address can't be guessed; `/lists/:id`
+answers 404 to anyone but its keeper until it is shared. Notes never leave `/my/lists`. Every change
+goes through `changeLists`, which checks the keeper owns the list and the favourite first. Deleting
+an account deletes its favourites and lists.

@@ -25,6 +25,7 @@ export function SiteHeader({ keeper }: { keeper: { name: string } | null }) {
           {keeper ? (
             <>
               <span>hi {keeper.name}</span>
+              <TextLink to="/my/lists">your lists</TextLink>
               <Form method="post" action="/sign-out">
                 <button type="submit" className="underline decoration-hairline decoration-2 underline-offset-4">
                   sign out

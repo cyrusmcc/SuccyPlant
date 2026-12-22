@@ -2,7 +2,9 @@
 import { sql } from "drizzle-orm";
 import type { Db } from "~/db/client.server";
 import type { RealmSlug } from "~/realms/schema";
+import { currentKeeper } from "~/auth/auth.server";
 import { countLinksTo } from "~/catalogue/links.server";
+import { favouriteState } from "~/lists/queries.server";
 import type { TrailEntry } from "./trail";
 
 const NEARBY_LIMIT = 12;
@@ -39,8 +41,13 @@ export async function nearby(db: Db, path: string): Promise<TrailEntry[]> {
   return rows;
 }
 
-/** Everything the foot of a catalogue page shows, read together. */
-export async function pageFoot(db: Db, path: string) {
-  const [linksHere, near] = await Promise.all([countLinksTo(db, path), nearby(db, path)]);
-  return { linksHere, nearby: near };
+/** Everything around a catalogue page's own content, read together: its favourites and its foot. */
+export async function pageFoot(db: Db, path: string, request: Request) {
+  const keeper = await currentKeeper(request);
+  const [linksHere, near, favourite] = await Promise.all([
+    countLinksTo(db, path),
+    nearby(db, path),
+    favouriteState(db, keeper?.id ?? null, path),
+  ]);
+  return { linksHere, nearby: near, favourite };
 }

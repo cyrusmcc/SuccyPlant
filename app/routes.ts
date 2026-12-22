@@ -8,6 +8,9 @@ export default [
   route("sign-in", "routes/account/sign-in.tsx"),
   route("sign-out", "routes/account/sign-out.ts"),
   route("what-links-here", "routes/what-links-here.tsx"),
+  route("favourite", "routes/favourite.tsx"),
+  route("my/lists", "routes/my-lists.tsx"),
+  route("lists/:id", "routes/list.tsx"),
   route(":realm", "routes/realm/layout.tsx", [
     index("routes/realm/home.tsx"),
     route("care/:group", "routes/realm/care-group.tsx"),

@@ -4,8 +4,9 @@ import * as auth from "~/auth/schema";
 import { requireEnv } from "~/env.server";
 import * as catalogue from "~/catalogue/schema";
 import * as genes from "~/genes/schema";
+import * as lists from "~/lists/schema";
 
-export const schema = { ...catalogue, ...genes, ...auth };
+export const schema = { ...catalogue, ...genes, ...lists, ...auth };
 
 export function createDb(connectionString: string) {
   const pool = new pg.Pool({ connectionString });

@@ -7,6 +7,7 @@ import { variantPath } from "~/catalogue/paths";
 import { variantPage } from "~/catalogue/queries.server";
 import { variantShelves } from "~/catalogue/relations.server";
 import { LinkedText } from "~/catalogue/ui/LinkedText";
+import { Heart } from "~/lists/ui/Heart";
 import { PageFoot } from "~/catalogue/ui/PageFoot";
 import { SeeAlso } from "~/catalogue/ui/Shelf";
 import { Names } from "~/catalogue/ui/Names";
@@ -17,7 +18,7 @@ import { PhotoSlot } from "~/ui/PhotoSlot";
 import { TextLink } from "~/ui/TextLink";
 import type { Route } from "./+types/variant";
 
-export async function loader({ params }: Route.LoaderArgs) {
+export async function loader({ request, params }: Route.LoaderArgs) {
   const realm = realmFrom(params);
   const db = getDb();
   const page = await variantPage(db, realm.slug, params.species, params.variant);
@@ -30,7 +31,7 @@ export async function loader({ params }: Route.LoaderArgs) {
     identification: await linkedText(db, realm.slug, page.variant.identification, path),
     shelves: await variantShelves(db, page.taxon, page.variant),
     recipe: await variantRecipe(db, page.variant.id),
-    foot: await pageFoot(db, path),
+    foot: await pageFoot(db, path, request),
   };
 }
 
@@ -61,6 +62,7 @@ export default function Variant({ loaderData }: Route.ComponentProps) {
         <div>
           <Names names={[variant.name, ...variantNames]} scientificName={taxon.scientificName} />
           <p className="text-sm text-muted">a {variant.kind} of {speciesName}</p>
+          <Heart path={path} state={foot.favourite} />
           {recipe.length > 0 ? (
             <p className="mt-3">
               <span className="text-muted">made of </span>
