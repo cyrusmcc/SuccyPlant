@@ -63,6 +63,8 @@ How it is set up:
   `openssl rand -base64 32` and kept), `BETTER_AUTH_URL=https://succy.icdtea.com`.
 - **DNS:** a wildcard `*.icdtea.com` record already points at the server; Coolify issues the
   certificate.
+- **Form posts:** the host is listed in `allowedActionOrigins` in `react-router.config.ts`. A new
+  domain goes there too, or React Router refuses every form post as cross-site.
 - **Catalogue:** seeded once on the first deploy, from the app's terminal:
   `node_modules/.bin/tsx scripts/seed.ts --first-deploy`. It refuses if the catalogue already has
   anything in it, so running it again is harmless.

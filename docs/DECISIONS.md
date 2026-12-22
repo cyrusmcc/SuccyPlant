@@ -31,6 +31,13 @@ still to be chosen.
 One cookie and one deploy, and a keeper moving between realms stays signed in without cross-domain
 session work.
 
+### The site's own host is in `allowedActionOrigins`
+
+Traefik ends TLS and forwards plain HTTP, and react-router-serve does not trust its forwarded
+headers, so the server sees an `http://` request while browsers send an `https://` Origin. React
+Router's cross-site check refused every form post, sign-up and sign-in included, until
+`succy.icdtea.com` was listed in `react-router.config.ts`.
+
 ### One Docker image, migrations on start
 Coolify builds the `Dockerfile`. The container applies pending migrations before it serves, so a
 deploy can never run new code on an old schema. Migrations and the first-deploy seed run from their
