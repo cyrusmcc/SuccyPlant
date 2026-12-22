@@ -23,12 +23,13 @@ export default function Genes({ loaderData }: Route.ComponentProps) {
       <h1 className="mt-4 font-hand text-6xl leading-none">every gene in {realm.name}</h1>
       {species.length === 0 ? <p className="mt-4 text-muted">no genes written up here yet.</p> : null}
       {species.map((s) => (
-        <section key={s.taxonSlug} aria-label={s.scientificName} className="mt-8">
+        <section key={s.taxonSlug} aria-label={s.name} className="mt-8">
           <h2 className="font-hand text-4xl">
             <TextLink to={taxonPath(realm.slug, s.taxonSlug)} className="no-underline">
-              <span className="italic">{s.scientificName}</span>
+              {s.name}
             </TextLink>
           </h2>
+          <p className="text-sm italic text-muted">{s.scientificName}</p>
           <ul className="mt-2 grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
             {s.genes.map((g) => (
               <li key={g.slug}>

@@ -38,7 +38,10 @@ describe.runIf(handle)("genes and the morphs built from them", () => {
 
   it("indexes every gene in the realm by species", async () => {
     const species = await realmGenes(db, "reptiles");
-    expect(species.map((s) => s.scientificName)).toEqual(["eublepharis macularius", "python regius"]);
+    expect(species.map((s) => [s.name, s.scientificName])).toEqual([
+      ["leopard gecko", "eublepharis macularius"],
+      ["ball python", "python regius"],
+    ]);
     expect(await realmGenes(db, "shrimp")).toEqual([]);
   });
 

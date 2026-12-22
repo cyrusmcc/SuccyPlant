@@ -70,14 +70,20 @@ export async function genePage(db: Db, realm: RealmSlug, speciesSlug: string, sl
 /** Every gene in the realm, grouped by the species it belongs to. */
 export async function realmGenes(db: Db, realm: RealmSlug) {
   const rows = await db
-    .select({ slug: genes.slug, name: genes.name, inheritance: genes.inheritance, taxonSlug: taxa.slug, scientificName: taxa.scientificName })
+    .select({ slug: genes.slug, name: genes.name, inheritance: genes.inheritance, taxonId: taxa.id, taxonSlug: taxa.slug, scientificName: taxa.scientificName })
     .from(genes)
     .innerJoin(taxa, eq(taxa.id, genes.taxonId))
     .where(eq(taxa.realm, realm))
     .orderBy(asc(taxa.scientificName), asc(genes.name));
-  const bySpecies = new Map<string, { taxonSlug: string; scientificName: string; genes: typeof rows }>();
+  const names = await db
+    .select({ taxonId: hobbyNames.taxonId, name: hobbyNames.name })
+    .from(hobbyNames)
+    .innerJoin(genes, eq(genes.taxonId, hobbyNames.taxonId))
+    .orderBy(asc(hobbyNames.id));
+  const bySpecies = new Map<string, { taxonSlug: string; scientificName: string; name: string; genes: typeof rows }>();
   for (const r of rows) {
-    const entry = bySpecies.get(r.taxonSlug) ?? { taxonSlug: r.taxonSlug, scientificName: r.scientificName, genes: [] };
+    const name = names.find((n) => n.taxonId === r.taxonId)?.name ?? r.scientificName;
+    const entry = bySpecies.get(r.taxonSlug) ?? { taxonSlug: r.taxonSlug, scientificName: r.scientificName, name, genes: [] };
     entry.genes.push(r);
     bySpecies.set(r.taxonSlug, entry);
   }
