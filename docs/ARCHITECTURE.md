@@ -110,13 +110,17 @@ root loader reads the session for every page so the header can greet the keeper.
 ## Open data
 
 `scripts/import-open-data.ts` fills the catalogue from open sources, one realm at a time: GBIF
-matches each hobby genus and lists its accepted species, one Wikidata query per hundred species
-finds names, the English Wikipedia article and a Commons photo, then each kept species gets its
-article's intro and the photo's credit. A species without an article is left out. Every source
+matches each hobby genus and lists its accepted species, one Wikidata query per forty species
+finds names, the English Wikipedia article and where its photos are, then each kept species gets its
+article's intro and up to eight credited photos: the one Wikidata chose, its Commons category, and
+iNaturalist (`opendata/photos.ts`). Commons has no category per line or morph, so theirs are picked by
+hand in `opendata/variant-photos.ts`. A species without an article is left out. Every source
 answer is parsed with Zod, and all network access goes through one `FetchJson`, which the tests
 replace with recorded answers in `opendata/fixtures/`; the browser tests load the same sample.
 The writer adds what is missing and fills only empty fields, so it never overwrites the seed or a
-keeper, and running it twice changes nothing. Photos stay on Commons and show their credit.
+keeper, and running it twice changes nothing. Photos stay where they are hosted and show their credit.
+The first photo of a page is its cover on cards elsewhere; a genus or care guide borrows one from a
+species it holds (`app/catalogue/photos.server.ts`).
 
 ## Favourites and lists
 

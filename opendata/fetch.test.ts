@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { retryDelay } from "./fetch";
+import { pacer, retryDelay } from "./fetch";
 
 it("waits as long as a busy source asks", () => {
   expect(retryDelay(429, "30", 1)).toBe(30_000);
@@ -15,4 +15,10 @@ it("gives up on a real failure, and after enough tries", () => {
   expect(retryDelay(400, null, 1)).toBeUndefined();
   expect(retryDelay(500, null, 1)).toBeUndefined();
   expect(retryDelay(429, "1", 6)).toBeUndefined();
+});
+
+it("spaces requests to one source apart, slower for iNaturalist, without holding up the others", () => {
+  const wait = pacer(() => 1000);
+  expect([1, 2, 3].map(() => wait("https://api.gbif.org/a"))).toEqual([0, 250, 500]);
+  expect([1, 2].map(() => wait("https://api.inaturalist.org/a"))).toEqual([0, 1100]);
 });

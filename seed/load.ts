@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { careGroups, grades, hobbyNames, tankmates, taxa, variantParents, variants } from "~/catalogue/schema";
+import { careGroups, grades, hobbyNames, photos, tankmates, taxa, variantParents, variants } from "~/catalogue/schema";
 import { rebuildLinks } from "~/catalogue/links.server";
 import { genes, variantGenes } from "~/genes/schema";
 import type { Db } from "~/db/client.server";
@@ -13,7 +13,7 @@ export async function loadCatalogue(db: Db, catalogue: SeedCatalogue): Promise<v
 
   await db.transaction(async (tx) => {
     await tx.execute(
-      sql`truncate ${variantGenes}, ${genes}, ${tankmates}, ${hobbyNames}, ${grades}, ${variantParents}, ${variants}, ${taxa}, ${careGroups} restart identity`,
+      sql`truncate ${photos}, ${variantGenes}, ${genes}, ${tankmates}, ${hobbyNames}, ${grades}, ${variantParents}, ${variants}, ${taxa}, ${careGroups} restart identity`,
     );
 
     const groupIds = new Map<string, number>();

@@ -1,11 +1,13 @@
 // DESIGN.md §13: imported layers fill gaps and never overwrite what keepers or the seed wrote.
-import { and, eq } from "drizzle-orm";
+import { and, eq, max } from "drizzle-orm";
 import { rebuildLinks } from "~/catalogue/links.server";
 import { realmPageSlugs } from "~/catalogue/paths";
-import { hobbyNames, taxa } from "~/catalogue/schema";
+import { hobbyNames, type Photo, photos, taxa, variants } from "~/catalogue/schema";
 import type { Db } from "~/db/client.server";
 import type { RealmSlug } from "~/realms/schema";
 import type { ImportedGenus, ImportedSpecies } from "./gather";
+import { PHOTOS_PER_PAGE } from "./photos";
+import type { ImportedVariant } from "./variant-photos";
 import { WIKIPEDIA_SOURCE } from "./wikimedia";
 
 export const slugFor = (scientificName: string) => scientificName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -33,6 +35,20 @@ async function addNames(tx: Tx, taxonId: number, names: readonly string[]): Prom
   return fresh.length;
 }
 
+type Owner = { taxonId: number } | { variantId: number };
+
+/** Adds the photos a page doesn't have yet after the ones it has, up to a page's worth. */
+async function addPhotos(tx: Tx, owner: Owner, found: readonly Photo[]): Promise<number> {
+  const mine = "taxonId" in owner ? eq(photos.taxonId, owner.taxonId) : eq(photos.variantId, owner.variantId);
+  const have = new Set((await tx.select({ page: photos.page }).from(photos).where(mine)).map((p) => p.page));
+  const fresh = found.filter((p) => !have.has(p.page)).slice(0, Math.max(0, PHOTOS_PER_PAGE - have.size));
+  if (fresh.length === 0) return 0;
+  const [last] = await tx.select({ position: max(photos.position) }).from(photos).where(mine);
+  const start = (last?.position ?? -1) + 1;
+  await tx.insert(photos).values(fresh.map((p, i) => ({ ...p, ...owner, position: start + i })));
+  return fresh.length;
+}
+
 /** Adds a species, or fills only the empty parts of one already there. */
 async function writeSpecies(tx: Tx, realm: RealmSlug, parentId: number, s: ImportedSpecies): Promise<keyof ImportCounts> {
   const slug = slugFor(s.name);
@@ -50,24 +66,25 @@ async function writeSpecies(tx: Tx, realm: RealmSlug, parentId: number, s: Impor
         summary: s.summary ?? "",
         summarySource: s.summary ? WIKIPEDIA_SOURCE : null,
         synonyms: s.synonyms,
-        photo: s.photo ?? null,
         gbifKey: s.gbifKey,
         wikidataId: s.wikidataId,
       })
       .returning({ id: taxa.id });
-    if (row) await addNames(tx, row.id, s.names);
+    if (row) {
+      await addNames(tx, row.id, s.names);
+      await addPhotos(tx, { taxonId: row.id }, s.photos);
+    }
     return "created";
   }
   const fill = {
     ...(existing.parentId === null ? { parentId } : {}),
     ...(existing.summary === "" && s.summary ? { summary: s.summary, summarySource: WIKIPEDIA_SOURCE } : {}),
     ...(existing.synonyms.length === 0 && s.synonyms.length > 0 ? { synonyms: s.synonyms } : {}),
-    ...(existing.photo === null && s.photo ? { photo: s.photo } : {}),
     ...(existing.gbifKey === null ? { gbifKey: s.gbifKey } : {}),
     ...(existing.wikidataId === null ? { wikidataId: s.wikidataId } : {}),
   };
   if (Object.keys(fill).length > 0) await tx.update(taxa).set(fill).where(eq(taxa.id, existing.id));
-  const added = await addNames(tx, existing.id, s.names);
+  const added = (await addNames(tx, existing.id, s.names)) + (await addPhotos(tx, { taxonId: existing.id }, s.photos));
   return Object.keys(fill).length > 0 || added > 0 ? "filled" : "unchanged";
 }
 
@@ -81,4 +98,21 @@ export async function writeImport(db: Db, realm: RealmSlug, genera: readonly Imp
   });
   await rebuildLinks(db);
   return counts;
+}
+
+/** Adds photos to lines and morphs already in the catalogue, and says how many that was. */
+export async function writeVariantPhotos(db: Db, realm: RealmSlug, gathered: readonly ImportedVariant[]): Promise<number> {
+  return db.transaction(async (tx) => {
+    let added = 0;
+    for (const { species, variant, photos: found } of gathered) {
+      const [row] = await tx
+        .select({ id: variants.id })
+        .from(variants)
+        .innerJoin(taxa, eq(taxa.id, variants.taxonId))
+        .where(and(eq(taxa.realm, realm), eq(taxa.slug, species), eq(variants.slug, variant)));
+      if (row) added += await addPhotos(tx, { variantId: row.id }, found);
+      else console.log(`${realm}: no page for ${species}/${variant}, its photos were skipped`);
+    }
+    return added;
+  });
 }

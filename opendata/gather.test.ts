@@ -1,14 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { sampleFetch } from "./fixtures/caridina";
+import type { Photo } from "~/catalogue/schema";
+import { commonsFile, sampleFetch } from "./fixtures/caridina";
 import { gatherGenus } from "./gather";
 import { genusKey } from "./gbif";
+import { photographer } from "./inaturalist";
+import { speciesPhotos } from "./photos";
 import { query } from "./wikidata";
-
-const shrimp = { kingdom: "Animalia", class: "Malacostraca" };
 import { plainText } from "./wikimedia";
 
+const shrimp = { kingdom: "Animalia", class: "Malacostraca" };
 describe("gathering a genus from the open sources", () => {
-  it("keeps only species with an article, with names, synonyms, intro and a credited photo", async () => {
+  it("keeps only species with an article, with names, synonyms, intro and credited photos", async () => {
     const genus = await gatherGenus(sampleFetch, "caridina", shrimp, 300);
     expect(genus?.gbifKey).toBe(100);
     expect(genus?.species.map((s) => s.name)).toEqual(["caridina cantonensis", "caridina multidentata"]);
@@ -19,14 +21,38 @@ describe("gathering a genus from the open sources", () => {
       names: ["amano shrimp", "japanese swamp shrimp"],
       synonyms: ["caridina japonica"],
       summary: "Caridina multidentata, the Amano shrimp, eats algae.",
-      photo: {
-        url: "https://upload.wikimedia.org/amano-800px.jpg",
-        page: "https://commons.wikimedia.org/wiki/File:Amano_shrimp.jpg",
-        credit: "A. Keeper & friend",
-        licence: "cc by-sa 3.0",
-      },
+      photos: [
+        {
+          url: "https://upload.wikimedia.org/amano-800px.jpg",
+          page: "https://commons.wikimedia.org/wiki/File:Amano_shrimp.jpg",
+          credit: "A. Keeper & friend",
+          licence: "cc by-sa 3.0",
+          source: "wikimedia commons",
+        },
+        {
+          url: "https://upload.wikimedia.org/Amano_on_moss.jpg",
+          page: "https://commons.wikimedia.org/wiki/File:Amano_on_moss.jpg",
+          credit: "B. Keeper",
+          licence: "cc0",
+          source: "wikimedia commons",
+        },
+        {
+          url: "https://inaturalist-open-data.s3.amazonaws.com/photos/1/medium.jpg",
+          page: "https://www.inaturalist.org/photos/1",
+          credit: "river walker",
+          licence: "cc by 4.0",
+          source: "inaturalist",
+        },
+        {
+          url: "https://inaturalist-open-data.s3.amazonaws.com/photos/4/medium.jpeg",
+          page: "https://www.inaturalist.org/photos/4",
+          credit: "stream finder",
+          licence: "cc0",
+          source: "inaturalist",
+        },
+      ],
     });
-    expect(genus?.species[0]?.photo).toBeUndefined();
+    expect(genus?.species[0]?.photos).toEqual([]);
   });
 
   it("stops at the limit", async () => {
@@ -48,6 +74,23 @@ describe("gathering a genus from the open sources", () => {
     const q = query([{ key: 1, canonical: "Caridina mariae" }, { key: 22, canonical: 'Odd "quoted"' }]);
     expect(q).toContain('VALUES (?gbif ?taxon) { ("1" "Caridina mariae") ("22" "Odd quoted") }');
     expect(q).toContain("UNION { ?item wdt:P225 ?taxon. }");
+  });
+
+  it("reads the photographer out of an iNaturalist attribution", () => {
+    expect(photographer("(c) Jo, some rights reserved (CC BY), uploaded by Jo Doe")).toBe("Jo");
+    expect(photographer("Jo Doe, no rights reserved (CC0)")).toBe("Jo Doe");
+    expect(photographer("no rights reserved, uploaded by Jo")).toBe("Jo");
+    expect(photographer("no rights reserved")).toBe("");
+  });
+
+  it("gives a page no more than its share, and lets iNaturalist in beside a big Commons category", async () => {
+    const many = { query: { pages: Object.fromEntries(Array.from({ length: 20 }, (_, i) => [i, commonsFile(`x ${i + 10}.jpg`, "a", "CC0")])) } };
+    const inat = (id: number): Photo => ({ url: "u", page: `inat/${id}`, credit: "b", licence: "cc0", source: "inaturalist" });
+    const get = () => Promise.resolve(many);
+    const sources = async (n: number) =>
+      (await speciesPhotos(get, { id: "Q", names: [], category: "x" }, Array.from({ length: n }, (_, i) => inat(i)))).map((p) => p.source === "inaturalist" ? "i" : "c").join("");
+    expect(await sources(10)).toBe("cccciiii");
+    expect(await sources(1)).toBe("cccciccc");
   });
 
   it("turns a Commons credit into plain text", () => {

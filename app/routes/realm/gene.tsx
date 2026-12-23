@@ -2,13 +2,13 @@
 import { genePath, taxonPath, variantPath } from "~/catalogue/paths";
 import { Heart } from "~/lists/ui/Heart";
 import { PageFoot } from "~/catalogue/ui/PageFoot";
+import { Cover, Photo } from "~/catalogue/ui/Photo";
 import { getDb } from "~/db/client.server";
 import { pageFoot } from "~/explore/explore.server";
 import { genePage } from "~/genes/queries.server";
 import { inheritanceExplained } from "~/genes/recipe";
 import { Recipe } from "~/genes/ui/Recipe";
 import { notFound, realmFrom } from "~/realms/params";
-import { PhotoSlot } from "~/ui/PhotoSlot";
 import { TextLink } from "~/ui/TextLink";
 import type { Route } from "./+types/gene";
 
@@ -25,6 +25,7 @@ export const meta: Route.MetaFunction = ({ loaderData: data }) => [{ title: `${d
 
 export default function Gene({ loaderData }: Route.ComponentProps) {
   const { realm, gene, taxon, speciesName, built, pairedWith, path, foot } = loaderData;
+  const shown = built.find((v) => v.cover);
   const explained = inheritanceExplained[gene.inheritance];
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
@@ -70,7 +71,7 @@ export default function Gene({ loaderData }: Route.ComponentProps) {
             </dd>
           </dl>
         </div>
-        <PhotoSlot label="no photos yet" />
+        <Photo photo={shown?.cover} alt={shown?.name ?? gene.name} />
       </div>
 
       {built.length > 0 ? (
@@ -81,7 +82,7 @@ export default function Gene({ loaderData }: Route.ComponentProps) {
           <ul className="mt-3 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {built.map((v) => (
               <li key={v.slug}>
-                <PhotoSlot label="no photo yet" />
+                <Cover photo={v.cover} />
                 <TextLink to={variantPath(realm.slug, taxon.slug, v.slug)} className="mt-2 block font-medium">
                   {v.name}
                 </TextLink>

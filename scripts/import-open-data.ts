@@ -5,7 +5,8 @@ import { isRealmSlug } from "~/realms/realms";
 import { politeFetch } from "../opendata/fetch";
 import { gatherGenus, type ImportedGenus } from "../opendata/gather";
 import { groupHints, hobbyGroups, SPECIES_PER_GROUP } from "../opendata/groups";
-import { writeImport } from "../opendata/write";
+import { gatherVariants, variantFiles } from "../opendata/variant-photos";
+import { writeImport, writeVariantPhotos } from "../opendata/write";
 
 const dryRun = process.argv.includes("--dry-run");
 const asked = process.argv.slice(2).filter((a) => !a.startsWith("--"));
@@ -23,13 +24,17 @@ try {
       if (!genus) console.log(`${realm}: gbif has no genus ${name}, skipped`);
       else {
         genera.push(genus);
-        const photos = genus.species.filter((s) => s.photo).length;
-        console.log(`${realm}: ${name}, ${genus.species.length} species with an article, ${photos} with a photo`);
+        const pictured = genus.species.filter((s) => s.photos.length > 0).length;
+        const photos = genus.species.reduce((n, s) => n + s.photos.length, 0);
+        console.log(`${realm}: ${name}, ${genus.species.length} species with an article, ${pictured} with photos, ${photos} photos`);
       }
     }
+    const lines = await gatherVariants(get, variantFiles[realm]);
+    console.log(`${realm}: ${lines.reduce((n, l) => n + l.photos.length, 0)} photos of lines and morphs`);
     if (dryRun) continue;
     const counts = await writeImport(db, realm, genera);
     console.log(`${realm}: ${counts.created} added, ${counts.filled} filled in, ${counts.unchanged} unchanged, ${counts.skipped} skipped`);
+    console.log(`${realm}: ${await writeVariantPhotos(db, realm, lines)} line and morph photos added`);
   }
 } finally {
   await pool.end();

@@ -7,9 +7,6 @@ export const realmEnum = pgEnum("realm", ["shrimp", "fish", "plants", "reptiles"
 export const rankEnum = pgEnum("rank", ["genus", "species"]);
 export const tankmateVerdictEnum = pgEnum("tankmate_verdict", ["safe", "adults_only", "eats"]);
 
-/** A photo hosted elsewhere, with the credit its licence asks for (DESIGN.md §13). */
-export type Photo = { url: string; page: string; credit: string; licence: string };
-
 const care = {
   care: jsonb("care").$type<CareValues>().notNull().default({}),
   careSources: jsonb("care_sources").$type<CareSources>().notNull().default({}),
@@ -50,7 +47,6 @@ export const taxa = pgTable(
     summary: text("summary").notNull().default(""),
     summarySource: text("summary_source"),
     synonyms: text("synonyms").array().notNull().default(sql`'{}'::text[]`),
-    photo: jsonb("photo").$type<Photo>(),
     gbifKey: integer("gbif_key"),
     wikidataId: text("wikidata_id"),
     ...care,
@@ -123,6 +119,28 @@ export const hobbyNames = pgTable(
     ),
   ],
 );
+
+/** DESIGN.md §13: photos hosted elsewhere, each with the credit its licence asks for. The first is the page's cover. */
+export const photos = pgTable(
+  "photos",
+  {
+    id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+    taxonId: integer("taxon_id").references(() => taxa.id, { onDelete: "cascade" }),
+    variantId: integer("variant_id").references(() => variants.id, { onDelete: "cascade" }),
+    position: integer("position").notNull(),
+    url: text("url").notNull(),
+    page: text("page").notNull(),
+    credit: text("credit").notNull(),
+    licence: text("licence").notNull(),
+    source: text("source").notNull(),
+  },
+  (t) => [
+    check("photo_points_at_one", sql`num_nonnulls(${t.taxonId}, ${t.variantId}) = 1`),
+    uniqueIndex("photos_taxon_page").on(t.taxonId, t.page),
+    uniqueIndex("photos_variant_page").on(t.variantId, t.page),
+  ],
+);
+export type Photo = Pick<typeof photos.$inferSelect, "url" | "page" | "credit" | "licence" | "source">;
 
 /** What `companionId` does to `subjectId` when they share a tank: the verdict is read from the subject's side. */
 export const tankmates = pgTable(

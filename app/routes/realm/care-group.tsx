@@ -7,12 +7,12 @@ import { careGroupShelves } from "~/catalogue/relations.server";
 import { LinkedText } from "~/catalogue/ui/LinkedText";
 import { Heart } from "~/lists/ui/Heart";
 import { PageFoot } from "~/catalogue/ui/PageFoot";
+import { Photo } from "~/catalogue/ui/Photo";
 import { SeeAlso } from "~/catalogue/ui/Shelf";
 import { TankmateList } from "~/catalogue/ui/TankmateList";
 import { CareSheet } from "~/care/CareSheet";
 import { getDb } from "~/db/client.server";
 import { notFound, realmFrom } from "~/realms/params";
-import { PhotoSlot } from "~/ui/PhotoSlot";
 import { TextLink } from "~/ui/TextLink";
 import type { Route } from "./+types/care-group";
 
@@ -53,7 +53,7 @@ export async function loader({ request, params }: Route.LoaderArgs) {
 export const meta: Route.MetaFunction = ({ loaderData: data }) => [{ title: `${data.group.name} · ${data.realm.brand}` }];
 
 export default function CareGroup({ loaderData }: Route.ComponentProps) {
-  const { realm, group, layers, members, tankmates, summary, shelves, path, foot } = loaderData;
+  const { realm, group, cover, layers, members, tankmates, summary, shelves, path, foot } = loaderData;
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
       <nav aria-label="breadcrumb" className="text-sm text-muted">
@@ -67,7 +67,7 @@ export default function CareGroup({ loaderData }: Route.ComponentProps) {
             <LinkedText segments={summary} />
           </p>
         </div>
-        <PhotoSlot label="no photos yet" />
+        <Photo photo={cover} alt={`a species in ${group.name}`} />
       </div>
 
       <div className="mt-10 max-w-3xl">

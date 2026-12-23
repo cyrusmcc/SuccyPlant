@@ -1,7 +1,7 @@
 // DESIGN.md §11: see also, one row per kind of relation, photos first.
 import type { Shelf as ShelfData } from "~/catalogue/shelf";
-import { PhotoSlot } from "~/ui/PhotoSlot";
 import { TextLink } from "~/ui/TextLink";
+import { Cover } from "./Photo";
 
 export function SeeAlso({ shelves }: { shelves: readonly ShelfData[] }) {
   if (shelves.length === 0) return null;
@@ -16,7 +16,7 @@ export function SeeAlso({ shelves }: { shelves: readonly ShelfData[] }) {
           <ul className="mt-2 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {shelf.items.map((item) => (
               <li key={item.to} className="rounded-card border border-hairline bg-card p-2">
-                <PhotoSlot label="no photo yet" />
+                <Cover photo={item.photo} />
                 <TextLink to={item.to} className="mt-2 block font-medium">
                   {item.name}
                 </TextLink>

@@ -21,14 +21,27 @@ export function retryDelay(status: number, retryAfter: string | null, attempt: n
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** Fetches one URL at a time with a pause between, to stay well inside every source's limits. */
-export function politeFetch(pauseMs = 250): FetchJson {
-  let last = 0;
+const PAUSE_MS = 250;
+// iNaturalist asks for no more than sixty requests a minute.
+const SLOWER_HOSTS: Readonly<Record<string, number>> = { "api.inaturalist.org": 1100 };
+
+/** Hands out start times that keep requests to one host a pause apart, however many ask at once. */
+export function pacer(now: () => number = Date.now): (url: string) => number {
+  const free = new Map<string, number>();
+  return (url) => {
+    const { host } = new URL(url);
+    const start = Math.max(now(), free.get(host) ?? 0);
+    free.set(host, start + (SLOWER_HOSTS[host] ?? PAUSE_MS));
+    return start - now();
+  };
+}
+
+/** Fetches with a pause between requests to the same source, to stay well inside its limits. */
+export function politeFetch(): FetchJson {
+  const waitFor = pacer();
   return async (url) => {
     for (let attempt = 1; ; attempt++) {
-      const wait = last + pauseMs - Date.now();
-      if (wait > 0) await sleep(wait);
-      last = Date.now();
+      await sleep(waitFor(url));
       const response = await fetch(url, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
       if (response.status === 404) return undefined;
       if (response.ok) return (await response.json()) as unknown;

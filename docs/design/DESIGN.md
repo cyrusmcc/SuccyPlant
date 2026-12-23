@@ -141,6 +141,7 @@ reading test strips from a photo, and an MCP server for assistants come later.
 | 2026-12 | Field guide look | chosen from three directions; keeps the original pastel, hand-lettered charm |
 | 2026-12 | Keeper tips instead of comment threads; no blog; no breeder flag at launch | moderation load for one maintainer, and none of them serve the core loop |
 | 2026-12-22 | succy is an encyclopedia you fall into, built before collections: §11 to §13 and §5.4 to §5.6 | owner's direction: the dive brings keepers in and collections keep them; 102 pages give nothing to fall into |
+| 2026-12-23 | Photos come from iNaturalist as well as Commons, several to a page and on cards, open licences only | owner's direction to pull as many as we can; one picture per page left half the species and every card bare |
 
 ## 10. Open questions
 - Collection fields per realm, reminder kinds and the CSV import format (§3).
@@ -181,7 +182,7 @@ Pages are filled in layers, each credited where it shows:
 | taxonomy and synonyms | GBIF Backbone Taxonomy | CC BY 4.0 |
 | common names, links to articles and photos | Wikidata | CC0 |
 | a short intro | Wikipedia | CC BY-SA |
-| a first photo | Wikimedia Commons | per photo, with its credit line |
+| photos | Wikimedia Commons and iNaturalist | per photo, with its credit line: public domain, CC0, CC BY or CC BY-SA only |
 | care, variants, grades, genes, tankmates | keepers and succy | succy's own |
 
 Only groups the hobby keeps are imported, listed per realm, by a script run on the server, never a

@@ -2,8 +2,10 @@
 import type { Photo } from "~/catalogue/schema";
 import type { FetchJson } from "./fetch";
 import { genusKey, speciesUnder, synonymsOf, type GroupHint } from "./gbif";
+import { taxonPhotos } from "./inaturalist";
+import { speciesPhotos } from "./photos";
 import { entriesFor } from "./wikidata";
-import { intro, photo } from "./wikimedia";
+import { intro } from "./wikimedia";
 
 export type ImportedSpecies = {
   name: string;
@@ -12,7 +14,7 @@ export type ImportedSpecies = {
   names: string[];
   synonyms: string[];
   summary?: string;
-  photo?: Photo;
+  photos: Photo[];
 };
 
 export type ImportedGenus = { name: string; gbifKey: number; species: ImportedSpecies[] };
@@ -26,13 +28,16 @@ export async function gatherGenus(get: FetchJson, name: string, hint: GroupHint,
   if (key === undefined) return undefined;
   const found = await speciesUnder(get, key, limit);
   const wiki = await entriesFor(get, found);
-  const species: ImportedSpecies[] = [];
-  for (const s of found) {
+  const kept = found.flatMap((s) => {
     const entry = wiki.get(s.key);
-    if (!entry?.article) continue;
-    const [summary, image, synonyms] = await Promise.all([
-      intro(get, entry.article),
-      entry.image ? photo(get, entry.image) : undefined,
+    return entry?.article === undefined ? [] : [{ s, entry, article: entry.article }];
+  });
+  const inat = await taxonPhotos(get, [...new Set(kept.flatMap(({ entry }) => entry.inatId ?? []))]);
+  const species: ImportedSpecies[] = [];
+  for (const { s, entry, article } of kept) {
+    const [summary, photos, synonyms] = await Promise.all([
+      intro(get, article),
+      speciesPhotos(get, entry, inat.get(entry.inatId ?? 0) ?? []),
       synonymsOf(get, s.key),
     ]);
     species.push({
@@ -41,8 +46,8 @@ export async function gatherGenus(get: FetchJson, name: string, hint: GroupHint,
       wikidataId: entry.id,
       names: entry.names,
       synonyms,
+      photos,
       ...(summary ? { summary } : {}),
-      ...(image ? { photo: image } : {}),
     });
   }
   return { name, gbifKey: key, species };

@@ -1,5 +1,6 @@
 // DESIGN.md §5.5 and §5.6: genes, the variants built from them, and what they are paired with.
 import { and, asc, eq, inArray } from "drizzle-orm";
+import { variantCovers } from "~/catalogue/photos.server";
 import { hobbyNames, taxa, variants } from "~/catalogue/schema";
 import type { Db } from "~/db/client.server";
 import type { RealmSlug } from "~/realms/schema";
@@ -48,7 +49,8 @@ export async function genePage(db: Db, realm: RealmSlug, speciesSlug: string, sl
     .where(eq(variantGenes.geneId, row.gene.id))
     .orderBy(asc(variants.name));
   const byVariant = await recipes(db, carriers.map((c) => c.id));
-  const built = carriers.map((c) => ({ ...c, recipe: byVariant.get(c.id) ?? [] }));
+  const covers = await variantCovers(db, carriers.map((c) => c.id));
+  const built = carriers.map((c) => ({ ...c, recipe: byVariant.get(c.id) ?? [], cover: covers.get(c.id) }));
 
   const paired = new Map<string, { slug: string; name: string; count: number }>();
   for (const recipe of byVariant.values()) {

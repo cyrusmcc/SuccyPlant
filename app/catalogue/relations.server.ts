@@ -3,9 +3,9 @@ import { and, asc, eq, inArray, ne } from "drizzle-orm";
 import type { Db } from "~/db/client.server";
 import type { RealmSlug } from "~/realms/schema";
 import { groupPath, taxonPath, variantPath } from "./paths";
+import { groupCovers, taxonCovers, variantCovers } from "./photos.server";
 import { careGroups, hobbyNames, taxa, variants } from "./schema";
 import type { Shelf, ShelfItem } from "./shelf";
-
 
 const SHELF_SIZE = 10;
 
@@ -24,10 +24,12 @@ async function displayNames(db: Db, taxonIds: number[]): Promise<Map<number, str
 type TaxonRow = typeof taxa.$inferSelect;
 
 async function taxonItems(db: Db, rows: TaxonRow[]): Promise<ShelfItem[]> {
-  const names = await displayNames(db, rows.map((r) => r.id));
+  const ids = rows.map((r) => r.id);
+  const names = await displayNames(db, ids);
+  const covers = await taxonCovers(db, ids);
   return rows.map((r) => {
     const name = names.get(r.id);
-    return { name: name ?? r.scientificName, sub: name ? r.scientificName : r.rank, to: taxonPath(r.realm, r.slug) };
+    return { name: name ?? r.scientificName, sub: name ? r.scientificName : r.rank, to: taxonPath(r.realm, r.slug), photo: covers.get(r.id) };
   });
 }
 
@@ -69,10 +71,11 @@ export async function variantShelves(db: Db, taxon: TaxonRow, variant: typeof va
     .where(and(eq(variants.taxonId, taxon.id), ne(variants.id, variant.id)))
     .orderBy(asc(variants.name))
     .limit(SHELF_SIZE);
+  const covers = await variantCovers(db, others.map((v) => v.id));
   return nonEmpty([
     {
       title: `other ${variant.kind}s`,
-      items: others.map((v) => ({ name: v.name, sub: v.kind, to: variantPath(taxon.realm, taxon.slug, v.slug) })),
+      items: others.map((v) => ({ name: v.name, sub: v.kind, to: variantPath(taxon.realm, taxon.slug, v.slug), photo: covers.get(v.id) })),
     },
     ...(await speciesShelves(db, taxon)),
   ]);
@@ -82,7 +85,11 @@ export async function careGroupShelves(db: Db, realm: RealmSlug, groupId: number
   const others = (await db.select().from(careGroups).orderBy(asc(careGroups.name))).filter(
     (g) => g.id !== groupId && g.realms.includes(realm),
   );
+  const covers = await groupCovers(db, realm, others.map((g) => g.id));
   return nonEmpty([
-    { title: "other care guides", items: others.map((g) => ({ name: g.name, sub: "care guide", to: groupPath(realm, g.slug) })) },
+    {
+      title: "other care guides",
+      items: others.map((g) => ({ name: g.name, sub: "care guide", to: groupPath(realm, g.slug), photo: covers.get(g.id) })),
+    },
   ]);
 }

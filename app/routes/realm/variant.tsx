@@ -10,6 +10,7 @@ import { LinkedText } from "~/catalogue/ui/LinkedText";
 import { Heart } from "~/lists/ui/Heart";
 import { PageFoot } from "~/catalogue/ui/PageFoot";
 import { SeeAlso } from "~/catalogue/ui/Shelf";
+import { MorePhotos, Photo } from "~/catalogue/ui/Photo";
 import { Names } from "~/catalogue/ui/Names";
 import { CareSheet } from "~/care/CareSheet";
 import { getDb } from "~/db/client.server";
@@ -40,7 +41,7 @@ export const meta: Route.MetaFunction = ({ loaderData: data }) => [
 ];
 
 export default function Variant({ loaderData }: Route.ComponentProps) {
-  const { realm, taxon, group, names, variant, variantNames, parents, children, grades, layers } = loaderData;
+  const { realm, taxon, group, names, variant, photos, variantNames, parents, children, grades, layers } = loaderData;
   const { identification, shelves, recipe, path, foot } = loaderData;
   const speciesHasOwnCare = Object.keys(taxon.care).length > 0;
   const speciesName = names[0] ?? taxon.scientificName;
@@ -80,8 +81,9 @@ export default function Variant({ loaderData }: Route.ComponentProps) {
             </section>
           ) : null}
         </div>
-        <PhotoSlot label="no photos yet" />
+        <Photo photo={photos[0]} alt={variant.name} />
       </div>
+      <MorePhotos photos={photos.slice(1)} alt={variant.name} />
 
       {grades.length > 0 ? (
         <section aria-labelledby="grades" className="mt-10">

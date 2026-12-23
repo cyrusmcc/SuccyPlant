@@ -1,4 +1,4 @@
-// DESIGN.md §13: common names, the article and the photo from Wikidata (CC0), found by GBIF key.
+// DESIGN.md §13: common names, the article and where the photos are, from Wikidata (CC0), found by GBIF key.
 import { z } from "zod";
 import type { FetchJson } from "./fetch";
 
@@ -13,12 +13,23 @@ const answer = z.object({
         name: z.object({ value: z.string() }).optional(),
         article: z.object({ value: z.string() }).optional(),
         image: z.object({ value: z.string() }).optional(),
+        category: z.object({ value: z.string() }).optional(),
+        inat: z.object({ value: z.string() }).optional(),
       }),
     ),
   }),
 });
 
-export type WikidataEntry = { id: string; names: string[]; article?: string; image?: string };
+export type WikidataEntry = {
+  id: string;
+  names: string[];
+  article?: string;
+  image?: string;
+  /** The Commons category of the species' pictures. */
+  category?: string;
+  /** The species' iNaturalist taxon. */
+  inatId?: number;
+};
 
 const BATCH = 40;
 
@@ -30,12 +41,14 @@ type Wanted = { key: number; canonical: string };
  */
 export function query(species: readonly Wanted[]): string {
   const values = species.map((s) => `("${s.key}" "${s.canonical.replace(/"/g, "")}")`).join(" ");
-  return `SELECT ?item ?gbif ?name ?article ?image WHERE {
+  return `SELECT ?item ?gbif ?name ?article ?image ?category ?inat WHERE {
   VALUES (?gbif ?taxon) { ${values} }
   { ?item wdt:P846 ?gbif. } UNION { ?item wdt:P225 ?taxon. }
   OPTIONAL { ?item wdt:P1843 ?name. FILTER(LANG(?name) = "en") }
   OPTIONAL { ?article schema:about ?item; schema:isPartOf <https://en.wikipedia.org/>. }
   OPTIONAL { ?item wdt:P18 ?image. }
+  OPTIONAL { ?item wdt:P373 ?category. }
+  OPTIONAL { ?item wdt:P3151 ?inat. }
 }`;
 }
 
@@ -52,6 +65,8 @@ export async function entriesFor(get: FetchJson, species: readonly Wanted[]): Pr
       if (name && !entry.names.includes(name)) entry.names.push(name);
       if (b.article) entry.article ??= decodeURIComponent(b.article.value.split("/wiki/").at(-1) ?? "");
       if (b.image) entry.image ??= decodeURIComponent(b.image.value.split("/Special:FilePath/").at(-1) ?? "");
+      if (b.category) entry.category ??= b.category.value;
+      if (b.inat) entry.inatId ??= Number(b.inat.value);
       found.set(key, entry);
     }
   }

@@ -7,7 +7,7 @@ import { taxonPage, tankmateGuide } from "~/catalogue/queries.server";
 import { speciesShelves } from "~/catalogue/relations.server";
 import { Names } from "~/catalogue/ui/Names";
 import { Heart } from "~/lists/ui/Heart";
-import { Photo } from "~/catalogue/ui/Photo";
+import { Cover, MorePhotos, Photo } from "~/catalogue/ui/Photo";
 import { PageFoot } from "~/catalogue/ui/PageFoot";
 import { SeeAlso } from "~/catalogue/ui/Shelf";
 import { Summary } from "~/catalogue/ui/Summary";
@@ -15,7 +15,6 @@ import { TankmateList } from "~/catalogue/ui/TankmateList";
 import { CareSheet } from "~/care/CareSheet";
 import { getDb } from "~/db/client.server";
 import { notFound, realmFrom } from "~/realms/params";
-import { PhotoSlot } from "~/ui/PhotoSlot";
 import { TextLink } from "~/ui/TextLink";
 import type { Route } from "./+types/taxon";
 
@@ -51,8 +50,9 @@ export const meta: Route.MetaFunction = ({ loaderData: data }) => [
 ];
 
 export default function Taxon({ loaderData }: Route.ComponentProps) {
-  const { realm, taxon, group, parent, children, names, variants, layers, tankmates, summary, shelves, genes, path, foot } =
+  const { realm, taxon, photos, group, parent, children, names, variants, layers, tankmates, summary, shelves, genes, path, foot } =
     loaderData;
+  const title = names[0] ?? taxon.scientificName;
   const kinds = [...new Set(variants.map((v) => v.kind))];
   const hasCare = group !== undefined || Object.keys(taxon.care).length > 0;
   return (
@@ -89,8 +89,10 @@ export default function Taxon({ loaderData }: Route.ComponentProps) {
           <Summary segments={summary} source={taxon.summarySource} />
           {taxon.rank === "species" && !hasCare ? <p className="mt-4 text-muted">no care written for this one yet.</p> : null}
         </div>
-        <Photo photo={taxon.photo} alt={names[0] ?? taxon.scientificName} />
+        <Photo photo={photos[0]} alt={title} />
       </div>
+
+      <MorePhotos photos={photos.slice(1)} alt={title} />
 
       {children.length > 0 ? (
         <section aria-labelledby="in-genus" className="mt-10">
@@ -100,7 +102,7 @@ export default function Taxon({ loaderData }: Route.ComponentProps) {
           <ul className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {children.map((c) => (
               <li key={c.id}>
-                <PhotoSlot label="no photo yet" />
+                <Cover photo={c.cover} />
                 <TextLink to={taxonPath(realm.slug, c.slug)} className="mt-2 block">
                   {c.names[0] ?? c.scientificName}
                 </TextLink>
@@ -130,7 +132,7 @@ export default function Taxon({ loaderData }: Route.ComponentProps) {
               .filter((v) => v.kind === kind)
               .map((v) => (
                 <li key={v.id}>
-                  <PhotoSlot label="no photo yet" />
+                  <Cover photo={v.cover} />
                   <TextLink to={`${path}/${v.slug}`} className="mt-2 block">
                     {v.name}
                   </TextLink>

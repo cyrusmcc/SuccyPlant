@@ -3,6 +3,7 @@ import { alias } from "drizzle-orm/pg-core";
 import type { Db } from "~/db/client.server";
 import type { RealmSlug } from "~/realms/schema";
 import { groupLayer, taxonLayer, variantLayer } from "./layers";
+import { groupCovers, photosOf, taxonCovers, variantCovers } from "./photos.server";
 import { careGroups, grades, hobbyNames, tankmates, taxa, variantParents, variants } from "./schema";
 
 async function namesFor(db: Db, column: "taxonId" | "variantId", ids: number[]): Promise<Map<number, string[]>> {
@@ -33,13 +34,14 @@ export async function realmOverview(db: Db, realm: RealmSlug) {
     .where(and(eq(taxa.realm, realm), or(eq(taxa.rank, "species"), isNotNull(taxa.careGroupId))))
     .orderBy(asc(taxa.scientificName));
   const names = await namesFor(db, "taxonId", species.map((s) => s.id));
+  const covers = await groupCovers(db, realm, groups.map((g) => g.id));
   const [mates] = await db
     .select({ n: sql<number>`count(*)::int` })
     .from(tankmates)
     .innerJoin(taxa, or(eq(taxa.id, tankmates.subjectId), eq(taxa.id, tankmates.companionId)))
     .where(eq(taxa.realm, realm));
   return {
-    groups,
+    groups: groups.map((g) => ({ ...g, cover: covers.get(g.id) })),
     species: species.map((s) => ({ ...s, names: names.get(s.id) ?? [] })),
     hasTankmates: (mates?.n ?? 0) > 0,
   };
@@ -62,6 +64,7 @@ export async function careGroupPage(db: Db, realm: RealmSlug, slug: string) {
     : [];
   return {
     group,
+    cover: (await groupCovers(db, realm, [group.id])).get(group.id),
     layers: [groupLayer(group)],
     members: members.map((m) => ({
       ...m,
@@ -79,13 +82,18 @@ export async function taxonPage(db: Db, realm: RealmSlug, slug: string) {
   const variantRows = await db.select().from(variants).where(eq(variants.taxonId, taxon.id)).orderBy(asc(variants.name));
   const childRows = await db.select().from(taxa).where(eq(taxa.parentId, taxon.id)).orderBy(asc(taxa.scientificName));
   const names = await namesFor(db, "taxonId", [taxon.id, ...childRows.map((c) => c.id)]);
+  const covers = await taxonCovers(db, childRows.map((c) => c.id));
+  const lineCovers = await variantCovers(db, variantRows.map((v) => v.id));
+  const own = await photosOf(db, "taxonId", taxon.id);
+  const borrowed = own.length > 0 ? undefined : (await taxonCovers(db, [taxon.id])).get(taxon.id);
   return {
     taxon,
-    children: childRows.map((c) => ({ ...c, names: names.get(c.id) ?? [] })),
+    photos: borrowed ? [borrowed] : own,
+    children: childRows.map((c) => ({ ...c, names: names.get(c.id) ?? [], cover: covers.get(c.id) })),
     group,
     parent,
     names: names.get(taxon.id) ?? [],
-    variants: variantRows,
+    variants: variantRows.map((v) => ({ ...v, cover: lineCovers.get(v.id) })),
     layers: [...(group ? [groupLayer(group)] : []), taxonLayer(taxon)],
   };
 }
@@ -111,6 +119,7 @@ export async function variantPage(db: Db, realm: RealmSlug, speciesSlug: string,
   return {
     ...parentPage,
     variant,
+    photos: await photosOf(db, "variantId", variant.id),
     variantNames: names.get(variant.id) ?? [],
     parents,
     children,

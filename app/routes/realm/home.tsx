@@ -3,8 +3,8 @@ import { realmOverview, tankmateGuide } from "~/catalogue/queries.server";
 import { tankmateQuestions } from "~/catalogue/tankmates";
 import { getDb } from "~/db/client.server";
 import { realmFrom } from "~/realms/params";
+import { Cover } from "~/catalogue/ui/Photo";
 import { PageFoot } from "~/catalogue/ui/PageFoot";
-import { PhotoSlot } from "~/ui/PhotoSlot";
 import { TextLink } from "~/ui/TextLink";
 import type { Route } from "./+types/home";
 
@@ -33,7 +33,7 @@ export default function RealmHome({ loaderData }: Route.ComponentProps) {
           <ul className="mt-3 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {groups.map((g) => (
               <li key={g.id} className="rounded-card border-2 border-ink bg-card p-4">
-                <PhotoSlot label="no photo yet" />
+                <Cover photo={g.cover} />
                 <TextLink to={`/${realm.slug}/care/${g.slug}`} className="mt-3 block font-hand text-3xl no-underline">
                   {g.name}
                 </TextLink>
