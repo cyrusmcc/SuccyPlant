@@ -22,3 +22,8 @@ it("spaces requests to one source apart, slower for iNaturalist, without holding
   expect([1, 2, 3].map(() => wait("https://api.gbif.org/a"))).toEqual([0, 250, 500]);
   expect([1, 2].map(() => wait("https://api.inaturalist.org/a"))).toEqual([0, 1100]);
 });
+
+it("never asks for a negative wait when the clock ticks while it is working one out", () => {
+  let clock = 1000;
+  expect(pacer(() => clock++)("https://api.gbif.org/a")).toBe(0);
+});

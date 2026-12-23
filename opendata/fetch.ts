@@ -30,9 +30,10 @@ export function pacer(now: () => number = Date.now): (url: string) => number {
   const free = new Map<string, number>();
   return (url) => {
     const { host } = new URL(url);
-    const start = Math.max(now(), free.get(host) ?? 0);
+    const asked = now();
+    const start = Math.max(asked, free.get(host) ?? 0);
     free.set(host, start + (SLOWER_HOSTS[host] ?? PAUSE_MS));
-    return start - now();
+    return start - asked;
   };
 }
 
