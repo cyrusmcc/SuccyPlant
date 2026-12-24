@@ -80,9 +80,11 @@ Photos that forbid changes are left out, since cards crop them, and so is anythi
 a search engine or a shop finding a picture isn't permission. The shrimp game's reference pictures
 belong to the breeders and photographers named on them, so they are out too.
 
-### Openverse is asked at most 180 times a run
-Without an account it allows about two hundred requests a day. It is only asked about pages every
-other source left bare, and a run that uses up its share carries on without it.
+### An import carries on when Openverse runs out
+Without an account Openverse allows ten searches a day (its `x-ratelimit-limit-anon_search` header,
+December 2026), and then asks for a wait of up to a day. It is only asked about pages every other source
+left bare, so when it says it is spent the run goes on without it. An account would allow more. The
+sources an import can't do without still stop it, and running it again picks up where it was.
 
 ## Testing
 

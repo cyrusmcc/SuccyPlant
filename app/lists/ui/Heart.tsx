@@ -17,7 +17,7 @@ export function Heart({ path, state }: { path: string; state: State }) {
         <fetcher.Form method="post" action="/favourite">
           <input type="hidden" name="path" value={path} />
           <input type="hidden" name="intent" value={mine ? "remove" : "add"} />
-          <Button type="submit" aria-pressed={mine} className={mine ? "" : "bg-card"}>
+          <Button type="submit" aria-pressed={mine} aria-busy={fetcher.state !== "idle"} className={mine ? "" : "bg-card"}>
             {mine ? "one of your favourites" : "keep as a favourite"}
           </Button>
         </fetcher.Form>

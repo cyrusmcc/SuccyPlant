@@ -6,15 +6,22 @@ const USER_AGENT = "succy-opendata-import/1.0 (https://succy.icdtea.com)";
 
 const ATTEMPTS = 6;
 const MAX_WAIT_MS = 120_000;
+/** A source that asks for longer than this has used up a quota; asking again sooner only gets refused again. */
+const TOO_LONG_MS = 10 * 60 * 1000;
+
+/** A source that won't answer any more questions for now, which an optional one can be left out for. */
+export class SourceSpent extends Error {}
 
 /**
  * How long to wait before asking again, or undefined when asking again won't help. A source that is
  * busy (429) or briefly down (502 to 504) is waited on, as long as it says when to come back or for
- * a doubling pause; anything else is a real failure.
+ * a doubling pause; anything else is a real failure, and so is being told to wait for longer than an
+ * import should.
  */
 export function retryDelay(status: number, retryAfter: string | null, attempt: number): number | undefined {
   if (attempt >= ATTEMPTS || ![429, 502, 503, 504].includes(status)) return undefined;
   const seconds = retryAfter === null ? Number.NaN : Number(retryAfter);
+  if (seconds * 1000 > TOO_LONG_MS) return undefined;
   const wait = Number.isFinite(seconds) && seconds >= 0 ? seconds * 1000 : 5000 * 2 ** (attempt - 1);
   return Math.min(wait, MAX_WAIT_MS);
 }
@@ -47,7 +54,10 @@ export function politeFetch(): FetchJson {
       if (response.status === 404) return undefined;
       if (response.ok) return (await response.json()) as unknown;
       const delay = retryDelay(response.status, response.headers.get("retry-after"), attempt);
-      if (delay === undefined) throw new Error(`${url} answered ${response.status}`);
+      if (delay === undefined) {
+        const message = `${url} answered ${response.status}`;
+        throw response.status === 429 ? new SourceSpent(message) : new Error(message);
+      }
       console.log(`${new URL(url).host} answered ${response.status}, asking again in ${Math.round(delay / 1000)}s`);
       await sleep(delay);
     }
