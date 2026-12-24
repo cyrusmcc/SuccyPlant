@@ -77,7 +77,8 @@ function linksFrom(c: Catalogue): Link[] {
   const taxonById = new Map(c.taxa.map((t) => [t.id, t]));
   const groupById = new Map(c.groups.map((g) => [g.id, g]));
   const variantById = new Map(c.variants.map((v) => [v.id, v]));
-  const firstName = (taxonId: number) => c.names.find((n) => n.taxonId === taxonId)?.name;
+  const firstNames = new Map<number, string>();
+  for (const n of c.names) if (n.taxonId !== null && !firstNames.has(n.taxonId)) firstNames.set(n.taxonId, n.name);
   const add = (fromPath: string, fromTitle: string, toPath: string, relation: string) => {
     if (fromPath !== toPath) links.push({ fromPath, fromTitle, toPath, relation });
   };
@@ -100,7 +101,7 @@ function linksFrom(c: Catalogue): Link[] {
   }
   for (const t of c.taxa) {
     const from = taxonPath(t.realm, t.slug);
-    const title = firstName(t.id) ?? t.scientificName;
+    const title = firstNames.get(t.id) ?? t.scientificName;
     mentions(t.realm, from, title, t.summary);
     const parent = t.parentId === null ? undefined : taxonById.get(t.parentId);
     if (parent) {
@@ -132,7 +133,7 @@ function linksFrom(c: Catalogue): Link[] {
     const from = genePath(t.realm, t.slug, g.slug);
     const species = taxonPath(t.realm, t.slug);
     add(from, g.name, species, "species");
-    add(species, firstName(t.id) ?? t.scientificName, from, "gene");
+    add(species, firstNames.get(t.id) ?? t.scientificName, from, "gene");
     for (const carrier of c.carriers) {
       const v = carrier.geneId === g.id ? variantById.get(carrier.variantId) : undefined;
       if (!v) continue;
