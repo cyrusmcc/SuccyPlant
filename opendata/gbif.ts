@@ -23,6 +23,15 @@ const page = z.object({
 });
 const synonymPage = z.object({ results: z.array(z.object({ canonicalName: z.string().optional() })) });
 
+const match = z.object({
+  usageKey: z.number().optional(),
+  acceptedUsageKey: z.number().optional(),
+  rank: z.string().optional(),
+  status: z.string().optional(),
+  class: z.string().optional(),
+  matchType: z.string(),
+});
+
 /** `name` is lower case, as nichepedia writes it; `canonical` is GBIF's own spelling, which Wikidata matches. */
 export type GbifSpecies = { key: number; name: string; canonical: string };
 
@@ -32,7 +41,8 @@ export type GroupHint = { kingdom: string; class?: string };
 /**
  * The backbone key of a genus, or undefined when no accepted genus of that name sits where the hint
  * says. GBIF's name match gives up on names shared across kingdoms (Caridina is one), so this
- * searches and picks by kingdom and class instead.
+ * searches and picks by kingdom and class first. The match is asked after that, for a genus the
+ * backbone marks doubtful though everyone uses it (Euphorbia is one), which the search leaves out.
  */
 export async function genusKey(get: FetchJson, name: string, hint: GroupHint): Promise<number | undefined> {
   const found = genera.parse(
@@ -43,7 +53,10 @@ export async function genusKey(get: FetchJson, name: string, hint: GroupHint): P
     (r) => r.rank === "GENUS" && r.taxonomicStatus === "ACCEPTED" && same(r.canonicalName, name) && same(r.kingdom, hint.kingdom),
   );
   const inClass = hint.class === undefined ? candidates : candidates.filter((r) => same(r.class, hint.class ?? ""));
-  return inClass[0]?.key;
+  if (inClass[0]) return inClass[0].key;
+  const m = match.parse(await get(`${API}/species/match?strict=true&rank=GENUS&kingdom=${hint.kingdom}&name=${encodeURIComponent(name)}`));
+  const usable = m.matchType === "EXACT" && m.rank === "GENUS" && m.status === "DOUBTFUL" && (hint.class === undefined || same(m.class, hint.class));
+  return usable ? m.usageKey : undefined;
 }
 
 /** Every accepted species under a genus in the backbone. */
@@ -65,8 +78,6 @@ export async function synonymsOf(get: FetchJson, key: number): Promise<string[]>
   const p = synonymPage.parse(await get(`${API}/species/${key}/synonyms?limit=50`));
   return [...new Set(p.results.flatMap((r) => (r.canonicalName ? [r.canonicalName.toLowerCase()] : [])))];
 }
-
-const match = z.object({ usageKey: z.number().optional(), acceptedUsageKey: z.number().optional(), rank: z.string().optional(), matchType: z.string() });
 
 /** The accepted species a name means today, following a synonym to the name it moved to. */
 export async function speciesKey(get: FetchJson, name: string, hint: GroupHint): Promise<number | undefined> {

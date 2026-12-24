@@ -21,6 +21,17 @@ export type PhotoFinder = (subject: Subject, fromTaxon?: readonly Photo[]) => Pr
 const distinct = (photos: readonly Photo[]) => photos.filter((p, i) => photos.findIndex((q) => q.page === p.page) === i);
 
 /**
+ * The species' taxon on iNaturalist and the photos that stand for it. Wikidata sometimes links a taxon
+ * iNaturalist has since removed, and asking for its sightings is an error, so then it is found by name.
+ */
+async function onInaturalist(get: FetchJson, { name, inatId }: Subject, fromTaxon: readonly Photo[] | undefined) {
+  const linked = fromTaxon ?? (inatId === undefined ? undefined : (await taxonPhotos(get, [inatId])).get(inatId));
+  if (linked) return { inatId, picked: linked };
+  const byName = await taxonNamed(get, name);
+  return { inatId: byName, picked: byName === undefined ? [] : ((await taxonPhotos(get, [byName])).get(byName) ?? []) };
+}
+
+/**
  * Finds a species' photos: the picture Wikidata chose, then a mix of Commons and iNaturalist. When
  * that leaves the page bare it asks wider, one source at a time, and turns to photos licensed for
  * non-commercial use last.
@@ -34,8 +45,7 @@ export function photoFinder(get: FetchJson): PhotoFinder {
       category === undefined ? [] : categoryPhotos(get, category),
     ]);
     const commons = distinct([...(chosen ? [chosen] : []), ...sorted]);
-    const inatId = subject.inatId ?? (await taxonNamed(get, name));
-    const picked = fromTaxon ?? (inatId === undefined ? [] : ((await taxonPhotos(get, [inatId])).get(inatId) ?? []));
+    const { inatId, picked } = await onInaturalist(get, subject, fromTaxon);
     const room = PHOTOS_PER_PAGE - Math.min(commons.length, COMMONS_FIRST);
     const inat = picked.filter((p) => isOpen(p.licence));
     if (inatId !== undefined && inat.length < room) inat.push(...(await sightingPhotos(get, inatId, true)));

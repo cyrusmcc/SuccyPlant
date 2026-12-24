@@ -127,7 +127,9 @@ Every source answer is parsed with Zod, and all network access goes through one 
 paces requests per source and which the tests replace with recorded answers in `opendata/fixtures/`;
 the browser tests load the same sample. The writer adds what is missing and fills only empty fields,
 so it never overwrites the seed or a keeper. Each genus is saved before the next is read, and species
-that already have their photos are skipped, so a run that stops is picked up by running it again.
+that already have their photos are skipped, so a run that stops is picked up by running it again. A
+genus or species whose sources give a bad answer is passed over and listed at the end; three in a row
+mean a source is down, and the run stops.
 Photos stay where they are hosted and show their credit. The first photo of a page is its cover on
 cards elsewhere; a genus or care guide borrows one from a species it holds
 (`app/catalogue/photos.server.ts`).

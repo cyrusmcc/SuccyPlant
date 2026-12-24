@@ -26,6 +26,9 @@ const answers: [string, unknown][] = [
     },
   ],
   ["rank=GENUS&status=ACCEPTED&limit=20&q=nowhere", { results: [] }],
+  ["rank=GENUS&status=ACCEPTED&limit=20&q=euphorbia", { results: [{ key: 95, canonicalName: "Denisophytum", rank: "GENUS", taxonomicStatus: "ACCEPTED", kingdom: "Plantae" }] }],
+  ["rank=GENUS&kingdom=Plantae&name=euphorbia", { usageKey: 96, canonicalName: "Euphorbia", rank: "GENUS", status: "DOUBTFUL", matchType: "EXACT", kingdom: "Plantae", class: "Magnoliopsida" }],
+  ["/species/match?strict=true&rank=GENUS", { matchType: "NONE", synonym: false }],
   [
     "higherTaxonKey=100&rank=SPECIES&status=ACCEPTED&limit=100&offset=0",
     {

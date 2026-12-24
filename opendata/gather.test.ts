@@ -95,6 +95,11 @@ describe("gathering a genus from the open sources", () => {
     expect(await genusKey(sampleFetch, "caridina", { kingdom: "Fungi" })).toBeUndefined();
   });
 
+  it("finds a genus the backbone marks doubtful, which its search leaves out", async () => {
+    expect(await genusKey(sampleFetch, "euphorbia", { kingdom: "Plantae" })).toBe(96);
+    expect(await genusKey(sampleFetch, "euphorbia", { kingdom: "Plantae", class: "Liliopsida" })).toBeUndefined();
+  });
+
   it("asks Wikidata for a batch of species by GBIF key or name in one query", () => {
     const q = query([{ key: 1, canonical: "Caridina mariae" }, { key: 22, canonical: 'Odd "quoted"' }]);
     expect(q).toContain('VALUES (?gbif ?taxon) { ("1" "Caridina mariae") ("22" "Odd quoted") }');
@@ -116,6 +121,18 @@ describe("gathering a genus from the open sources", () => {
       (await find({ name: "X y", gbifKey: 1, category: "x" }, Array.from({ length: n }, (_, i) => inat(i)))).map((p) => p.source === "inaturalist" ? "i" : "c").join("");
     expect(await sources(10)).toBe("cccciiii");
     expect(await sources(1)).toBe("cccciccc");
+  });
+
+  it("finds a species by name when Wikidata links a taxon iNaturalist has removed", async () => {
+    const asked: string[] = [];
+    const find = photoFinder((url) => {
+      asked.push(url);
+      if (url.includes("taxon_id=9")) return Promise.reject(new Error("answered 422"));
+      if (url.includes("/taxa?")) return Promise.resolve({ results: [{ id: 5, name: "Ficus x" }] });
+      return Promise.resolve({ results: [] });
+    });
+    await find({ name: "Ficus x", gbifKey: undefined, inatId: 9 });
+    expect(asked.some((url) => url.includes("taxon_id=5"))).toBe(true);
   });
 
   it("turns a Commons credit into plain text", () => {
