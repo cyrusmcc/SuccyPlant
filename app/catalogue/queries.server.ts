@@ -22,6 +22,9 @@ async function namesFor(db: Db, column: "taxonId" | "variantId", ids: number[]):
   return byId;
 }
 
+/** What a list of taxa shows. A realm lists hundreds, and the page carries every column it is given. */
+const listed = { id: taxa.id, slug: taxa.slug, scientificName: taxa.scientificName };
+
 export async function realmOverview(db: Db, realm: RealmSlug) {
   const groups = await db
     .select()
@@ -29,7 +32,7 @@ export async function realmOverview(db: Db, realm: RealmSlug) {
     .where(sql`${realm} = any(${careGroups.realms})`)
     .orderBy(asc(careGroups.name));
   const species = await db
-    .select()
+    .select(listed)
     .from(taxa)
     .where(and(eq(taxa.realm, realm), or(eq(taxa.rank, "species"), isNotNull(taxa.careGroupId))))
     .orderBy(asc(taxa.scientificName));
@@ -80,7 +83,7 @@ export async function taxonPage(db: Db, realm: RealmSlug, slug: string) {
   const [group] = taxon.careGroupId === null ? [] : await db.select().from(careGroups).where(eq(careGroups.id, taxon.careGroupId));
   const [parent] = taxon.parentId === null ? [] : await db.select().from(taxa).where(eq(taxa.id, taxon.parentId));
   const variantRows = await db.select().from(variants).where(eq(variants.taxonId, taxon.id)).orderBy(asc(variants.name));
-  const childRows = await db.select().from(taxa).where(eq(taxa.parentId, taxon.id)).orderBy(asc(taxa.scientificName));
+  const childRows = await db.select(listed).from(taxa).where(eq(taxa.parentId, taxon.id)).orderBy(asc(taxa.scientificName));
   const names = await namesFor(db, "taxonId", [taxon.id, ...childRows.map((c) => c.id)]);
   const covers = await taxonCovers(db, childRows.map((c) => c.id));
   const lineCovers = await variantCovers(db, variantRows.map((v) => v.id));
