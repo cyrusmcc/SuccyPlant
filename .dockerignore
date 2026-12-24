@@ -1,0 +1,9 @@
+node_modules
+build
+.react-router
+.env
+.env.local
+playwright-report
+test-results
+Claude outputs
+.git

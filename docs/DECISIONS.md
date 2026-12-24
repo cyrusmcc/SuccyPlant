@@ -1,0 +1,103 @@
+# Decisions
+
+Why each pin and choice is what it is. Update when a decision changes (CLAUDE.md rule 9). Product
+decisions live in `docs/design/DESIGN.md` §9.
+
+## Stack
+
+### React Router 8 framework mode, not Next.js
+The owner's projects standardise on React. React Router's framework mode gives server rendering,
+loaders and actions, and builds to a plain Node server that runs anywhere, which suits a single
+Coolify box on Hetzner with no platform lock-in.
+
+### TypeScript pinned to 6.0.3, not 7
+`typescript-eslint@8.76.0` supports `typescript >=4.8.4 <6.1.0`. On TS 7 the type-aware lint rules
+stop working, and those are guardrails. Move to 7 once typescript-eslint supports it.
+
+### Node 24 (`.nvmrc`)
+Current LTS line, matching the owner's other projects.
+
+### Fonts self-hosted through Fontsource
+Loading from Google Fonts sends every visitor's IP address to Google, which has been ruled a GDPR
+breach in Germany. The fonts ship in the bundle instead.
+
+### Better Auth for accounts, with its telemetry off
+Self-hosted, stores everything in our own Postgres through the Drizzle adapter, and needs no
+third-party service. Its anonymous usage telemetry is switched off; nothing about keepers leaves the
+server. Email verification and password reset are not on yet: both need a mail provider, which is
+still to be chosen.
+
+### Realms at paths, not subdomains
+One cookie and one deploy, and a keeper moving between realms stays signed in without cross-domain
+session work.
+
+### The site's own host is in `allowedActionOrigins`
+
+Traefik ends TLS and forwards plain HTTP, and react-router-serve does not trust its forwarded
+headers, so the server sees an `http://` request while browsers send an `https://` Origin. React
+Router's cross-site check refused every form post, sign-up and sign-in included, until
+`succy.icdtea.com` was listed in `react-router.config.ts`.
+
+### One Docker image, migrations on start
+Coolify builds the `Dockerfile`. The container applies pending migrations before it serves, so a
+deploy can never run new code on an old schema. Migrations and the first-deploy seed run from their
+TypeScript source through `tsx`, which is why `tsx` is a runtime dependency and the image carries
+`app/`, `seed/`, `scripts/` and `drizzle/`; compiling them separately would mean a second build for
+a few scripts.
+
+### Page links rebuilt whole on every start, not kept up to date row by row
+`page_links` is derived from the catalogue, so it is rebuilt from scratch: by the seed, and by the
+container after migrating. A few hundred pages rebuild in well under a second, and a derived table
+that is only ever rebuilt can't drift. When pages start being edited on the site, the edit's action
+will rebuild it the same way until that is measurably too slow.
+
+### Imported species need an English Wikipedia article
+A hobby genus can hold hundreds of species that only taxonomists know (Ficus has over 800). Having
+an article is a plain, checkable sign that people keep or talk about a species, and it is also
+where the intro comes from, so a kept species never arrives without one. The list of genera in
+`opendata/groups.ts` is the other half of the filter.
+
+### Photos are linked from their source, not copied
+Each imported photo is shown from Commons' or iNaturalist's own copy with its author, licence and a link back,
+which is what the licences ask. Copying files in would mean storage and keeping credits in step
+with their sources, for no gain until keepers upload photos of their own.
+
+### Only photos under a licence that asks for credit and nothing more
+Public domain, CC0, CC BY and CC BY-SA. iNaturalist's default is CC BY-NC, so most of its photos are
+left out: whether a site is commercial is an argument, and succy may want to earn its keep one day.
+The shrimp game's reference pictures are left out too, since they belong to the breeders and
+photographers named on them.
+
+## Testing
+
+### Database tests use a real Postgres named by `TEST_DATABASE_URL`, not Testcontainers
+The plan named Testcontainers. Docker isn't always available where the code is worked on, and a
+Postgres URL works the same against a local server, a CI service container or anything else. The
+database tests run one file at a time against that database and wipe the catalogue tables, so the
+URL must never point at real data. With the URL unset they skip locally; in CI they fail instead,
+since a skipped suite proves nothing.
+
+### Playwright runs Chromium and Firefox
+The owner develops in a Firefox-based browser, and Chromium-only testing missed real bugs on other
+projects. Where a container has no Playwright build of Chromium, `PW_CHROMIUM_EXECUTABLE` points at a
+system one; it changes the binary, not what is tested.
+
+### End-to-end tests run against the built server and the test database
+`playwright.config.ts` builds the production server, migrates and seeds the database named by
+`TEST_DATABASE_URL`, and starts the server on it, because the dev server passing is not evidence of
+what ships. The browser tests and the Vitest database tests share that database; `verify` runs them
+one after the other, never at once.
+
+### `only-throw-error` allows React Router's `data()`
+A loader answers with a status, such as a 404, by throwing `data(null, { status })`. That is the
+framework's contract, not a shortcut, so the rule allows exactly that type from `react-router` and
+still rejects every other non-Error throw.
+
+## Data
+
+### The 2021 plant profiles were carried over with three fixes
+All 50 profiles moved into `seed/data/plants-2021.json`, with their codes mapped onto the plants
+realm's fields (size and difficulty became care fields so nothing was dropped). The dragon tree's
+summary described a different plant and was rewritten; an outdated, offensive common name became
+"inch plant"; "peace lilly" was corrected. The remaining summaries are Wikipedia text and carry that
+attribution in `summary_source`, which CC BY-SA requires us to show.

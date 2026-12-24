@@ -1,4 +1,14 @@
-# SuccyPlant
-![home page screenshot](https://user-images.githubusercontent.com/61042997/186566508-0ac3fc6d-3247-4a4e-b7a1-9db77fd65255.png)
-![plant list page screenshot](https://user-images.githubusercontent.com/61042997/186566506-cb0a22c5-d3f2-4cf3-ab9c-51c18bc9b6d4.png)
-![plant page screenshot](https://user-images.githubusercontent.com/61042997/186566503-aa22d4fb-a418-4a06-b943-a311b220db57.png)
+# succy
+
+Keep track of what you keep. One site for keepers of shrimp, fish, plants and reptiles: care guides
+keepers agree on, a log for every tank and enclosure, and a family tree for every line you breed.
+
+succy grew out of succyplant, a 2021 houseplant guide. This is the rewrite.
+
+- What it is: [`docs/design/DESIGN.md`](docs/design/DESIGN.md)
+- How it looks and talks: [`docs/design/STYLE.md`](docs/design/STYLE.md)
+- How the code is built: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+- Getting it running: [`docs/SETUP.md`](docs/SETUP.md)
+- Rules for working in the repo: [`CLAUDE.md`](CLAUDE.md)
+
+MIT licensed.

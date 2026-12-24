@@ -1,0 +1,802 @@
+[
+ {
+  "scientificName": "dracaena trifasciata",
+  "rank": "species",
+  "genus": "dracaena",
+  "commonName": "snake plant",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "low",
+   "water": "dry_out",
+   "pets": "toxic",
+   "size": "medium",
+   "difficulty": "easy"
+  },
+  "summary": "Dracaena trifasciata is a species of flowering plant in the family Asparagaceae, native to tropical West Africa from Nigeria east to the Congo. It is most commonly known as the snake plant, Saint George's sword, mother-in-law's tongue, and viper's bowstring hemp, among other names. Until 2017, it was known under the synonym Sansevieria trifasciata.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "monstera deliciosa",
+  "rank": "species",
+  "genus": "monstera",
+  "commonName": "split-leaf philodendron",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "top_dry",
+   "pets": "toxic",
+   "size": "large",
+   "difficulty": "easy"
+  },
+  "summary": "Monstera deliciosa, the Swiss cheese plant or split-leaf philodendron is a species of flowering plant native to tropical forests of southern Mexico, south to Panama. It has been introduced to many tropical areas, and has become a mildly invasive species in Hawaii, Seychelles, Ascension Island and the Society Islands. It is very widely grown in temperate zones as a houseplant.\nThe common name \"Swiss cheese plant\" is also used for the related species from the same genus, Monstera adansonii. The common name \"split-leaf philodendron\" is also used for the species Thaumatophyllum bipinnatifidum, although neither species are in the genus Philodendron.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "chlorophytum comosum",
+  "rank": "species",
+  "genus": "chlorophytum",
+  "commonName": "spider plant",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "shade",
+   "water": "moist",
+   "pets": "safe",
+   "size": "medium",
+   "difficulty": "easy"
+  },
+  "summary": "Chlorophytum comosum, usually called spider plant due to its spider like look, but also known as spider ivy, ribbon plant (a name it shares with Dracaena sanderiana), and hen and chickens is a species of evergreen perennial flowering plant of the family Asparagaceae. It is native to tropical and southern Africa, but has become naturalized in other parts of the world, including western Australia. Chlorophytum comosum is easy to grow as a houseplant because of its resilience, but it can be sensitive to the fluoride in tap water, which commonly gives it \"burnt tips\". Variegated forms are the most popular.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "hedera helix",
+  "rank": "species",
+  "genus": "hedera",
+  "commonName": "common ivy",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "shade",
+   "water": "moist",
+   "pets": "toxic",
+   "size": "medium",
+   "difficulty": "easy"
+  },
+  "summary": "Hedera helix, the common ivy, English ivy, European ivy, or just ivy, is a species of flowering plant of the ivy genus in the family Araliaceae, native to most of Europe and western Asia. A rampant, clinging evergreen vine, it is a familiar sight in gardens, waste spaces, and wild areas, where it grows on walls, fences, tree trunks, etc. across its native and introduced habitats. As a result of its hardy nature, and its tendency to grow readily without human assistance, ivy attained popularity as an ornamental plant, but escaped plants have become naturalised outside its native range and grow unchecked in myriad wild and cultivated areas.\nSynonyms include Hedera acuta, Hedera arborea ('tree ivy'), Hedera baccifera, and Hedera grandifolia. Other common names are bindwood and lovestone.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "dracaena marginata",
+  "rank": "species",
+  "genus": "dracaena",
+  "commonName": "dragon tree",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "partial_sun",
+   "water": "dry_out",
+   "pets": "toxic",
+   "size": "large",
+   "difficulty": "easy"
+  },
+  "summary": "Dracaena marginata, the dragon tree, is now usually treated as a variety of Dracaena reflexa (var. angustifolia). It comes from Madagascar and is grown widely as a houseplant for its narrow, red-edged leaves on slender, woody stems.",
+  "summarySource": null
+ },
+ {
+  "scientificName": "xerosicyos danguyi",
+  "rank": "species",
+  "genus": "xerosicyos",
+  "commonName": "silver dollar plant",
+  "careGroup": "succulents",
+  "care": {
+   "light": "partial_sun",
+   "water": "top_dry",
+   "pets": "safe",
+   "size": "large",
+   "difficulty": "easy"
+  },
+  "summary": "Crassula arborescens, the silver jade plant, silver dollar plant, beestebul, Chinese jade, money plant, or money tree, is a species of succulent plant in the family Crassulaceae. It is an endemic plant of the Western Cape,  South Africa. It is a 2 to 4 ft (0.6 to 1.2 m) succulent shrub. It has round gray \"Silver Dollar\" leaves. It blooms in winter, with white to pink flowers. It is cultivated as an ornamental plant for use in drought tolerant and succulent gardens, and in container gardens. It is also suitable for growing indoors as a houseplant.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "tradescantia zebrina",
+  "rank": "species",
+  "genus": "tradescantia",
+  "commonName": "inch plant",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "top_dry",
+   "pets": "toxic",
+   "size": "medium",
+   "difficulty": "easy"
+  },
+  "summary": "Tradescantia zebrina, formerly known as Zebrina pendula, is a species of creeping plant in the Tradescantia genus. Common names include silver inch plant and wandering Jew. The latter name (also sometimes used for the related species T. fluminensis) is controversial, and some now use the alternative wandering dude.The plant is popular in cultivation due to its fast growth and attractive foliage. It is used as a groundcover in warm winter climates, and as a houseplant elsewhere.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "philodendron hederaceum",
+  "rank": "species",
+  "genus": "philodendron",
+  "commonName": "heartleaf philodendron",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "shade",
+   "water": "moist",
+   "pets": "toxic",
+   "size": "medium",
+   "difficulty": "easy"
+  },
+  "summary": "Philodendron hederaceum,  the heartleaf philodendron (syn. Philodendron scandens) is a species of flowering plant in the family Araceae, native to Central America and the Caribbean.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "pachira aquatica",
+  "rank": "species",
+  "genus": "pachira",
+  "commonName": "money tree",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "top_dry",
+   "pets": "safe",
+   "size": "large",
+   "difficulty": "easy"
+  },
+  "summary": "Pachira aquatica is a tropical wetland tree in the mallow family Malvaceae, native to Central and South America where it grows in swamps. It is known by its common names Malabar chestnut, French peanut, Guiana chestnut, Provision tree, Saba nut, Monguba (Brazil), Pumpo (Guatemala) and is commercially sold under the names Money tree and Money plant. This tree is sometimes sold with a braided trunk and is commonly grown as a houseplant, although more commonly what is sold as a \"Pachira aquatica\" houseplant is in fact a similar species, P. glabra.The genus name is derived from a language spoken in Guyana. The species name is Latin for \"aquatic\". It is classified in the subfamily Bombacoideae of the family Malvaceae. Previously it was assigned to Bombacaceae. The name \"money tree\" is believed to refer to a story of its origin, in which a poor man prayed for money, found this \"odd\" plant, took it home as an omen, and made money selling plants grown from its seeds.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "ficus alii",
+  "rank": "species",
+  "genus": "ficus",
+  "commonName": "banana leaf fig",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "top_dry",
+   "pets": "toxic",
+   "size": "large",
+   "difficulty": "easy"
+  },
+  "summary": "Ficus maclellandii (common name Alii fig or banana-leaf fig) is a species of fig plant native to India, Southeast Asia and China. It is an evergreen often grown as a houseplant in temperate climates. The leaves are 8–13 cm and uniquely dimorphic; with narrow leaves on the lower, sterile branches and broader leaves on the higher branches.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "calathea makoyana",
+  "rank": "species",
+  "genus": "calathea",
+  "commonName": "peacock plant",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "top_dry",
+   "pets": "safe",
+   "size": "medium",
+   "difficulty": "easy"
+  },
+  "summary": "Goeppertia makoyana (syn. Calathea makoyana), also known as peacock plant or cathedral windows, is a species of plant belonging to the genus Goeppertia in the family Marantaceae, native to Espírito Santo state of eastern Brazil. It has gained the Royal Horticultural Society's Award of Garden Merit.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "oxalis triangularis",
+  "rank": "species",
+  "genus": "oxalis",
+  "commonName": "false shamrock",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "top_dry",
+   "pets": "toxic",
+   "size": "medium",
+   "difficulty": "easy"
+  },
+  "summary": "Oxalis triangularis, commonly called false shamrock, is a species of perennial plant in the family Oxalidaceae. It is native to several countries in southern South America. This woodsorrel is typically grown as a houseplant but can be grown outside in USDA climate zones 8a–11, preferably in light shade.\nThe deep maroon leaves are trifoliate, like species in the clover genus Trifolium which are commonly called shamrock, hence the name “false shamrock”. The leaves fold down at night, when disturbed, and when in harsh sunlight. The white or pale pink five-petalled flowers also close at night.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "beaucarnea recurvata",
+  "rank": "species",
+  "genus": "beaucarnea",
+  "commonName": "ponytail palm",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "partial_sun",
+   "water": "top_dry",
+   "pets": "safe",
+   "size": "large",
+   "difficulty": "easy"
+  },
+  "summary": "Beaucarnea recurvata, the elephant's foot or ponytail palm, is a species of plant in the family Asparagaceae. The species was native to numerous states of eastern Mexico but is now confined to the state of Veracruz. Despite its common name, it is not closely related to the true palms (Arecaceae). It has become popular in Europe and worldwide as an ornamental plant. There are 350-year-old Beaucarneas registered in Mexico.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "hoya carnosa",
+  "rank": "species",
+  "genus": "hoya",
+  "commonName": "wax plant",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "moist",
+   "pets": "safe",
+   "size": "large",
+   "difficulty": "moderate"
+  },
+  "summary": "Hoya carnosa, the porcelainflower or wax plant, is an asclepiad species of flowering plant in the dogbane family Apocynaceae. It is one of the many species of Hoya that are native to Eastern Asia and Australia. It is a common house plant grown for its attractive waxy foliage, and sweetly scented flowers. It is grown well in pots and hanging baskets.\nHoya carnosa has been in cultivation for more than 200 years and has given rise to many cultivars that vary in foliage form or flower color. In cultivation in the UK it has gained the Royal Horticultural Society’s Award of Garden Merit.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "adiantum raddianum",
+  "rank": "species",
+  "genus": "adiantum",
+  "commonName": "delta maidenhair fern",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "moist",
+   "pets": "safe",
+   "size": "large",
+   "difficulty": "advanced"
+  },
+  "summary": "Adiantum raddianum, the Delta maidenhair fern, is one of the most popular ferns to grow indoors. It is native to South America and its common name comes from its shiny, dark leafstalks that resemble human hair. It typically grows about 17–19 in (43–48 cm) tall and up to 22 in (56 cm) wide. In the wild, it is found on forest floors, rock crevices, river banks, coastal cliffs, and basalt banks along trails and streams. The triangular fronds are semi-erect in the beginning then droop gracefully as they age and can be up to 12 inches (30 cm) long by 6 inches (15 cm) wide. The genus name Adiantum comes from the Greek word \"adiantos\", meaning \"unwetted\" (in reference to the leaves).This plant is hardy down to 5 °C (41 °F), so must be grown indoors in temperate regions. However it may be placed outside in a sheltered spot during the summer months. It requires high humidity, well-drained soil, bright indirect light, and a fairly constant temperature. It prefers neutral or slightly alkaline soil and is suitable for USDA hardiness zones 10 and 11. It can be susceptible to scale and mealybug. The cultivars ‘Brilliantelse’ and ‘Kensington Gem’ have won the Royal Horticultural Society's Award of Garden Merit.A. raddianum is sometimes considered invasive in Hawaii and French Polynesia.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "kalanchoe thyrsiflora",
+  "rank": "species",
+  "genus": "kalanchoe",
+  "commonName": "paddle plant",
+  "careGroup": "succulents",
+  "care": {
+   "light": "partial_sun",
+   "water": "dry_out",
+   "pets": "toxic",
+   "size": "medium",
+   "difficulty": "easy"
+  },
+  "summary": "Kalanchoe thyrsiflora (also known as paddle plant, flapjacks, desert cabbage, white lady, geelplakkie, meelplakkie, or plakkie) is a species of flowering plant native to Botswana, Lesotho, South Africa and Swaziland.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "maranta leuconeura",
+  "rank": "species",
+  "genus": "maranta",
+  "commonName": "prayer plant",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "shade",
+   "water": "top_dry",
+   "pets": "safe",
+   "size": "small",
+   "difficulty": "easy"
+  },
+  "summary": "Maranta leuconeura, also known as prayer plant, is a species of flowering plant in the family Marantaceae, native to the Brazilian tropical forests. It is a variable, rhizomatous perennial, growing to 30 cm (12 in) tall and broad, with crowded clumps of evergreen, strikingly-marked oval leaves, each up to 12 cm (5 in) long.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "clivia miniata",
+  "rank": "species",
+  "genus": "clivia",
+  "commonName": "bush lily",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "shade",
+   "water": "top_dry",
+   "pets": "toxic",
+   "size": "medium",
+   "difficulty": "easy"
+  },
+  "summary": "Clivia miniata, the Natal lily or bush lily or kaffir lily, is a species of flowering plant in the genus Clivia of the family Amaryllidaceae, native to woodland habitats in South Africa (Eastern Cape, Mpumalanga and KwaZulu-Natal provinces) as well as in Eswatini. Given suitable conditions it grows into large clumps and is surprisingly water wise. It is also reportedly naturalized in Mexico. It is a popular plant for shady areas and is commonly seen growing in older established suburbs in most Australian states.  It is also popular in New Zealand, Japan, China and the US, particularly California.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "crassula ovata",
+  "rank": "species",
+  "genus": "crassula",
+  "commonName": "jade plant",
+  "careGroup": "succulents",
+  "care": {
+   "light": "partial_sun",
+   "water": "dry_out",
+   "pets": "toxic",
+   "size": "medium",
+   "difficulty": "easy"
+  },
+  "summary": "Crassula ovata, commonly known as jade plant, lucky plant, money plant or money tree, is a succulent plant with small pink or white flowers that is native to the KwaZulu-Natal and Eastern Cape provinces of South Africa, and Mozambique; it is common as a houseplant worldwide. Much of its popularity stems from the low levels of care needed; the jade plant requires little water and can survive in most indoor conditions. It is sometimes referred to as the money tree; however, Pachira aquatica also has this nickname.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "portulacaria afra",
+  "rank": "species",
+  "genus": "portulacaria",
+  "commonName": "elephant bush",
+  "careGroup": "succulents",
+  "care": {
+   "light": "partial_sun",
+   "water": "dry_out",
+   "pets": "safe",
+   "size": "medium",
+   "difficulty": "moderate"
+  },
+  "summary": "Portulacaria afra (known as elephant bush, dwarf jade plant, porkbush, purslane tree and spekboom  in Afrikaans) is a small-leaved succulent plant found in South Africa. These succulents commonly have a reddish stem and leaves that are green, but also a variegated cultivar is often seen in cultivation. They are simple to care for and make easy houseplants for a sunny location. In frost-free regions they may be used in outdoor landscaping.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "syngonium podophyllum",
+  "rank": "species",
+  "genus": "syngonium",
+  "commonName": "arrowhead plant",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "low",
+   "water": "top_dry",
+   "pets": "toxic",
+   "size": "medium",
+   "difficulty": "moderate"
+  },
+  "summary": "Syngonium podophyllum is a species of aroid that is a popular houseplant. Common names include: arrowhead plant, arrowhead vine, arrowhead philodendron, goosefoot, nephthytis, African evergreen, and American evergreen. The species is native to a wide region of Latin America from Mexico through Bolivia, and naturalized in the West Indies, Florida, Texas, Hawaii, and other places.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "schlumbergera gaertneri",
+  "rank": "species",
+  "genus": "schlumbergera",
+  "commonName": "easter cactus",
+  "careGroup": "cacti",
+  "care": {
+   "light": "indirect",
+   "water": "moist",
+   "pets": "safe",
+   "size": "medium",
+   "difficulty": "moderate"
+  },
+  "summary": "Schlumbergera gaertneri, formerly Hatiora gaertneri,  is a species of epiphytic cactus which belongs to the tribe Rhipsalideae within the subfamily Cactoideae of the Cactaceae. Together with the hybrid with S. rosea, Schlumbergera × graeseri, it is known as Easter cactus or Whitsun cactus and is a widely cultivated ornamental plant. It has received the Royal Horticultural Society's Award of Garden Merit.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "schlumbergera rosea",
+  "rank": "species",
+  "genus": "schlumbergera",
+  "commonName": "easter cactus",
+  "careGroup": "cacti",
+  "care": {
+   "light": "indirect",
+   "water": "moist",
+   "pets": "safe",
+   "size": "medium",
+   "difficulty": "moderate"
+  },
+  "summary": "Schlumbergera rosea, syn. Hatiora rosea, is a species of flowering plant in the family Cactaceae, native to south Brazil. It was first described, as Rhipsalis rosea, by Gustaf Lagerheim in 1912. It is one of the parents of the hybrid Schlumbergera × graeseri, grown as the Easter or Whitsun cactus.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "schlumbergera lutea",
+  "rank": "species",
+  "genus": "schlumbergera",
+  "commonName": "hatiora epiphylloides",
+  "careGroup": "cacti",
+  "care": {
+   "light": "indirect",
+   "water": "moist",
+   "pets": "safe",
+   "size": "medium",
+   "difficulty": "moderate"
+  },
+  "summary": "Schlumbergera lutea, synonym Hatiora epiphylloides, is a species of flowering plant in the family Cactaceae, subfamily Cactoideae, native to southeast Brazil. It is a shrubby epiphyte, with flattened stems and bright yellow flowers.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "dieffenbachia",
+  "rank": "genus",
+  "genus": "dieffenbachia",
+  "commonName": "dumb cane",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "moist",
+   "pets": "toxic",
+   "size": "medium",
+   "difficulty": "easy"
+  },
+  "summary": "Dieffenbachia , commonly known as dumb cane, mother-in-law's tongue and  leopard lily, is a genus of tropical flowering plants  in the family Araceae. It is native to the New World Tropics from Mexico and the West Indies south to Argentina. Some species are widely cultivated as ornamental plants, especially as houseplants, and have become naturalized on a few tropical islands.Dieffenbachia is a perennial herbaceous plant with straight stem, simple and alternate leaves containing white spots and flecks, making it attractive as indoor foliage. Species in this genus are popular as houseplants because of their tolerance of shade. The English names, dumb cane and mother-in-law's tongue (also used for Sansevieria species) refer to the poisoning effect of raphides, which can cause temporary inability to speak. Dieffenbachia was named by Heinrich Wilhelm Schott, director of the Botanical Gardens in Vienna, to honor his head gardener Joseph Dieffenbach (1796–1863).",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "monstera adansonii",
+  "rank": "species",
+  "genus": "monstera",
+  "commonName": "swiss cheese plant",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "moist",
+   "pets": "toxic",
+   "size": "large",
+   "difficulty": "easy"
+  },
+  "summary": "Monstera adansonii, the Adanson's monstera, Swiss cheese plant, or five holes plant, is a species of flowering plant from family Araceae which is widespread across much of South America and Central America. Besides South American countries it can also be found in the West Indies on islands such as Antigua, Grenada, Saba, St. Kitts, Guadeloupe, Marie Galante, Dominica, Martinique, St. Lucia, St. Vincent, Tobago, and Trinidad. The species is quite common near river valleys at lower elevations.The common name \"Swiss cheese plant\" is also used for the closely related species Monstera deliciosa.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "ficus benjamina",
+  "rank": "species",
+  "genus": "ficus",
+  "commonName": "weeping fig",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "partial_sun",
+   "water": "moist",
+   "pets": "toxic",
+   "size": "large",
+   "difficulty": "advanced"
+  },
+  "summary": "Ficus benjamina, commonly known as weeping fig, benjamin fig or ficus tree, and often sold in stores as just ficus, is a species of flowering plant in the family Moraceae, native to Asia and Australia. It is the official tree of Bangkok. The species is also naturalized in the West Indies and in the states of Florida and Arizona in the United States. In its native range, its small fruit are favored by some birds, such as the superb fruit dove, wompoo fruit dove, pink-spotted fruit dove, ornate fruit dove, orange-bellied fruit dove, Torresian imperial pigeon, and purple-tailed imperial pigeon.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "ficus lyrata",
+  "rank": "species",
+  "genus": "ficus",
+  "commonName": "fiddle-leaf fig",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "moist",
+   "pets": "toxic",
+   "size": "large",
+   "difficulty": "advanced"
+  },
+  "summary": "Ficus lyrata, commonly known as the fiddle-leaf fig, is a species of flowering plant in the mulberry and fig family Moraceae. It is native  to western Africa, from Cameroon west to Sierra Leone, where it grows in lowland tropical rainforest. It can grow up to 12–15 m (39–49 ft) tall.\n\nThe leaves are variable in shape, but often with a broad apex and narrow middle, resembling a lyre or fiddle; they are up to 45 cm (18 in) long and 30 cm (12 in) broad (though usually smaller) with a leathery texture, prominent veins and a wavy margin.\nThe fruit is a green fig 2.5–3 cm (1-¼ in) diameter.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "opuntia microdasys",
+  "rank": "species",
+  "genus": "opuntia",
+  "commonName": "bunny ears cactus",
+  "careGroup": "cacti",
+  "care": {
+   "light": "partial_sun",
+   "water": "dry_out",
+   "pets": "toxic",
+   "size": "large",
+   "difficulty": "easy"
+  },
+  "summary": "Opuntia microdasys (angel's-wings, bunny ears cactus, bunny cactus or polka-dot cactus) is a species of flowering plant in the cactus family Cactaceae, native and endemic to central and northern Mexico.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "aspidistra elatior",
+  "rank": "species",
+  "genus": "aspidistra",
+  "commonName": "cast-iron plant",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "top_dry",
+   "pets": "safe",
+   "size": "large",
+   "difficulty": "easy"
+  },
+  "summary": "Aspidistra elatior, the cast-iron-plant or bar-room plant, also known in Japanese as haran or baran (葉蘭) is a species of flowering plant in the family Asparagaceae, native to Japan and Taiwan. Tolerant of neglect, it is widely cultivated as a houseplant, but can also be grown outside in shade where temperatures remain above −5 °C (23 °F). It is used as training material for the seika form of ikebana.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "chamaedorea elegans",
+  "rank": "species",
+  "genus": "chamaedorea",
+  "commonName": "parlor palm",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "top_dry",
+   "pets": "safe",
+   "size": "large",
+   "difficulty": "easy"
+  },
+  "summary": "Chamaedorea elegans, the neanthe bella palm or parlour palm, is a species of small palm tree native to the rainforests in Southern Mexico and Guatemala. The parlor palm is one of the most heavily sold houseplant palms in the world. It is one of several species with leaves that are harvested as xate.\nThis plant has gained the Royal Horticultural Society's Award of Garden Merit.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "haworthiopsis fasciata",
+  "rank": "species",
+  "genus": "haworthiopsis",
+  "commonName": "zebra plant",
+  "careGroup": "succulents",
+  "care": {
+   "light": "indirect",
+   "water": "dry_out",
+   "pets": "safe",
+   "size": "small",
+   "difficulty": "easy"
+  },
+  "summary": "Haworthiopsis fasciata, formerly Haworthia fasciata, is a species of succulent plant from the Eastern Cape Province, South Africa. The species is rare in cultivation; most plants that are labelled as H. fasciata are actually Haworthiopsis attenuata.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "peperomia caperata",
+  "rank": "species",
+  "genus": "peperomia",
+  "commonName": "emerald ripple peperomia",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "top_dry",
+   "pets": "safe",
+   "size": "small",
+   "difficulty": "easy"
+  },
+  "summary": "Peperomia caperata, the emerald ripple peperomia, is a species of flowering plant in the family Piperaceae, native to Brazil. It is a mound-forming evergreen perennial growing to 20 cm (8 in) tall and wide, with corrugated heart-shaped leaves, and narrow spikes of white flowers 5–8 cm (2–3 in) long, in summer.With a minimum temperature requirement of 15 °C (59 °F), P. caperata must be grown indoors in most temperate regions. It is a popular houseplant, and numerous cultivars have been developed, of which 'Luna Red' has gained the Royal Horticultural Society's Award of Garden Merit.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "ficus elastica",
+  "rank": "species",
+  "genus": "ficus",
+  "commonName": "rubber fig",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "partial_sun",
+   "water": "top_dry",
+   "pets": "toxic",
+   "size": "large",
+   "difficulty": "easy"
+  },
+  "summary": "Ficus elastica, the rubber fig, rubber bush, rubber tree, rubber plant, or Indian rubber bush, Indian rubber tree, is a species of flowering plant in the family Moraceae, native to eastern parts of South Asia and southeast Asia. It has become naturalized in Sri Lanka, the West Indies, and the US State of Florida.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "begonia maculata",
+  "rank": "species",
+  "genus": "begonia",
+  "commonName": "polka dot begonia",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "moist",
+   "pets": "toxic",
+   "size": "medium",
+   "difficulty": "moderate"
+  },
+  "summary": "Begonia maculata (maculata meaning \"spotted\"), the polka dot begonia, is a species of begonia native to southeast Brazil. It grows naturally in the Atlantic rainforest, with occurrences confirmed in the Brazilian states of Espírito Santo and Rio de Janeiro. It has been introduced into Mexico, Cuba, the Dominican Republic, and Argentina.Begonia maculata has green oblong leaves with silver dots. The undersides of the leaves are red-purple. The plant grows white flowers in clusters with yellow centers on a single stem.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "kalanchoe blossfeldiana",
+  "rank": "species",
+  "genus": "kalanchoe",
+  "commonName": "florist kalanchoe",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "top_dry",
+   "pets": "toxic",
+   "size": "medium",
+   "difficulty": "moderate"
+  },
+  "summary": "Kalanchoe blossfeldiana is a herbaceous and commonly cultivated house plant of the genus Kalanchoe native to Madagascar. It is known by the English common names flaming Katy, Christmas kalanchoe, florist kalanchoe and Madagascar widow's-thrill.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "pilea peperomioides",
+  "rank": "species",
+  "genus": "pilea",
+  "commonName": "chinese money plant",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "dry_out",
+   "pets": "safe",
+   "size": "medium",
+   "difficulty": "easy"
+  },
+  "summary": "Pilea peperomioides (), the Chinese money plant, UFO plant, pancake plant or missionary plant, is a species of flowering plant in the nettle family Urticaceae, native to Yunnan and Sichuan provinces in southern China.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "anthurium andraeanum",
+  "rank": "species",
+  "genus": "anthurium",
+  "commonName": "flamingo flower",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "partial_sun",
+   "water": "top_dry",
+   "pets": "toxic",
+   "size": "medium",
+   "difficulty": "easy"
+  },
+  "summary": "Anthurium andraeanum is a flowering plant species in the family Araceae that is native to Colombia and Ecuador. A winner of the Royal Horticultural Society's Award of Garden Merit, it is one of the plants listed in the NASA Clean Air Study as effective in removing formaldehyde, xylene, toluene, and ammonia from the air.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "zamioculcas zamiifolia",
+  "rank": "species",
+  "genus": "zamioculcas",
+  "commonName": "zz plant",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "top_dry",
+   "pets": "toxic",
+   "size": "medium",
+   "difficulty": "easy"
+  },
+  "summary": "Zamioculcas is a genus of flowering plants in the family Araceae, containing the single species Zamioculcas zamiifolia. It is a tropical perennial plant native to eastern Africa, from southern Kenya to northeastern South Africa. Common names include Zanzibar gem, ZZ plant, Zuzu plant, aroid palm, eternity plant and emerald palm. It is grown as an ornamental plant, mainly for its attractive glossy foliage and easy care.\nDutch nurseries started wide-scale commercial propagation of the plant around 1996. It was first described as Caladium zamiifolium by Loddiges in 1829, moved to his new genus Zamioculcas by Heinrich Wilhelm Schott and given its established name Zamioculcas zamiifolia by Adolf Engler.\nThe roots of the plant are rhizomes, which is the reason behind the plant being drought tolerant as the rhizomes store water in it that the plant can use later. Thus the plant should be watered only when it is dry to avoid overwatering. They require good drainage system and can live on moderate  to  indirect sunlight. Insufficient sunlight can be indicated by leaf lengthening.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "coffea arabica",
+  "rank": "species",
+  "genus": "coffea",
+  "commonName": "arabic coffee",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "moist",
+   "pets": "toxic",
+   "size": "large",
+   "difficulty": "moderate"
+  },
+  "summary": "Coffea arabica (), also known as the Arabic coffee, is a species of flowering plant in the coffee and madder family Rubiaceae. It is believed to be the first species of coffee to have been cultivated, and is currently the dominant cultivar, representing about 60% of global production. Coffee produced from the (less acidic, more bitter, and more highly caffeinated) robusta bean (C. canephora) makes up most of the remaining coffee production. Arabica coffee originates from Ethiopia and was first cultivated in Yemen, and documented by the 12th century. Coffea arabica is called ‏بُنّ‎ (būnn) in Arabic, borrowed from the Oromo \"Buna\".",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "dracaena deremensis",
+  "rank": "species",
+  "genus": "dracaena",
+  "commonName": "corn plant",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "moist",
+   "pets": "toxic",
+   "size": "large",
+   "difficulty": "easy"
+  },
+  "summary": "Dracaena fragrans (cornstalk dracaena), is a flowering plant species that is native throughout tropical Africa, from Sudan south to Mozambique, west to Côte d'Ivoire and southwest to Angola, growing in upland regions at 600–2,250 m (1,970–7,380 ft) altitude. It is also known as striped dracaena, compact dracaena, and corn plant.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "aglaonema commutatum",
+  "rank": "species",
+  "genus": "aglaonema",
+  "commonName": "chinese evergreen",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "low",
+   "water": "top_dry",
+   "pets": "toxic",
+   "size": "medium",
+   "difficulty": "easy"
+  },
+  "summary": "Aglaonema commutatum, the poison dart plant, is a species of flowering plant in the Chinese evergreen genus Aglaonema, family Araceae. It is native to the Philippines and northeastern Sulawesi, and has been introduced to other tropical locales, including Cuba, Puerto Rico, Trinidad and Tobago, Comoros, the Chagos Archipelago, India, Bangladesh, and the Cook Islands. Its hybrid cultivar 'Silver Queen' (with A. nitidum) has gained the Royal Horticultural Society's Award of Garden Merit as a houseplant.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "gerbera jamesonii",
+  "rank": "species",
+  "genus": "gerbera",
+  "commonName": "gerbera daisy",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "partial_sun",
+   "water": "top_dry",
+   "pets": "safe",
+   "size": "medium",
+   "difficulty": "moderate"
+  },
+  "summary": "Gerbera jamesonii is a species of flowering plant in the genus Gerbera belonging to the basal Mutisieae tribe within the large Asteraceae (or Compositae) family. It is indigenous to South Eastern Africa and commonly known as the Barberton daisy, the Transvaal daisy, and as Barbertonse madeliefie or Rooigousblom in Afrikaans. It was the first species of Gerbera to be the subject of a scientific description, studied by J. D. Hooker in Curtis's Botanical Magazine in 1889.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "codiaeum variegatum",
+  "rank": "species",
+  "genus": "codiaeum",
+  "commonName": "garden croton",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "top_dry",
+   "pets": "toxic",
+   "size": "large",
+   "difficulty": "moderate"
+  },
+  "summary": "Codiaeum variegatum (fire croton, garden croton, or variegated croton; syn. Croton variegatum L.) is a species of plant in the genus Codiaeum, which is a member of the family Euphorbiaceae. It was described by Carl Linnaeus in 1753. It is native to Indonesia, Malaysia, Australia, and the western Pacific Ocean islands, growing in open forests and scrub.The garden crotons should not be confused with Croton, a cosmopolitan genus also in the Euphorbiaceae, containing more than 700 species of herbs, shrubs and trees.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "excoecaria cochinchinensis",
+  "rank": "species",
+  "genus": "excoecaria",
+  "commonName": "chinese croton",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "top_dry",
+   "pets": "toxic",
+   "size": "large",
+   "difficulty": "moderate"
+  },
+  "summary": "Excoecaria cochinchinensis (Chinese croton, blindness tree, buta buta, jungle fire plant) is a species of plant in the genus Excoecaria, which is a member of the family Euphorbiaceae. It is native to Southeast Asia and China. It is a subtropical evergreen shrub with a woody stem, growing up to 1–2 meters (3.3–6.6 ft) high. Its leaves are opposite, their texture shiny and papery, the upper surface dark green or variegated and the underside a deep maroon. The leaves measure  6–14 cm by 2–4 cm (2.4–5.5 in by 0.8–1.6 in). It is dioecious.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "polyscias fruticosa",
+  "rank": "species",
+  "genus": "polyscias",
+  "commonName": "ming aralia",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "moist",
+   "pets": "toxic",
+   "size": "large",
+   "difficulty": "moderate"
+  },
+  "summary": "Polyscias fruticosa, or Ming aralia, is a perennial plant, dicot evergreen shrub or dwarf tree native to India. The plant grows fairly slowly but can reach up to 1 to 2 meters in height. The leaves are of a dark green pigment, glossy in texture, and are tripinnate and appear divided.  Individual leaves vary from narrowly ovate to lanceolate and are about 10 cm long.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "tradescantia spathacea",
+  "rank": "species",
+  "genus": "tradescantia",
+  "commonName": "oyster plant",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "moist",
+   "pets": "toxic",
+   "size": "small",
+   "difficulty": "moderate"
+  },
+  "summary": "Tradescantia spathacea, the oyster plant, boatlily or Moses-in-the-cradle, is a herb  in the Commelinaceae family first described in 1788. It is native to Belize, Guatemala, and southern Mexico (Chiapas, Tabasco, and the Yucatán Peninsula) but widely cultivated as an ornamental and naturalized in parts of Florida, Texas, Hawaii, and various oceanic islands.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "schefflera actinophylla",
+  "rank": "species",
+  "genus": "schefflera",
+  "commonName": "umbrella tree",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "moist",
+   "pets": "toxic",
+   "size": "large",
+   "difficulty": "moderate"
+  },
+  "summary": "Heptapleurum actinophyllum (formerly Schefflera actinophylla) is a tree in the family Araliaceae. It is native to tropical rainforests and gallery forests in northern and north-eastern Queensland coasts and the Northern Territory of Australia, as well as New Guinea and Java. Common names include Australian umbrella tree, Queensland umbrella tree, octopus tree and amate.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "polyscias scutellaria",
+  "rank": "species",
+  "genus": "polyscias",
+  "commonName": "shield aralia",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "top_dry",
+   "pets": "toxic",
+   "size": "large",
+   "difficulty": "moderate"
+  },
+  "summary": "Polyscias scutellaria, the shield aralia,  or plum aralia, is a tropical shrub or small tree reaching 2–6 meters in height. A native of the Southwest Pacific islands, it is commonly grown in gardens.The leaves and root can be used as an antiseptic and deodorant.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ },
+ {
+  "scientificName": "spathiphyllum wallisii",
+  "rank": "species",
+  "genus": "spathiphyllum",
+  "commonName": "peace lily",
+  "careGroup": "houseplants",
+  "care": {
+   "light": "indirect",
+   "water": "moist",
+   "pets": "toxic",
+   "size": "medium",
+   "difficulty": "easy"
+  },
+  "summary": "Spathiphyllum wallisii, commonly known as peace lily, white sails, or spathe flower is a very popular indoor house plant of the family Araceae. The genus name means \"spathe-leaf\", and the specific epithet is named after Gustav Wallis, the German plant collector.",
+  "summarySource": "wikipedia, cc by-sa 4.0"
+ }
+]

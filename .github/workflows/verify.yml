@@ -1,0 +1,59 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: succy
+          POSTGRES_PASSWORD: succy
+          POSTGRES_DB: succy_test
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U succy" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      CI: "true"
+      DATABASE_URL: postgres://succy:succy@localhost:5432/succy_test
+      TEST_DATABASE_URL: postgres://succy:succy@localhost:5432/succy_test
+      BETTER_AUTH_URL: http://localhost:5275
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox
+      - run: echo "BETTER_AUTH_SECRET=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+      - run: npm run verify
+
+  image:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: succy
+          POSTGRES_PASSWORD: succy
+          POSTGRES_DB: succy
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U succy" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t succy .
+      - name: Start the image, migrate, and answer a health check and a page
+        run: |
+          docker run -d --name succy --network host \
+            -e DATABASE_URL=postgres://succy:succy@localhost:5432/succy \
+            -e BETTER_AUTH_SECRET="$(openssl rand -base64 32)" \
+            -e BETTER_AUTH_URL=http://localhost:3000 \
+            succy
+          for i in $(seq 1 30); do curl -fs http://localhost:3000/healthz && break; sleep 2; done
+          docker exec succy node_modules/.bin/tsx scripts/seed.ts --first-deploy
+          curl -fs http://localhost:3000/shrimp | grep -q "soft water caridina"
+          docker logs succy
