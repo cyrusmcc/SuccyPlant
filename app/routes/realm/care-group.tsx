@@ -7,13 +7,16 @@ import { careGroupShelves } from "~/catalogue/relations.server";
 import { LinkedText } from "~/catalogue/ui/LinkedText";
 import { Heart } from "~/lists/ui/Heart";
 import { PageFoot } from "~/catalogue/ui/PageFoot";
-import { Photo } from "~/catalogue/ui/Photo";
+import { Infobox } from "~/catalogue/ui/Infobox";
 import { SeeAlso } from "~/catalogue/ui/Shelf";
 import { TankmateList } from "~/catalogue/ui/TankmateList";
 import { CareSheet } from "~/care/CareSheet";
 import { getDb } from "~/db/client.server";
 import { notFound, realmFrom } from "~/realms/params";
 import { TextLink } from "~/ui/TextLink";
+import { Box } from "~/ui/Box";
+import { titled } from "~/ui/titled";
+import { Breadcrumb } from "~/realms/ui/Breadcrumb";
 import type { Route } from "./+types/care-group";
 
 export async function loader({ request, params }: Route.LoaderArgs) {
@@ -50,35 +53,30 @@ export async function loader({ request, params }: Route.LoaderArgs) {
   };
 }
 
-export const meta: Route.MetaFunction = ({ loaderData: data }) => [{ title: `${data.group.name} · ${data.realm.brand}` }];
+export const meta: Route.MetaFunction = ({ loaderData: data }) => titled(data.group.name, data.realm.name);
 
 export default function CareGroup({ loaderData }: Route.ComponentProps) {
   const { realm, group, cover, layers, members, tankmates, summary, shelves, path, foot } = loaderData;
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
-      <nav aria-label="breadcrumb" className="text-sm text-muted">
-        <TextLink to={`/${realm.slug}`}>{realm.brand}</TextLink>
-      </nav>
+      <Breadcrumb realm={realm} />
       <div className="mt-4 grid gap-8 md:grid-cols-[1fr_20rem]">
         <div>
-          <h1 className="font-hand text-7xl leading-none">{group.name}</h1>
+          <h1>{group.name}</h1>
           <Heart path={path} state={foot.favourite} />
           <p className="mt-4 max-w-2xl">
             <LinkedText segments={summary} />
           </p>
         </div>
-        <Photo photo={cover} alt={`a species in ${group.name}`} />
+        <Infobox title={group.name} photo={cover} alt={`a species in ${group.name}`} />
       </div>
 
-      <div className="mt-10 max-w-3xl">
+      <div className="mt-5 max-w-3xl">
         <CareSheet fields={realm.careFields} layers={layers} level="group" />
       </div>
 
-      <section aria-labelledby="covers" className="mt-10">
-        <h2 id="covers" className="font-hand text-4xl">
-          what this covers
-        </h2>
-        <ul className="mt-3 space-y-4">
+      <Box title="what this covers" className="mt-5">
+        <ul className="space-y-4">
           {members.map((m) => (
             <li key={m.id}>
               <TextLink to={`/${realm.slug}/${m.slug}`}>{m.names[0] ?? m.scientificName}</TextLink>
@@ -96,17 +94,14 @@ export default function CareGroup({ loaderData }: Route.ComponentProps) {
             </li>
           ))}
         </ul>
-      </section>
+      </Box>
 
       {tankmates.length > 0 ? (
-        <section aria-labelledby="mates" className="mt-10">
-          <h2 id="mates" className="font-hand text-4xl">
-            good tankmates
-          </h2>
+        <Box title="good tankmates" className="mt-5">
           <div className="mt-3">
             <TankmateList entries={tankmates} />
           </div>
-        </section>
+        </Box>
       ) : null}
       <SeeAlso shelves={shelves} />
       <PageFoot realm={realm.slug} path={path} foot={foot} />

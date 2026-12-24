@@ -7,7 +7,7 @@ export function KeepGoing({ nearby }: { nearby: readonly TrailEntry[] }) {
   const next = pickUnseen(nearby, useTrail());
   if (!next) return null;
   return (
-    <p className="font-mono text-xs">
+    <p className="text-sm">
       keep going: <TextLink to={next.path}>{next.title}</TextLink>
     </p>
   );

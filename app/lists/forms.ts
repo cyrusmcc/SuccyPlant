@@ -1,7 +1,7 @@
 // DESIGN.md §12: what a keeper may post about their favourites and lists, checked before the database.
 import { z } from "zod";
 
-const pagePath = z.string().regex(/^\/[a-z0-9/-]+$/, "not a page on succy").max(200);
+const pagePath = z.string().regex(/^\/[a-z0-9/-]+$/, "not a page on nichepedia").max(200);
 const listId = z.uuid();
 
 export const NOTE_LENGTH = 120;

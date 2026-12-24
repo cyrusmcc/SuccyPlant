@@ -1,6 +1,6 @@
 # docs/design: the design sources of truth
 
-What succy *is*, decided. Two documents:
+What nichepedia *is*, decided. Two documents:
 
 | document | owns |
 |---|---|

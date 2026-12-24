@@ -2,7 +2,7 @@
 import { useSyncExternalStore } from "react";
 import { parseTrail, visit, type TrailEntry } from "./trail";
 
-const KEY = "succy:trail";
+const KEY = "nichepedia:trail";
 const listeners = new Set<() => void>();
 const none: TrailEntry[] = [];
 let cached: { raw: string | null; trail: TrailEntry[] } = { raw: null, trail: none };

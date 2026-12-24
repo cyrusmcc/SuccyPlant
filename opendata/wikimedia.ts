@@ -32,7 +32,7 @@ const filePage = z.object({
 });
 const filePages = z.object({ query: z.object({ pages: z.record(z.string(), filePage) }).optional() });
 
-/** Commons credits are HTML; a credit line on succy is plain text. */
+/** Commons credits are HTML; a credit line on nichepedia is plain text. */
 export function plainText(html: string): string {
   return html
     .replace(/<[^>]*>/g, "")

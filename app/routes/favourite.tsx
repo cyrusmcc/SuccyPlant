@@ -6,13 +6,14 @@ import { favouriteForm } from "~/lists/forms";
 import { pageTitle, setFavourite } from "~/lists/queries.server";
 import { notFound } from "~/realms/params";
 import { TextLink } from "~/ui/TextLink";
+import { titled } from "~/ui/titled";
 import type { Route } from "./+types/favourite";
 
 export async function action({ request }: Route.ActionArgs) {
   const keeper = await currentKeeper(request);
   if (!keeper) return redirect("/sign-in");
   const parsed = favouriteForm.safeParse(Object.fromEntries(await request.formData()));
-  if (!parsed.success) return data({ error: "that isn't a page on succy" }, { status: 400 });
+  if (!parsed.success) return data({ error: "that isn't a page on nichepedia" }, { status: 400 });
   const db = getDb();
   const title = await pageTitle(db, parsed.data.path);
   if (title === undefined) notFound();
@@ -24,7 +25,7 @@ export function loader() {
   return redirect("/my/lists");
 }
 
-export const meta: Route.MetaFunction = () => [{ title: "favourites · succy" }];
+export const meta: Route.MetaFunction = () => titled("favourites");
 
 export default function Favourite({ actionData }: Route.ComponentProps) {
   return (

@@ -10,7 +10,7 @@ export function PageFoot({ realm, path, foot }: { realm: string; path: string; f
   return (
     <footer className="mt-12 space-y-3 border-t border-hairline pt-4">
       <KeepGoing nearby={foot.nearby} />
-      <nav aria-label="more pages" className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs">
+      <nav aria-label="more pages" className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
         {foot.linksHere > 0 ? (
           <TextLink to={`/what-links-here?to=${encodeURIComponent(path)}`}>what links here ({foot.linksHere})</TextLink>
         ) : null}

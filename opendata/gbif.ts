@@ -23,7 +23,7 @@ const page = z.object({
 });
 const synonymPage = z.object({ results: z.array(z.object({ canonicalName: z.string().optional() })) });
 
-/** `name` is lower case, as succy writes it; `canonical` is GBIF's own spelling, which Wikidata matches. */
+/** `name` is lower case, as nichepedia writes it; `canonical` is GBIF's own spelling, which Wikidata matches. */
 export type GbifSpecies = { key: number; name: string; canonical: string };
 
 /** Where in the tree a realm's genera sit, to tell a genus from another with the same name. */

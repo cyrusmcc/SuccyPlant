@@ -7,6 +7,8 @@ import { Cover } from "~/catalogue/ui/Photo";
 import { SectionShelves } from "~/catalogue/ui/SectionShelves";
 import { PageFoot } from "~/catalogue/ui/PageFoot";
 import { TextLink } from "~/ui/TextLink";
+import { Box } from "~/ui/Box";
+import { titled } from "~/ui/titled";
 import type { Route } from "./+types/home";
 
 export async function loader({ params }: Route.LoaderArgs) {
@@ -17,45 +19,41 @@ export async function loader({ params }: Route.LoaderArgs) {
   return { realm, ...overview, questions };
 }
 
-export const meta: Route.MetaFunction = ({ loaderData: data }) => [{ title: `${data.realm.brand} · succy` }];
+export const meta: Route.MetaFunction = ({ loaderData: data }) => titled(data.realm.name);
 
 export default function RealmHome({ loaderData }: Route.ComponentProps) {
   const { realm, groups, sections, questions } = loaderData;
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
-      <h1 className="font-hand text-7xl leading-none">{realm.brand}</h1>
-      <p className="mt-2 text-lg text-muted">{realm.tagline}</p>
+      <div className="border border-ink bg-accent px-6 py-8">
+        <h1>{realm.name}</h1>
+        <p className="mt-2 text-lg">{realm.tagline}</p>
+      </div>
 
       {groups.length > 0 ? (
-        <section aria-labelledby="guides" className="mt-10">
-          <h2 id="guides" className="font-hand text-4xl">
-            care guides
-          </h2>
-          <ul className="mt-3 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <Box title="care guides" className="mt-5">
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {groups.map((g) => (
-              <li key={g.id} className="rounded-card border-2 border-ink bg-card p-4">
+              <li key={g.id}>
                 <Cover photo={g.cover} />
-                <TextLink to={`/${realm.slug}/care/${g.slug}`} className="mt-3 block font-hand text-3xl no-underline">
+                <TextLink to={`/${realm.slug}/care/${g.slug}`} className="mt-3 block font-display text-xl font-bold">
                   {g.name}
                 </TextLink>
                 <p className="mt-1 text-sm text-muted">{g.summary}</p>
               </li>
             ))}
           </ul>
-        </section>
+        </Box>
       ) : null}
 
       {questions.length > 0 ? (
-        <section aria-labelledby="tankmates" className="mt-10 rounded-card border-2 border-ink bg-accent-soft p-5">
-          <h2 id="tankmates" className="font-hand text-4xl">
-            tankmates
-          </h2>
+        <Box title="tankmates" className="mt-5">
           {questions.map((q) => (
             <p key={q} className="mt-1">
               <TextLink to={`/${realm.slug}/tankmates`}>{q}</TextLink>
             </p>
           ))}
-        </section>
+        </Box>
       ) : null}
 
       <SectionShelves realm={realm.slug} sections={sections} />

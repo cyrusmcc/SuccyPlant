@@ -5,6 +5,7 @@ import { redirectWithCookies } from "~/auth/session.server";
 import { Button } from "~/ui/Button";
 import { Field } from "~/ui/Field";
 import { TextLink } from "~/ui/TextLink";
+import { titled } from "~/ui/titled";
 import type { Route } from "./+types/sign-in";
 
 export async function loader({ request }: Route.LoaderArgs) {
@@ -23,13 +24,13 @@ export async function action({ request }: Route.ActionArgs) {
   return data({ errors: { form: "that email and password don't match an account." }, values }, { status: 400 });
 }
 
-export const meta: Route.MetaFunction = () => [{ title: "sign in · succy" }];
+export const meta: Route.MetaFunction = () => titled("sign in");
 
 export default function SignIn({ actionData }: Route.ComponentProps) {
   const errors: Partial<Record<string, string>> = actionData?.errors ?? {};
   return (
     <main className="mx-auto max-w-md px-6 py-12">
-      <h1 className="font-hand text-6xl leading-none">sign in</h1>
+      <h1>sign in</h1>
       <Form method="post" className="mt-4" noValidate>
         <Field name="email" label="email" type="email" autoComplete="email" error={errors["email"]} defaultValue={actionData?.values.email ?? ""} />
         <Field name="password" label="password" type="password" autoComplete="current-password" error={errors["password"]} />

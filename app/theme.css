@@ -1,26 +1,28 @@
 /*
- * The only place colours, type, radii and shadows are defined. Components use the
- * Tailwind utilities these tokens generate (bg-paper, text-ink, font-hand...), never
- * raw values. A realm's accent is swapped by setting data-realm on an ancestor.
+ * The only place colours, type and accents are defined. Components use the Tailwind utilities
+ * these tokens generate (bg-paper, text-ink, font-display...), never raw values. A realm's accent
+ * is swapped by setting data-realm on an ancestor.
  */
 @theme {
-  --color-paper: #f3f1ea;
-  --color-card: #fbfaf6;
-  --color-ink: #121113;
-  --color-muted: #4a4740;
-  --color-hairline: #d6cfbf;
-  --color-rule: #e6e1d4;
+  --color-paper: #eef2e6;
+  --color-card: #ffffff;
+  --color-ink: #17201a;
+  --color-muted: #55605a;
+  --color-hairline: #b9c3ac;
+  --color-rule: #d5dccb;
+  --color-link: #0b46c7;
+  --color-link-hover: #062a7a;
 
+  --color-lime: #c8f04b;
+  --color-lime-soft: #ecf9c6;
   --color-blush: #ffb2b2;
-  --color-blush-soft: #ffd9d9;
+  --color-blush-soft: #ffe3e0;
   --color-sky: #93c3f5;
   --color-sky-soft: #dcebfb;
   --color-leaf: #95d991;
   --color-leaf-soft: #d8f0d6;
   --color-apricot: #f5c881;
   --color-apricot-soft: #fbe6c2;
-  --color-lilac: #bdb2ff;
-  --color-sea: #86c2b6;
 
   --color-ok: #1f6b1c;
   --color-warn: #8a4b00;
@@ -28,15 +30,9 @@
   --color-ok-dot: #3f9b3a;
   --color-warn-dot: #d98c1f;
 
-
-  --font-hand: "Amatic SC", cursive;
-  --font-sans: "Rubik", system-ui, sans-serif;
+  --font-display: "Zilla Slab", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-
-  --radius-card: 6px;
-  --radius-pill: 999px;
-
-  --shadow-hero: 6px 6px 0 var(--color-ink);
 }
 
 /*
@@ -49,8 +45,8 @@
 }
 
 :root {
-  --realm-accent: var(--color-blush);
-  --realm-accent-soft: var(--color-blush-soft);
+  --realm-accent: var(--color-lime);
+  --realm-accent-soft: var(--color-lime-soft);
 }
 
 [data-realm="shrimp"] {

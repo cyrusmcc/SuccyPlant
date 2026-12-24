@@ -12,7 +12,6 @@ const definitions = [
   {
     slug: "shrimp",
     name: "shrimp",
-    brand: "succyshrimp",
     tagline: "neos, bees, tigers and every colour line in between",
     variantKinds: ["line"],
     careFields: [water.ph, water.gh, water.kh, water.tds, water.temp],
@@ -20,7 +19,6 @@ const definitions = [
   {
     slug: "fish",
     name: "fish",
-    brand: "succyfish",
     tagline: "including which ones are safe with your shrimp",
     variantKinds: ["strain", "locality", "colour form"],
     careFields: [
@@ -34,7 +32,6 @@ const definitions = [
   {
     slug: "plants",
     name: "plants",
-    brand: "succyplant",
     tagline: "houseplants, succulents and aquarium plants",
     variantKinds: ["cultivar"],
     careFields: [
@@ -94,7 +91,6 @@ const definitions = [
   {
     slug: "reptiles",
     name: "reptiles",
-    brand: "succyreptile",
     tagline: "care, morphs and what each gene does",
     variantKinds: ["morph", "locality"],
     careFields: [

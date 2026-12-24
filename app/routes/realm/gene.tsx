@@ -2,7 +2,8 @@
 import { genePath, taxonPath, variantPath } from "~/catalogue/paths";
 import { Heart } from "~/lists/ui/Heart";
 import { PageFoot } from "~/catalogue/ui/PageFoot";
-import { Cover, Photo } from "~/catalogue/ui/Photo";
+import { Infobox } from "~/catalogue/ui/Infobox";
+import { Cover } from "~/catalogue/ui/Photo";
 import { getDb } from "~/db/client.server";
 import { pageFoot } from "~/explore/explore.server";
 import { genePage } from "~/genes/queries.server";
@@ -10,6 +11,9 @@ import { inheritanceExplained } from "~/genes/recipe";
 import { Recipe } from "~/genes/ui/Recipe";
 import { notFound, realmFrom } from "~/realms/params";
 import { TextLink } from "~/ui/TextLink";
+import { Box } from "~/ui/Box";
+import { titled } from "~/ui/titled";
+import { Breadcrumb } from "~/realms/ui/Breadcrumb";
 import type { Route } from "./+types/gene";
 
 export async function loader({ request, params }: Route.LoaderArgs) {
@@ -21,7 +25,7 @@ export async function loader({ request, params }: Route.LoaderArgs) {
   return { realm, ...page, path, foot: await pageFoot(db, path, request) };
 }
 
-export const meta: Route.MetaFunction = ({ loaderData: data }) => [{ title: `${data.gene.name} · ${data.realm.brand}` }];
+export const meta: Route.MetaFunction = ({ loaderData: data }) => titled(data.gene.name, data.realm.name);
 
 export default function Gene({ loaderData }: Route.ComponentProps) {
   const { realm, gene, taxon, speciesName, built, pairedWith, path, foot } = loaderData;
@@ -29,17 +33,15 @@ export default function Gene({ loaderData }: Route.ComponentProps) {
   const explained = inheritanceExplained[gene.inheritance];
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
-      <nav aria-label="breadcrumb" className="text-sm text-muted">
-        <TextLink to={`/${realm.slug}`}>{realm.brand}</TextLink>
-        {" / "}
-        <TextLink to={taxonPath(realm.slug, taxon.slug)}>{speciesName}</TextLink>
-        {" / "}
-        <TextLink to={`/${realm.slug}/genes`}>genes</TextLink>
-      </nav>
+      <Breadcrumb realm={realm} above={[
+          { name: speciesName, to: taxonPath(realm.slug, taxon.slug) },
+          { name: "genes", to: `/${realm.slug}/genes` },
+        ]}
+      />
       <div className="mt-4 grid gap-8 md:grid-cols-[1fr_20rem]">
         <div>
-          <p className="font-mono text-xs text-muted">a gene in {speciesName}</p>
-          <h1 className="font-hand text-7xl leading-none">{gene.name}</h1>
+          <p className="text-sm text-muted">a gene in {speciesName}</p>
+          <h1>{gene.name}</h1>
           <Heart path={path} state={foot.favourite} />
           <p className="mt-3 max-w-2xl">{gene.look}</p>
           <dl className="mt-6 grid max-w-2xl gap-x-6 gap-y-2 sm:grid-cols-[9rem_1fr]">
@@ -71,15 +73,12 @@ export default function Gene({ loaderData }: Route.ComponentProps) {
             </dd>
           </dl>
         </div>
-        <Photo photo={shown?.cover} alt={shown?.name ?? gene.name} />
+        <Infobox title={gene.name} photo={shown?.cover} alt={shown?.name ?? gene.name} />
       </div>
 
       {built.length > 0 ? (
-        <section aria-labelledby="built" className="mt-10">
-          <h2 id="built" className="font-hand text-4xl">
-            built on {gene.name}
-          </h2>
-          <ul className="mt-3 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <Box title={`built on ${gene.name}`} className="mt-5">
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {built.map((v) => (
               <li key={v.slug}>
                 <Cover photo={v.cover} />
@@ -92,22 +91,19 @@ export default function Gene({ loaderData }: Route.ComponentProps) {
               </li>
             ))}
           </ul>
-        </section>
+        </Box>
       ) : null}
 
       {pairedWith.length > 0 ? (
-        <section aria-labelledby="paired" className="mt-10">
-          <h2 id="paired" className="font-hand text-4xl">
-            often paired with
-          </h2>
-          <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+        <Box title="often paired with" className="mt-5">
+          <p className="flex flex-wrap gap-x-4 gap-y-1">
             {pairedWith.map((g) => (
               <TextLink key={g.slug} to={genePath(realm.slug, taxon.slug, g.slug)}>
                 {g.name}
               </TextLink>
             ))}
           </p>
-        </section>
+        </Box>
       ) : null}
 
       <PageFoot realm={realm.slug} path={path} foot={foot} />

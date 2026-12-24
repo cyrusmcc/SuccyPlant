@@ -38,6 +38,15 @@ headers, so the server sees an `http://` request while browsers send an `https:/
 Router's cross-site check refused every form post, sign-up and sign-in included, until
 `succy.icdtea.com` was listed in `react-router.config.ts`.
 
+### Infrastructure keeps the name succy
+The rename to nichepedia covers what people see. The repository, the databases and their user, and
+`succy.icdtea.com` keep the old name: renaming a live database is risk for something nobody sees,
+and the address changes once, when a new one is chosen.
+
+### Search is one query, no index
+`app/search/` matches every name with `ilike` in a single query. The catalogue is a few thousand
+names, which Postgres reads through in milliseconds; a trigram index can come if that stops being so.
+
 ### One Docker image, migrations on start
 Coolify builds the `Dockerfile`. The container applies pending migrations before it serves, so a
 deploy can never run new code on an old schema. Migrations and the first-deploy seed run from their
@@ -63,9 +72,9 @@ which is what the licences ask. Copying files in would mean storage and keeping 
 with their sources, for no gain until keepers upload photos of their own.
 
 ### Open licences first, non-commercial ones only to fill a bare page
-Public domain, CC0, CC BY and CC BY-SA photos can stay whatever succy becomes, so they come first.
+Public domain, CC0, CC BY and CC BY-SA photos can stay whatever nichepedia becomes, so they come first.
 iNaturalist's default is CC BY-NC, and with open licences alone two pages in five had no photo, so a
-page with fewer than three open photos may use them while succy is free and carries no ads. The
+page with fewer than three open photos may use them while nichepedia is free and carries no ads. The
 licence is stored with each photo, so `delete from photos where licence like '%-nc%'` undoes it.
 Photos that forbid changes are left out, since cards crop them, and so is anything with no licence:
 a search engine or a shop finding a picture isn't permission. The shrimp game's reference pictures
