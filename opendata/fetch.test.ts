@@ -11,6 +11,10 @@ it("doubles its own pause when the source doesn't say, up to a limit", () => {
   expect(retryDelay(429, "a date it can't read", 2)).toBe(10_000);
 });
 
+it("doesn't wait for a source that has used up its quota", () => {
+  expect(retryDelay(429, "35263", 1)).toBeUndefined();
+});
+
 it("gives up on a real failure, and after enough tries", () => {
   expect(retryDelay(400, null, 1)).toBeUndefined();
   expect(retryDelay(500, null, 1)).toBeUndefined();

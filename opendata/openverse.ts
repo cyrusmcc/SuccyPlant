@@ -1,7 +1,7 @@
 // DESIGN.md §13: Openverse searches Flickr and other openly licensed collections by text.
 import { z } from "zod";
 import type { Photo } from "~/catalogue/schema";
-import type { FetchJson } from "./fetch";
+import { type FetchJson, SourceSpent } from "./fetch";
 import { isOpen } from "./licence";
 
 const answer = z.object({
@@ -34,14 +34,20 @@ export async function openversePhotos(get: FetchJson, name: string): Promise<Pho
 }
 
 /**
- * Openverse lets an unregistered client ask about two hundred questions a day. This stops short of
- * that and answers nothing from then on, so an import finishes instead of waiting for tomorrow.
+ * Openverse allows a client without an account only a handful of searches a day. Once it says that's
+ * it, this answers nothing for the rest of the run, so an import finishes without it.
  */
-export function openverseWithin(budget: number): (get: FetchJson, name: string) => Promise<Photo[]> {
-  let left = budget;
-  return (get, name) => {
-    if (left <= 0) return Promise.resolve([]);
-    left -= 1;
-    return openversePhotos(get, name);
+export function openverseUntilSpent(): (get: FetchJson, name: string) => Promise<Photo[]> {
+  let spent = false;
+  return async (get, name) => {
+    if (spent) return [];
+    try {
+      return await openversePhotos(get, name);
+    } catch (error) {
+      if (!(error instanceof SourceSpent)) throw error;
+      console.log("openverse has no more searches for us today, carrying on without it");
+      spent = true;
+      return [];
+    }
   };
 }

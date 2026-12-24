@@ -4,7 +4,7 @@ import type { FetchJson } from "./fetch";
 import { gbifPhotos } from "./gbif-media";
 import { sightingPhotos, taxonNamed, taxonPhotos } from "./inaturalist";
 import { isOpen } from "./licence";
-import { openverseWithin } from "./openverse";
+import { openverseUntilSpent } from "./openverse";
 import type { WikidataEntry } from "./wikidata";
 import { categoryPhotos, photo, titledPhotos } from "./wikimedia";
 
@@ -14,7 +14,6 @@ export const FEW = 3;
 // A Commons category is often one person's run of near-identical shots, so it only gets half the page
 // unless iNaturalist leaves room.
 const COMMONS_FIRST = 4;
-const OPENVERSE_BUDGET = 180;
 
 export type Subject = { name: string; gbifKey: number | undefined } & Pick<WikidataEntry, "image" | "category" | "inatId">;
 export type PhotoFinder = (subject: Subject, fromTaxon?: readonly Photo[]) => Promise<Photo[]>;
@@ -27,7 +26,7 @@ const distinct = (photos: readonly Photo[]) => photos.filter((p, i) => photos.fi
  * non-commercial use last.
  */
 export function photoFinder(get: FetchJson): PhotoFinder {
-  const openverse = openverseWithin(OPENVERSE_BUDGET);
+  const openverse = openverseUntilSpent();
   return async (subject, fromTaxon) => {
     const { name, gbifKey, image, category } = subject;
     const [chosen, sorted] = await Promise.all([
