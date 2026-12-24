@@ -78,6 +78,40 @@ const answers: [string, unknown][] = [
       },
     },
   ],
+  // Caridina cantonensis has nothing on Commons or iNaturalist here, so the wider sources are asked.
+  ["generator=search", {}],
+  ["api.inaturalist.org/v1/taxa?rank=species", { results: [{ id: 9, name: "Caridina serrata", matched_term: "Caridina serrata" }] }],
+  [
+    "occurrence/search?taxonKey=101",
+    {
+      results: [
+        {
+          key: 71,
+          media: [{ type: "StillImage", identifier: "https://photos.example/71.jpg", license: "http://creativecommons.org/licenses/by-nc/4.0/", rightsHolder: "F. Hobbyist" }],
+        },
+        {
+          key: 72,
+          media: [
+            { type: "StillImage", identifier: "https://photos.example/72.jpg", license: "All rights reserved", rightsHolder: "G. Closed" },
+            { type: "StillImage", identifier: "https://photos.example/72b.jpg", license: "http://creativecommons.org/licenses/by/4.0/legalcode", creator: "H. Open" },
+          ],
+        },
+        {
+          key: 73,
+          media: [{ type: "StillImage", identifier: "https://inaturalist-open-data.s3.amazonaws.com/photos/9/original.jpg", license: "http://creativecommons.org/licenses/by/4.0/", creator: "I. Twice" }],
+        },
+      ],
+    },
+  ],
+  [
+    "api.openverse.org",
+    {
+      results: [
+        { title: "Caridina cantonensis", url: "https://live.staticflickr.com/1.jpg", foreign_landing_url: "https://www.flickr.com/photos/j/1", creator: "J. Flickr", license: "by-sa", license_version: "2.0", source: "flickr", tags: [] },
+        { title: "Canton tower", url: "https://live.staticflickr.com/2.jpg", foreign_landing_url: "https://www.flickr.com/photos/k/2", creator: "K. Tower", license: "by", license_version: "2.0", source: "flickr", tags: [{ name: "canton" }] },
+      ],
+    },
+  ],
   [
     "api.inaturalist.org/v1/taxa/555",
     {

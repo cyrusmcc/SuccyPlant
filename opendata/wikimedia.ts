@@ -2,6 +2,7 @@
 import { z } from "zod";
 import type { Photo } from "~/catalogue/schema";
 import type { FetchJson } from "./fetch";
+import { isOpen } from "./licence";
 
 export const WIKIPEDIA_SOURCE = "wikipedia, cc by-sa 4.0";
 
@@ -48,9 +49,6 @@ const API = "https://commons.wikimedia.org/w/api.php?action=query&format=json&pr
 // 500 is one of the widths Commons keeps ready; it slows down requests for any other.
 const FILE_FIELDS = "iiprop=url|extmetadata|mime&iiurlwidth=500";
 
-/** The licences that let anyone show a photo with credit and nothing more. */
-const OPEN_LICENCE = /^(public domain|cc0|cc by(-sa)? \d)/;
-
 /** A species' category also holds maps, plates and museum trays; a page wants the living thing. */
 const NOT_A_LIVE_PHOTO = /\b(maps?|range|distribution|drawings?|illustrations?|plates?|engravings?|specimens?|holotype|paratype|syntype|skeletons?|skulls?|stamps?|herbarium|diagrams?|logo)\b/i;
 
@@ -58,7 +56,7 @@ function credited(page: z.infer<typeof filePage>): Photo | undefined {
   const info = page.imageinfo?.[0];
   const credit = plainText(info?.extmetadata.Artist?.value ?? "");
   const licence = plainText(info?.extmetadata.LicenseShortName?.value ?? "").toLowerCase();
-  if (!info?.thumburl || credit === "" || !OPEN_LICENCE.test(licence)) return undefined;
+  if (!info?.thumburl || credit === "" || !isOpen(licence)) return undefined;
   return { url: info.thumburl, page: info.descriptionurl, credit, licence, source: "wikimedia commons" };
 }
 
@@ -69,11 +67,17 @@ export async function photo(get: FetchJson, file: string): Promise<Photo | undef
   return page && credited(page);
 }
 
-/** The openly licensed photographs in a species' Commons category. */
-export async function categoryPhotos(get: FetchJson, category: string): Promise<Photo[]> {
-  const url = `${API}&generator=categorymembers&gcmtype=file&gcmlimit=50&${FILE_FIELDS}&gcmtitle=${encodeURIComponent(`Category:${category}`)}`;
-  return Object.values(filePages.parse(await get(url)).query?.pages ?? {})
+async function search(get: FetchJson, generator: string): Promise<Photo[]> {
+  return Object.values(filePages.parse(await get(`${API}&${generator}&${FILE_FIELDS}`)).query?.pages ?? {})
     .filter((p) => p.imageinfo?.[0]?.mime === "image/jpeg" && !NOT_A_LIVE_PHOTO.test(p.title.replace(/_/g, " ")))
     .sort((a, b) => a.title.localeCompare(b.title))
     .flatMap((p) => credited(p) ?? []);
 }
+
+/** The openly licensed photographs in a species' Commons category. */
+export const categoryPhotos = (get: FetchJson, category: string) =>
+  search(get, `generator=categorymembers&gcmtype=file&gcmlimit=50&gcmtitle=${encodeURIComponent(`Category:${category}`)}`);
+
+/** Photographs with the whole name in their title, for species Commons hasn't sorted into a category. */
+export const titledPhotos = (get: FetchJson, name: string) =>
+  search(get, `generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=${encodeURIComponent(`intitle:"${name}"`)}`);

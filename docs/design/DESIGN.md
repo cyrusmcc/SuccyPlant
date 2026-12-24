@@ -39,8 +39,9 @@ One account works everywhere.
 
 ### 2.3 A realm's front door
 A realm's home shows only that realm: the keeper's own tanks or enclosures first when signed in,
-then care guides, new photos, recent changes and questions waiting for help. Other realms are in the
-header, nowhere else on the page.
+then care guides, then shelves of genera a hobbyist would recognise (cacti, succulents, geckos), each
+genus with a picture and the names people know it by, then recent changes and questions waiting for
+help. Other realms are in the header, nowhere else on the page.
 
 ### 2.4 Shrimp and fish share one water world
 Shrimp and fish are separate realms on one shared model of a tank. A tank can hold both. A tankmate
@@ -142,6 +143,8 @@ reading test strips from a photo, and an MCP server for assistants come later.
 | 2026-12 | Keeper tips instead of comment threads; no blog; no breeder flag at launch | moderation load for one maintainer, and none of them serve the core loop |
 | 2026-12-22 | succy is an encyclopedia you fall into, built before collections: §11 to §13 and §5.4 to §5.6 | owner's direction: the dive brings keepers in and collections keep them; 102 pages give nothing to fall into |
 | 2026-12-23 | Photos come from iNaturalist as well as Commons, several to a page and on cards, open licences only | owner's direction to pull as many as we can; one picture per page left half the species and every card bare |
+| 2026-12-24 | Photos from more sources, and non-commercial ones on pages that would otherwise have fewer than three | owner's direction to pull from anywhere possible; the licence is kept with each photo, so they can be taken out if succy ever charges or carries ads |
+| 2026-12-24 | Cacti, succulents and the other missing hobby groups are imported, and a realm is browsed by shelves of genera | owner found no succulents or cacti; a list of every species stopped being readable past a thousand pages, and a to z still has it |
 
 ## 10. Open questions
 - Collection fields per realm, reminder kinds and the CSV import format (§3).
@@ -182,7 +185,7 @@ Pages are filled in layers, each credited where it shows:
 | taxonomy and synonyms | GBIF Backbone Taxonomy | CC BY 4.0 |
 | common names, links to articles and photos | Wikidata | CC0 |
 | a short intro | Wikipedia | CC BY-SA |
-| photos | Wikimedia Commons and iNaturalist | per photo, with its credit line: public domain, CC0, CC BY or CC BY-SA only |
+| photos | Wikimedia Commons, iNaturalist, GBIF's other publishers (Pl@ntNet and more), Openverse (Flickr and more) | per photo, with its credit line: public domain, CC0, CC BY or CC BY-SA; CC BY-NC where a page would otherwise look bare |
 | care, variants, grades, genes, tankmates | keepers and succy | succy's own |
 
 Only groups the hobby keeps are imported, listed per realm, by a script run on the server, never a

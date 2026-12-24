@@ -8,8 +8,9 @@ import { catalogue } from "../seed/catalogue";
 import { loadCatalogue } from "../seed/load";
 import { sampleFetch } from "./fixtures/caridina";
 import { gatherGenus } from "./gather";
+import { photoFinder } from "./photos";
 import { variantFiles } from "./variant-photos";
-import { writeImport, writeVariantPhotos } from "./write";
+import { bareSpecies, finishedSpecies, writeImport, writePhotos, writeVariantPhotos } from "./write";
 
 const handle = await openTestDb();
 afterAll(() => handle?.close());
@@ -26,7 +27,7 @@ describe.runIf(handle)("writing an import into the catalogue", () => {
 
   beforeAll(async () => {
     await loadCatalogue(db, catalogue);
-    const genus = await gatherGenus(sampleFetch, "caridina", { kingdom: "Animalia", class: "Malacostraca" }, 300);
+    const genus = await gatherGenus(sampleFetch, "caridina", { kingdom: "Animalia", class: "Malacostraca" }, { limit: 300, find: photoFinder(sampleFetch) });
     if (!genus) throw new Error("expected the sample genus");
     expect(await writeImport(db, "shrimp", [genus])).toEqual({ created: 1, filled: 1, unchanged: 0, skipped: 0 });
   });
@@ -59,12 +60,22 @@ describe.runIf(handle)("writing an import into the catalogue", () => {
   });
 
   it("running again changes nothing and repeats no names", async () => {
-    const genus = await gatherGenus(sampleFetch, "caridina", { kingdom: "Animalia", class: "Malacostraca" }, 300);
+    const genus = await gatherGenus(sampleFetch, "caridina", { kingdom: "Animalia", class: "Malacostraca" }, { limit: 300, find: photoFinder(sampleFetch) });
     if (!genus) throw new Error("expected the sample genus");
     expect(await writeImport(db, "shrimp", [genus])).toEqual({ created: 0, filled: 0, unchanged: 2, skipped: 0 });
     const amano = await species("caridina-multidentata");
     expect(await namesOf(amano?.id ?? 0)).toEqual(["amano shrimp", "japanese swamp shrimp"]);
     expect(await photosOf(db, "taxonId", amano?.id ?? 0)).toHaveLength(4);
+  });
+
+  it("tells finished species from ones that still look bare", async () => {
+    expect([...(await finishedSpecies(db, "shrimp"))].sort()).toEqual(["caridina cantonensis", "caridina multidentata"]);
+    const bare = await bareSpecies(db, "shrimp");
+    expect(bare.map((s) => s.name).sort()).toEqual(["caridina mariae", "neocaridina davidi"]);
+    const tiger = bare.find((s) => s.name === "caridina mariae");
+    const shot: Photo = { url: "u", page: "tiger", credit: "jo", licence: "cc0", source: "flickr" };
+    expect(await writePhotos(db, tiger?.id ?? 0, [shot])).toBe(1);
+    expect(await writePhotos(db, tiger?.id ?? 0, [shot])).toBe(0);
   });
 
   it("adds new photos after the ones a page has, and stops at a page's worth", async () => {
@@ -93,10 +104,10 @@ describe.runIf(handle)("writing an import into the catalogue", () => {
     if (!group) throw new Error("expected the care guide");
     const covers = await taxonCovers(db, [amano.id, genus.id]);
     expect(covers.get(amano.id)?.credit).toBe("A. Keeper & friend");
-    expect(covers.get(genus.id)).toEqual(covers.get(amano.id));
-    expect((await groupCovers(db, "shrimp", [group.id])).size).toBe(0);
-    await db.update(taxa).set({ careGroupId: group.id }).where(eq(taxa.id, amano.id));
-    expect((await groupCovers(db, "shrimp", [group.id])).get(group.id)?.credit).toBe("A. Keeper & friend");
+    const bee = await species("caridina-cantonensis");
+    const [borrowed] = await photosOf(db, "taxonId", bee?.id ?? 0);
+    expect(covers.get(genus.id)).toEqual(borrowed);
+    expect((await groupCovers(db, "shrimp", [group.id])).get(group.id)).toEqual(borrowed);
     expect((await groupCovers(db, "fish", [group.id])).size).toBe(0);
   });
 });

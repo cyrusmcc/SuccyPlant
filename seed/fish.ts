@@ -6,12 +6,16 @@ const fish = (scientificName: string, slug: string, summary: string, names: stri
   rank: "species",
   scientificName,
   slug,
+  parent: scientificName.split(" ")[0] ?? "",
   summary,
   names,
   care,
 });
 
+const genera = ["otocinclus", "boraras", "danio", "paracheirodon", "betta", "pterophyllum"];
+
 export const fishTaxa: SeedTaxon[] = [
+  ...genera.map((genus): SeedTaxon => ({ realm: "fish", rank: "genus", scientificName: genus, slug: genus })),
   fish("otocinclus vittatus", "otocinclus-vittatus", "a small algae-grazing catfish that ignores shrimp.", ["oto", "otocinclus"], {
     ph: range(6, 7.5),
     gh: range(2, 12),
