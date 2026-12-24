@@ -55,8 +55,7 @@ How it is set up:
   UTC, keep 14, and are stored locally only.
 - **Application:** repository `cyrusmcc/SuccyPlant`, spelled with that casing because Coolify's
   push webhooks match on it. Build pack Dockerfile, port 3000, auto-deploy on push. It follows
-  `claude/project-thread-plsrjt`; when that branch merges, switch the app's branch to `main` or it
-  keeps deploying the old one.
+  `main`, so merging a pull request is what puts it live.
 - **Health check:** `/healthz` on host `127.0.0.1`. Docker containers have no IPv6 by default, and
   on Alpine `localhost` resolves to `::1` first, so a probe of `localhost` finds nothing listening.
 - **Environment:** `DATABASE_URL`, `BETTER_AUTH_SECRET` (generated once with
