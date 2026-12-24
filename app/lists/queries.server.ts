@@ -6,7 +6,7 @@ import type { Db } from "~/db/client.server";
 import type { ListsForm } from "./forms";
 import { favourites, listItems, lists } from "./schema";
 
-/** A page's title, or undefined when nothing on succy lives at that path. */
+/** A page's title, or undefined when nothing on nichepedia lives at that path. */
 export async function pageTitle(db: Db, path: string): Promise<string | undefined> {
   const [row] = await db.select({ title: pageLinks.fromTitle }).from(pageLinks).where(eq(pageLinks.fromPath, path)).limit(1);
   return row?.title;

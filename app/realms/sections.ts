@@ -71,3 +71,7 @@ export const sections: Record<RealmSlug, readonly Section[]> = {
 };
 
 export const generaOf = (realm: RealmSlug): string[] => sections[realm].flatMap((s) => s.genera);
+
+/** A shelf's place on its realm's page. */
+export const anchorOf = (name: string) => name.replace(/[^a-z]+/g, "-");
+export const sectionPath = (realm: RealmSlug, name: string) => `/${realm}#${anchorOf(name)}`;

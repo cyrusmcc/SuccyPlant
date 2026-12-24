@@ -11,13 +11,13 @@ export function RangeBar({ field, value }: { field: RangeField; value: RangeValu
     <div>
       <div className="font-mono text-sm">{formatValue(field, value)}</div>
       <div
-        className="relative mt-1 h-3 rounded-pill border border-ink bg-card"
+        className="relative mt-1 h-3 border border-ink bg-card"
         role="img"
         aria-label={`${field.label}: ${formatValue(field, value)}, on a scale of ${field.scale[0]} to ${field.scale[1]}`}
       >
-        <div className="absolute inset-y-0 rounded-pill bg-accent" style={{ left: pct(from), width: pct(Math.max(to - from, 0.02)) }} />
+        <div className="absolute inset-y-0 bg-accent" style={{ left: pct(from), width: pct(Math.max(to - from, 0.02)) }} />
       </div>
-      <div aria-hidden className="relative mt-1 h-4 font-mono text-xs text-muted">
+      <div aria-hidden className="relative mt-1 h-4 text-sm text-muted">
         {field.ticks.map((tick) => (
           <span key={tick} className="absolute -translate-x-1/2" style={{ left: pct(scalePosition(field, tick)) }}>
             {tick}

@@ -1,8 +1,8 @@
 @import "tailwindcss";
-@import "@fontsource/amatic-sc/700.css";
-@import "@fontsource/rubik/400.css";
-@import "@fontsource/rubik/500.css";
-@import "@fontsource/rubik/600.css";
+@import "@fontsource/zilla-slab/700.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
 @import "@fontsource/ibm-plex-mono/400.css";
 @import "@fontsource/ibm-plex-mono/500.css";
 @import "./theme.css";
@@ -13,8 +13,12 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
   }
-  a {
-    color: inherit;
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.05;
+    text-wrap: balance;
   }
   :focus-visible {
     outline: 2px solid var(--color-ink);

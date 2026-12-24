@@ -4,6 +4,7 @@ import { linksTo } from "~/catalogue/links.server";
 import { getDb } from "~/db/client.server";
 import { notFound } from "~/realms/params";
 import { TextLink } from "~/ui/TextLink";
+import { titled } from "~/ui/titled";
 import type { Route } from "./+types/what-links-here";
 
 const target = z.string().regex(/^\/[a-z0-9/-]+$/);
@@ -22,13 +23,13 @@ export async function loader({ request }: Route.LoaderArgs) {
   return { to: parsed.data, pages: [...byPage.entries()].map(([path, p]) => ({ path, ...p })) };
 }
 
-export const meta: Route.MetaFunction = () => [{ title: "what links here · succy" }];
+export const meta: Route.MetaFunction = () => titled("what links here");
 
 export default function WhatLinksHere({ loaderData }: Route.ComponentProps) {
   const { to, pages } = loaderData;
   return (
     <main className="mx-auto max-w-4xl px-6 py-10">
-      <h1 className="font-hand text-6xl leading-none">what links here</h1>
+      <h1>what links here</h1>
       <p className="mt-2 text-muted">
         {pages.length === 1 ? "one page points" : `${pages.length} pages point`} at <TextLink to={to}>{to}</TextLink>.
       </p>

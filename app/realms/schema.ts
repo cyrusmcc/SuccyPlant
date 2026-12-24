@@ -22,7 +22,6 @@ export const realmSchema = z
   .object({
     slug: z.enum(["shrimp", "fish", "plants", "reptiles"]),
     name: z.string(),
-    brand: z.string().regex(/^succy[a-z]+$/),
     tagline: z.string(),
     variantKinds: z.array(z.enum(["line", "strain", "locality", "cultivar", "morph", "colour form"])).min(1),
     careFields: z.array(careFieldSchema).min(1),

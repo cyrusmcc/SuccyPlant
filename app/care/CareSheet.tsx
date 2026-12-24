@@ -3,6 +3,7 @@ import { TextLink } from "~/ui/TextLink";
 import type { CareField } from "~/realms/schema";
 import { RangeBar } from "./RangeBar";
 import { formatValue, resolveCare, type CareLayer, type CareLevel, type ResolvedCare } from "./resolve";
+import { Box } from "~/ui/Box";
 
 type Props = {
   fields: readonly CareField[];
@@ -16,7 +17,7 @@ function Row({ row, level }: { row: ResolvedCare; level: CareLevel }) {
   if (!row.value) return null;
   const inherited = row.setBy && row.setBy.level !== level;
   return (
-    <div className="grid gap-x-6 gap-y-1 border-t border-rule py-3 sm:grid-cols-[10rem_1fr]">
+    <div className="grid gap-x-6 gap-y-1 border-t border-rule py-3 first:border-t-0 sm:grid-cols-[10rem_1fr]">
       <dt className="font-medium">{row.field.label}</dt>
       <dd>
         {row.field.kind === "range" && row.value.kind === "range" ? (
@@ -43,10 +44,7 @@ export function CareSheet({ fields, layers, level, inheritsFrom }: Props) {
   const sourced = shown.filter((r) => r.source !== undefined);
 
   return (
-    <section aria-labelledby="care-heading">
-      <h2 id="care-heading" className="font-hand text-4xl">
-        care
-      </h2>
+    <Box title="care">
       {inherits ? (
         <p className="mt-1">
           {ownValues.length === 0 ? "same as " : "mostly the same as "}
@@ -75,6 +73,6 @@ export function CareSheet({ fields, layers, level, inheritsFrom }: Props) {
           needs a source: {shown.filter((r) => r.source === undefined).map((r) => r.field.label).join(", ")}.
         </p>
       ) : null}
-    </section>
+    </Box>
   );
 }

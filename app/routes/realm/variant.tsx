@@ -10,13 +10,17 @@ import { LinkedText } from "~/catalogue/ui/LinkedText";
 import { Heart } from "~/lists/ui/Heart";
 import { PageFoot } from "~/catalogue/ui/PageFoot";
 import { SeeAlso } from "~/catalogue/ui/Shelf";
-import { MorePhotos, Photo } from "~/catalogue/ui/Photo";
+import { Infobox } from "~/catalogue/ui/Infobox";
+import { MorePhotos } from "~/catalogue/ui/Photo";
 import { Names } from "~/catalogue/ui/Names";
 import { CareSheet } from "~/care/CareSheet";
 import { getDb } from "~/db/client.server";
 import { notFound, realmFrom } from "~/realms/params";
 import { PhotoSlot } from "~/ui/PhotoSlot";
 import { TextLink } from "~/ui/TextLink";
+import { Box } from "~/ui/Box";
+import { titled } from "~/ui/titled";
+import { Breadcrumb } from "~/realms/ui/Breadcrumb";
 import type { Route } from "./+types/variant";
 
 export async function loader({ request, params }: Route.LoaderArgs) {
@@ -36,9 +40,7 @@ export async function loader({ request, params }: Route.LoaderArgs) {
   };
 }
 
-export const meta: Route.MetaFunction = ({ loaderData: data }) => [
-  { title: `${data.variant.name} · ${data.realm.brand}` },
-];
+export const meta: Route.MetaFunction = ({ loaderData: data }) => titled(data.variant.name, data.realm.name);
 
 export default function Variant({ loaderData }: Route.ComponentProps) {
   const { realm, taxon, group, names, variant, photos, variantNames, parents, children, grades, layers } = loaderData;
@@ -54,15 +56,10 @@ export default function Variant({ loaderData }: Route.ComponentProps) {
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
-      <nav aria-label="breadcrumb" className="text-sm text-muted">
-        <TextLink to={`/${realm.slug}`}>{realm.brand}</TextLink>
-        {" / "}
-        <TextLink to={speciesTo}>{speciesName}</TextLink>
-      </nav>
-      <div className="mt-4 grid gap-8 md:grid-cols-[1fr_20rem]">
+      <Breadcrumb realm={realm} above={[{ name: speciesName, to: speciesTo }]} />
+      <div className="grid gap-x-8 gap-y-5 md:grid-cols-[1fr_20rem] md:grid-rows-[auto_1fr]">
         <div>
           <Names names={[variant.name, ...variantNames]} scientificName={taxon.scientificName} />
-          <p className="text-sm text-muted">a {variant.kind} of {speciesName}</p>
           <Heart path={path} state={foot.favourite} />
           {recipe.length > 0 ? (
             <p className="mt-3">
@@ -71,26 +68,31 @@ export default function Variant({ loaderData }: Route.ComponentProps) {
             </p>
           ) : null}
           {variant.identification ? (
-            <section aria-labelledby="id-heading" className="mt-6">
-              <h2 id="id-heading" className="font-hand text-4xl">
-                how to tell
-              </h2>
-              <p className="mt-1 max-w-2xl">
+            <Box title="how to tell" className="mt-6">
+              <p className="max-w-2xl">
                 <LinkedText segments={identification} />
               </p>
-            </section>
+            </Box>
           ) : null}
         </div>
-        <Photo photo={photos[0]} alt={variant.name} />
+        <Infobox
+          title={variant.name}
+          photo={photos[0]}
+          alt={variant.name}
+          facts={[
+            { name: "what it is", value: `a ${variant.kind}` },
+            { name: "species", value: <TextLink to={speciesTo}>{speciesName}</TextLink> },
+          ]}
+        />
+        <div className="min-w-0">
+          <CareSheet fields={realm.careFields} layers={layers} level="variant" inheritsFrom={inheritsFrom} />
+        </div>
       </div>
       <MorePhotos photos={photos.slice(1)} alt={variant.name} />
 
       {grades.length > 0 ? (
-        <section aria-labelledby="grades" className="mt-10">
-          <h2 id="grades" className="font-hand text-4xl">
-            grades
-          </h2>
-          <ol className="mt-3 grid gap-5 sm:grid-cols-3 lg:grid-cols-4">
+        <Box title="grades" className="mt-5">
+          <ol className="grid gap-5 sm:grid-cols-3 lg:grid-cols-4">
             {grades.map((g) => (
               <li key={g.id}>
                 <PhotoSlot label="no photo yet" />
@@ -99,15 +101,12 @@ export default function Variant({ loaderData }: Route.ComponentProps) {
               </li>
             ))}
           </ol>
-        </section>
+        </Box>
       ) : null}
 
       {parents.length + children.length > 0 ? (
-        <section aria-labelledby="family" className="mt-10">
-          <h2 id="family" className="font-hand text-4xl">
-            family tree
-          </h2>
-          <dl className="mt-3 grid max-w-2xl gap-2 sm:grid-cols-[8rem_1fr]">
+        <Box title="family tree" className="mt-5">
+          <dl className="grid max-w-2xl gap-2 sm:grid-cols-[8rem_1fr]">
             {parents.length > 0 ? (
               <>
                 <dt className="text-muted">bred from</dt>
@@ -135,12 +134,9 @@ export default function Variant({ loaderData }: Route.ComponentProps) {
               </>
             ) : null}
           </dl>
-        </section>
+        </Box>
       ) : null}
 
-      <div className="mt-10 max-w-3xl">
-        <CareSheet fields={realm.careFields} layers={layers} level="variant" inheritsFrom={inheritsFrom} />
-      </div>
       <SeeAlso shelves={shelves} />
       <PageFoot realm={realm.slug} path={path} foot={foot} />
     </main>

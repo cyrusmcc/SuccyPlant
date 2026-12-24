@@ -20,7 +20,7 @@ export function TankmateList({ entries }: { entries: readonly TankmateEntry[] })
         return (
           <section key={verdict} aria-label={verdictLabel[verdict]}>
             <h3 className="flex items-center gap-2 font-medium">
-              <span aria-hidden className={`size-2.5 rounded-pill ${dot[verdict]}`} />
+              <span aria-hidden className={`size-2.5 ${dot[verdict]}`} />
               {verdictLabel[verdict]}
             </h3>
             <ul className="mt-2 space-y-3">

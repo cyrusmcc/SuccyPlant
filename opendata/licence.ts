@@ -1,4 +1,4 @@
-// DESIGN.md §13: which licences a photo may carry, written the way succy prints them.
+// DESIGN.md §13: which licences a photo may carry, written the way nichepedia prints them.
 
 /** Free for anyone to show with credit. */
 const OPEN = /^(public domain|cc0|cc by(-sa)?( \d|$))/;

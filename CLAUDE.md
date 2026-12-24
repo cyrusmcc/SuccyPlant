@@ -1,6 +1,6 @@
-# Working in this repo: succy
+# Working in this repo: nichepedia
 
-succy is one site for keepers of living things, split into four realms: shrimp, fish, plants and
+nichepedia is one site for keepers of living things, split into four realms: shrimp, fish, plants and
 reptiles. Read this first, then `docs/design/README.md` for how the design documents are governed,
 `docs/design/DESIGN.md` for what the site is, `docs/design/STYLE.md` for how it looks and talks,
 `docs/ARCHITECTURE.md` for how the code is wired, `docs/DECISIONS.md` for why each pin and choice
@@ -66,12 +66,12 @@ broken and stay quiet otherwise, not coverage.
 
 ## Code invariants
 
-- **Realms are data.** A realm's name, brand, care fields and variant kinds live in
+- **Realms are data.** A realm's name, tagline, care fields and variant kinds live in
   `app/realms/realms.ts`, validated by Zod. Pages read the config; nothing branches on a realm slug
   except the config itself.
 - **Care is written once.** Values live on the most general level they are true for and are
   resolved downward by `app/care/resolve.ts` (DESIGN.md §4.1). A variant stores only what differs.
-- **Colours, type, radii and shadows come from `app/theme.css`.** No hex literals in TypeScript
+- **Colours, type and accents come from `app/theme.css`.** No hex literals in TypeScript
   (lint enforces it). A realm's accent comes from `data-realm` on an ancestor.
 - **Server-only code lives in `*.server.ts`** so it can never reach the client bundle.
 - **Validate at the edge.** Every action parses its form data with Zod before touching the database.

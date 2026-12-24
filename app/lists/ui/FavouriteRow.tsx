@@ -6,7 +6,7 @@ import { NOTE_LENGTH } from "../forms";
 type Favourite = { path: string; title: string; note: string; lists: string[] };
 type List = { id: string; name: string };
 
-const quiet = "underline decoration-hairline decoration-2 underline-offset-4";
+const quiet = "text-link underline underline-offset-2";
 
 export function FavouriteRow({ favourite, lists }: { favourite: Favourite; lists: readonly List[] }) {
   return (
@@ -22,7 +22,7 @@ export function FavouriteRow({ favourite, lists }: { favourite: Favourite; lists
           maxLength={NOTE_LENGTH}
           placeholder="a note only you see"
           aria-label={`note on ${favourite.title}`}
-          className="min-w-64 flex-1 rounded-card border border-hairline bg-paper px-2 py-1"
+          className="min-w-64 flex-1 border border-hairline bg-paper px-2 py-1"
         />
         <button type="submit" name="intent" value="note" className={quiet}>
           save note

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("a keeper walks from a realm to a line and sees its care is shared", async ({ page }) => {
   await page.goto("/shrimp");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("succyshrimp");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("shrimp");
   await page.getByRole("link", { name: "soft water caridina" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("soft water caridina");
   await page.getByRole("link", { name: "crystal red" }).click();

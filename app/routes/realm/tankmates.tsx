@@ -5,6 +5,9 @@ import { TankmateList } from "~/catalogue/ui/TankmateList";
 import { getDb } from "~/db/client.server";
 import { notFound, realmFrom } from "~/realms/params";
 import { TextLink } from "~/ui/TextLink";
+import { titled } from "~/ui/titled";
+import { Breadcrumb } from "~/realms/ui/Breadcrumb";
+import { Box } from "~/ui/Box";
 import type { Route } from "./+types/tankmates";
 
 export async function loader({ params }: Route.LoaderArgs) {
@@ -28,17 +31,15 @@ export async function loader({ params }: Route.LoaderArgs) {
   return { realm, questions: tankmateQuestions(rows), sections };
 }
 
-export const meta: Route.MetaFunction = ({ loaderData: data }) => [{ title: `tankmates · ${data.realm.brand}` }];
+export const meta: Route.MetaFunction = ({ loaderData: data }) => titled("tankmates", data.realm.name);
 
 export default function Tankmates({ loaderData }: Route.ComponentProps) {
   const { realm, questions, sections } = loaderData;
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
-      <nav aria-label="breadcrumb" className="text-sm text-muted">
-        <TextLink to={`/${realm.slug}`}>{realm.brand}</TextLink>
-      </nav>
+      <Breadcrumb realm={realm} />
       {questions.map((q) => (
-        <h1 key={q} className="mt-4 font-hand text-6xl leading-none">
+        <h1 key={q} className="mt-4">
           {q}
         </h1>
       ))}
@@ -47,14 +48,19 @@ export default function Tankmates({ loaderData }: Route.ComponentProps) {
         ones get eaten. a heavily planted tank keeps more young alive either way.
       </p>
       {sections.map((s) => (
-        <section key={s.key} aria-labelledby={`with-${s.subject.slug}`} className="mt-10">
-          <h2 id={`with-${s.subject.slug}`} className="font-hand text-4xl">
-            with <TextLink to={`/${s.subject.realm}/${s.subject.slug}`}>{s.subject.name}</TextLink>
-          </h2>
+        <Box
+          key={s.key}
+          title={
+            <>
+              with <TextLink to={`/${s.subject.realm}/${s.subject.slug}`}>{s.subject.name}</TextLink>
+            </>
+          }
+          className="mt-5"
+        >
           <div className="mt-3">
             <TankmateList entries={s.entries} />
           </div>
-        </section>
+        </Box>
       ))}
     </main>
   );

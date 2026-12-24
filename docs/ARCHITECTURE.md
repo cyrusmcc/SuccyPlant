@@ -14,14 +14,15 @@ Grouped by feature, not by kind.
 | `app/care/` | care resolution: inheriting values down group, species and variant (DESIGN.md §4.1) |
 | `app/genes/` | genes and traits of a species and the genes each variant is made of (DESIGN.md §5.5, §5.6) |
 | `app/lists/` | favourites, their private notes and named lists (DESIGN.md §12) |
-| `app/explore/` | the trail, keep going, random page and realm ring (DESIGN.md §11) |
+| `app/explore/` | the trail, keep going, random page and realm ring (DESIGN.md §11), and the home page with its rabbit holes (§2.5) |
+| `app/search/` | search across every name a page goes by (DESIGN.md §2.6) |
 | `app/catalogue/` | the catalogue tables: care groups, taxa, variants, grades, lineage, hobby names, tankmates |
 | `app/db/` | the Postgres pool (`client.server.ts`) and the migrated test database helper (`testing.ts`) |
 | `app/auth/` | accounts: Better Auth setup (`auth.server.ts`), its tables, form schemas and cookie handling |
 | `app/env.server.ts` | `requireEnv`, the one way server code reads a required setting |
 | `app/ui/` | shared components |
-| `app/theme.css` | every colour, font, radius and shadow, as Tailwind 4 `@theme` tokens |
-| `public/doodles/` | the original pot doodles |
+| `app/theme.css` | every colour, font and realm accent, as Tailwind 4 `@theme` tokens |
+| `public/doodles/` | the drawn marks (STYLE.md §5) |
 | `drizzle/` | generated SQL migrations; never edited by hand |
 | `opendata/` | the open-data importer: hobby groups, one reader per source, and the writer (DESIGN.md §13) |
 | `seed/` | the starting catalogue for all four realms, its checks, and the loader |

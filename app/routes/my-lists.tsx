@@ -8,6 +8,8 @@ import { changeLists, myLists } from "~/lists/queries.server";
 import { FavouriteRow } from "~/lists/ui/FavouriteRow";
 import { ListRow } from "~/lists/ui/ListRow";
 import { Button } from "~/ui/Button";
+import { Box } from "~/ui/Box";
+import { titled } from "~/ui/titled";
 import type { Route } from "./+types/my-lists";
 
 export async function loader({ request }: Route.LoaderArgs) {
@@ -25,7 +27,7 @@ export async function action({ request }: Route.ActionArgs) {
   return done ? { errors: {} } : data({ errors: { form: "that isn't yours to change." } }, { status: 403 });
 }
 
-export const meta: Route.MetaFunction = () => [{ title: "your lists · succy" }];
+export const meta: Route.MetaFunction = () => titled("your lists");
 
 export default function MyLists({ loaderData, actionData }: Route.ComponentProps) {
   const { favourites, lists } = loaderData;
@@ -33,7 +35,7 @@ export default function MyLists({ loaderData, actionData }: Route.ComponentProps
   const problem = errors["form"] ?? errors["name"] ?? errors["note"] ?? errors["intent"];
   return (
     <main className="mx-auto max-w-3xl px-6 py-10">
-      <h1 className="font-hand text-6xl leading-none">your lists</h1>
+      <h1>your lists</h1>
       <p className="mt-2 text-muted">lists are private until you share one. notes are only ever yours.</p>
       {problem ? (
         <p role="alert" className="mt-4 text-bad">
@@ -41,11 +43,8 @@ export default function MyLists({ loaderData, actionData }: Route.ComponentProps
         </p>
       ) : null}
 
-      <section aria-labelledby="lists" className="mt-8">
-        <h2 id="lists" className="font-hand text-4xl">
-          lists
-        </h2>
-        <ul className="mt-3 space-y-3">
+      <Box title="lists" className="mt-8">
+        <ul className="space-y-3">
           {lists.map((l) => (
             <ListRow key={l.id} list={l} />
           ))}
@@ -55,18 +54,15 @@ export default function MyLists({ loaderData, actionData }: Route.ComponentProps
             name="name"
             aria-label="new list name"
             placeholder="a new list, like wishlist"
-            className="rounded-card border-2 border-ink bg-card px-3 py-2"
+            className="border border-ink bg-card px-3 py-2"
           />
           <Button type="submit" name="intent" value="create">
             make a list
           </Button>
         </Form>
-      </section>
+      </Box>
 
-      <section aria-labelledby="favourites" className="mt-10">
-        <h2 id="favourites" className="font-hand text-4xl">
-          favourites
-        </h2>
+      <Box title="favourites" className="mt-5">
         {favourites.length === 0 ? (
           <p className="mt-2 text-muted">nothing kept yet. keep a page as a favourite from the page itself.</p>
         ) : null}
@@ -75,7 +71,7 @@ export default function MyLists({ loaderData, actionData }: Route.ComponentProps
             <FavouriteRow key={f.path} favourite={f} lists={lists} />
           ))}
         </ul>
-      </section>
+      </Box>
     </main>
   );
 }

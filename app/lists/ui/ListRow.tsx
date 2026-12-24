@@ -4,11 +4,11 @@ import { TextLink } from "~/ui/TextLink";
 
 type List = { id: string; name: string; shared: boolean; size: number };
 
-const quiet = "underline decoration-hairline decoration-2 underline-offset-4";
+const quiet = "text-link underline underline-offset-2";
 
 export function ListRow({ list }: { list: List }) {
   return (
-    <li className="rounded-card border border-hairline bg-card p-4">
+    <li className="border border-hairline bg-card p-4">
       <p>
         <TextLink to={`/lists/${list.id}`} className="font-medium">
           {list.name}
@@ -30,7 +30,7 @@ export function ListRow({ list }: { list: List }) {
             name="name"
             defaultValue={list.name}
             aria-label={`new name for ${list.name}`}
-            className="rounded-card border border-hairline bg-paper px-2 py-1"
+            className="border border-hairline bg-paper px-2 py-1"
           />
           <button type="submit" name="intent" value="rename" className={quiet}>
             rename

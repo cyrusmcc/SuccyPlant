@@ -9,10 +9,10 @@ import type { TrailEntry } from "./trail";
 
 const NEARBY_LIMIT = 12;
 
-/** Any page in the realm, or nothing while the realm has no pages. */
-export async function randomPage(db: Db, realm: RealmSlug): Promise<string | undefined> {
+/** Any page in the realm, or on the whole site without one. Nothing while there are no pages. */
+export async function randomPage(db: Db, realm?: RealmSlug): Promise<string | undefined> {
   const { rows } = await db.execute<{ path: string }>(sql`
-    select path from (select distinct from_path as path from page_links where from_path like ${`/${realm}/%`}) pages
+    select path from (select distinct from_path as path from page_links where from_path like ${realm ? `/${realm}/%` : "/%"}) pages
     order by random() limit 1`);
   return rows[0]?.path;
 }

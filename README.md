@@ -1,9 +1,10 @@
-# succy
+# nichepedia
 
-Keep track of what you keep. One site for keepers of shrimp, fish, plants and reptiles: care guides
-keepers agree on, a log for every tank and enclosure, and a family tree for every line you breed.
+The wiki for whatever you got way too into. One site about the shrimp, fish, plants and reptiles
+people keep: their species, lines, morphs and genes, and care guides keepers agree on.
 
-succy grew out of succyplant, a 2021 houseplant guide. This is the rewrite.
+nichepedia grew out of succyplant, a 2021 houseplant guide, and was called succy until December 2026.
+The repository, databases and address still carry the old name.
 
 - What it is: [`docs/design/DESIGN.md`](docs/design/DESIGN.md)
 - How it looks and talks: [`docs/design/STYLE.md`](docs/design/STYLE.md)

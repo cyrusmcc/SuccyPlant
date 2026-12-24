@@ -4,6 +4,7 @@ import { getDb } from "~/db/client.server";
 import { listPage } from "~/lists/queries.server";
 import { notFound } from "~/realms/params";
 import { TextLink } from "~/ui/TextLink";
+import { titled } from "~/ui/titled";
 import type { Route } from "./+types/list";
 
 export async function loader({ request, params }: Route.LoaderArgs) {
@@ -13,14 +14,14 @@ export async function loader({ request, params }: Route.LoaderArgs) {
   return page;
 }
 
-export const meta: Route.MetaFunction = ({ loaderData: data }) => [{ title: `${data.list.name} · succy` }];
+export const meta: Route.MetaFunction = ({ loaderData: data }) => titled(data.list.name);
 
 export default function List({ loaderData }: Route.ComponentProps) {
   const { list, keeper, mine, items } = loaderData;
   return (
     <main className="mx-auto max-w-3xl px-6 py-10">
-      <p className="font-mono text-xs text-muted">a list by {keeper}</p>
-      <h1 className="font-hand text-6xl leading-none">{list.name}</h1>
+      <p className="text-sm text-muted">a list by {keeper}</p>
+      <h1>{list.name}</h1>
       {mine ? (
         <p className="mt-2 text-sm text-muted">
           {list.shared ? "shared: anyone with the link can see it." : "private: only you can see it."}{" "}

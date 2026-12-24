@@ -7,7 +7,8 @@ import { taxonPage, tankmateGuide } from "~/catalogue/queries.server";
 import { speciesShelves } from "~/catalogue/relations.server";
 import { Names } from "~/catalogue/ui/Names";
 import { Heart } from "~/lists/ui/Heart";
-import { Cover, MorePhotos, Photo } from "~/catalogue/ui/Photo";
+import { Infobox } from "~/catalogue/ui/Infobox";
+import { Cover, MorePhotos } from "~/catalogue/ui/Photo";
 import { PageFoot } from "~/catalogue/ui/PageFoot";
 import { SeeAlso } from "~/catalogue/ui/Shelf";
 import { Summary } from "~/catalogue/ui/Summary";
@@ -16,6 +17,9 @@ import { CareSheet } from "~/care/CareSheet";
 import { getDb } from "~/db/client.server";
 import { notFound, realmFrom } from "~/realms/params";
 import { TextLink } from "~/ui/TextLink";
+import { Box } from "~/ui/Box";
+import { titled } from "~/ui/titled";
+import { Breadcrumb } from "~/realms/ui/Breadcrumb";
 import type { Route } from "./+types/taxon";
 
 export async function loader({ request, params }: Route.LoaderArgs) {
@@ -45,9 +49,7 @@ export async function loader({ request, params }: Route.LoaderArgs) {
   };
 }
 
-export const meta: Route.MetaFunction = ({ loaderData: data }) => [
-  { title: `${data.names[0] ?? data.taxon.scientificName} · ${data.realm.brand}` },
-];
+export const meta: Route.MetaFunction = ({ loaderData: data }) => titled(data.names[0] ?? data.taxon.scientificName, data.realm.name);
 
 export default function Taxon({ loaderData }: Route.ComponentProps) {
   const { realm, taxon, photos, group, parent, children, names, variants, layers, tankmates, summary, shelves, genes, path, foot } =
@@ -57,49 +59,54 @@ export default function Taxon({ loaderData }: Route.ComponentProps) {
   const hasCare = group !== undefined || Object.keys(taxon.care).length > 0;
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
-      <nav aria-label="breadcrumb" className="text-sm text-muted">
-        <TextLink to={`/${realm.slug}`}>{realm.brand}</TextLink>
-        {parent ? (
-          <>
-            {" / "}
-            <TextLink to={taxonPath(realm.slug, parent.slug)}>{parent.scientificName}</TextLink>
-          </>
-        ) : null}
-      </nav>
-      <div className="mt-4 grid gap-8 md:grid-cols-[1fr_20rem]">
+      <Breadcrumb realm={realm} above={parent ? [{ name: parent.scientificName, to: taxonPath(realm.slug, parent.slug) }] : []} />
+      <div className="grid gap-x-8 gap-y-5 md:grid-cols-[1fr_20rem] md:grid-rows-[auto_1fr]">
         <div>
           <Names names={names} scientificName={taxon.scientificName} />
           <Heart path={path} state={foot.favourite} />
-          <p className="text-sm text-muted">
-            {taxon.rank}
-            {parent ? (
-              <>
-                {" in the genus "}
-                <TextLink to={taxonPath(realm.slug, parent.slug)} className="italic">
-                  {parent.scientificName}
-                </TextLink>
-              </>
-            ) : null}
-          </p>
-          {taxon.synonyms.length > 0 ? (
-            <p className="mt-1 text-sm text-muted">
-              also published as <span className="italic">{taxon.synonyms.join(", ")}</span>
-            </p>
-          ) : null}
           <Summary segments={summary} source={taxon.summarySource} />
           {taxon.rank === "species" && !hasCare ? <p className="mt-4 text-muted">no care written for this one yet.</p> : null}
         </div>
-        <Photo photo={photos[0]} alt={title} />
+        <Infobox
+          title={title}
+          photo={photos[0]}
+          alt={title}
+          facts={[
+            { name: "rank", value: taxon.rank },
+            ...(parent
+              ? [
+                  {
+                    name: "genus",
+                    value: (
+                      <TextLink to={taxonPath(realm.slug, parent.slug)} className="italic">
+                        {parent.scientificName}
+                      </TextLink>
+                    ),
+                  },
+                ]
+              : []),
+            ...(taxon.synonyms.length > 0
+              ? [{ name: "also published as", value: <span className="italic">{taxon.synonyms.join(", ")}</span> }]
+              : []),
+          ]}
+        />
+        {hasCare ? (
+          <div className="min-w-0">
+            <CareSheet
+              fields={realm.careFields}
+              layers={layers}
+              level="species"
+              {...(group ? { inheritsFrom: { name: group.name, to: `/${realm.slug}/care/${group.slug}` } } : {})}
+            />
+          </div>
+        ) : null}
       </div>
 
       <MorePhotos photos={photos.slice(1)} alt={title} />
 
       {children.length > 0 ? (
-        <section aria-labelledby="in-genus" className="mt-10">
-          <h2 id="in-genus" className="font-hand text-4xl">
-            in this {taxon.rank}
-          </h2>
-          <ul className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        <Box title={`in this ${taxon.rank}`} className="mt-5">
+          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {children.map((c) => (
               <li key={c.id}>
                 <Cover photo={c.cover} />
@@ -110,23 +117,11 @@ export default function Taxon({ loaderData }: Route.ComponentProps) {
               </li>
             ))}
           </ul>
-        </section>
-      ) : null}
-
-      {hasCare ? (
-        <div className="mt-10 max-w-3xl">
-          <CareSheet
-            fields={realm.careFields}
-            layers={layers}
-            level="species"
-            {...(group ? { inheritsFrom: { name: group.name, to: `/${realm.slug}/care/${group.slug}` } } : {})}
-          />
-        </div>
+        </Box>
       ) : null}
 
       {kinds.map((kind) => (
-        <section key={kind} aria-label={`${kind}s`} className="mt-10">
-          <h2 className="font-hand text-4xl">{kind}s</h2>
+        <Box key={kind} title={`${kind}s`} className="mt-5">
           <ul className="mt-3 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {variants
               .filter((v) => v.kind === kind)
@@ -139,15 +134,12 @@ export default function Taxon({ loaderData }: Route.ComponentProps) {
                 </li>
               ))}
           </ul>
-        </section>
+        </Box>
       ))}
 
       {genes.length > 0 ? (
-        <section aria-labelledby="genes" className="mt-10">
-          <h2 id="genes" className="font-hand text-4xl">
-            genes
-          </h2>
-          <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+        <Box title="genes" className="mt-5">
+          <ul className="flex flex-wrap gap-x-5 gap-y-1">
             {genes.map((g) => (
               <li key={g.id}>
                 <TextLink to={genePath(realm.slug, taxon.slug, g.slug)}>{g.name}</TextLink>{" "}
@@ -155,18 +147,15 @@ export default function Taxon({ loaderData }: Route.ComponentProps) {
               </li>
             ))}
           </ul>
-        </section>
+        </Box>
       ) : null}
 
       {tankmates.length > 0 ? (
-        <section aria-labelledby="mates" className="mt-10">
-          <h2 id="mates" className="font-hand text-4xl">
-            tankmates
-          </h2>
+        <Box title="tankmates" className="mt-5">
           <div className="mt-3">
             <TankmateList entries={tankmates} />
           </div>
-        </section>
+        </Box>
       ) : null}
 
       <SeeAlso shelves={shelves} />

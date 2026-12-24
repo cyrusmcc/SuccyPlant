@@ -7,6 +7,8 @@ export default [
   route("sign-up", "routes/account/sign-up.tsx"),
   route("sign-in", "routes/account/sign-in.tsx"),
   route("sign-out", "routes/account/sign-out.ts"),
+  route("search", "routes/search.tsx"),
+  route("random", "routes/random.ts"),
   route("what-links-here", "routes/what-links-here.tsx"),
   route("favourite", "routes/favourite.tsx"),
   route("my/lists", "routes/my-lists.tsx"),

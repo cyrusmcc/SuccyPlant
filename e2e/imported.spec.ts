@@ -7,7 +7,7 @@ test("an imported species is a stub that credits its text and every photo", asyn
   await card.getByRole("link", { name: "amano shrimp" }).click();
 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("amano shrimp");
-  await expect(page.getByText("also published as caridina japonica")).toBeVisible();
+  await expect(page.getByRole("complementary", { name: "at a glance" }).getByText("caridina japonica")).toBeVisible();
   await expect(page.getByText("text from wikipedia, cc by-sa 4.0")).toBeVisible();
   await expect(page.getByText("no care written for this one yet.")).toBeVisible();
   await expect(page.getByRole("img", { name: "amano shrimp" })).toHaveCount(4);

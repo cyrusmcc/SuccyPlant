@@ -2,20 +2,18 @@
 import type { Shelf as ShelfData } from "~/catalogue/shelf";
 import { TextLink } from "~/ui/TextLink";
 import { Cover } from "./Photo";
+import { Box } from "~/ui/Box";
 
 export function SeeAlso({ shelves }: { shelves: readonly ShelfData[] }) {
   if (shelves.length === 0) return null;
   return (
-    <section aria-labelledby="see-also" className="mt-12 border-t-2 border-ink pt-6">
-      <h2 id="see-also" className="font-hand text-5xl">
-        see also
-      </h2>
+    <Box title="see also" className="mt-5">
       {shelves.map((shelf) => (
-        <section key={shelf.title} aria-label={shelf.title} className="mt-5">
+        <section key={shelf.title} aria-label={shelf.title} className="mt-6 first:mt-0">
           <h3 className="font-medium">{shelf.title}</h3>
           <ul className="mt-2 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {shelf.items.map((item) => (
-              <li key={item.to} className="rounded-card border border-hairline bg-card p-2">
+              <li key={item.to} >
                 <Cover photo={item.photo} />
                 <TextLink to={item.to} className="mt-2 block font-medium">
                   {item.name}
@@ -26,6 +24,6 @@ export function SeeAlso({ shelves }: { shelves: readonly ShelfData[] }) {
           </ul>
         </section>
       ))}
-    </section>
+    </Box>
   );
 }

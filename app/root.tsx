@@ -6,8 +6,8 @@ import { Trail } from "./explore/ui/Trail";
 import { SiteHeader } from "./ui/SiteHeader";
 
 export const meta: Route.MetaFunction = () => [
-  { title: "succy" },
-  { name: "description", content: "keep track of what you keep: shrimp, fish, plants and reptiles." },
+  { title: "nichepedia" },
+  { name: "description", content: "The wiki for whatever you got way too into: shrimp, fish, plants and reptiles." },
 ];
 
 export async function loader({ request }: Route.LoaderArgs) {
@@ -20,6 +20,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" type="image/svg+xml" href="/doodles/cactus.svg" />
         <Meta />
         <Links />
       </head>
@@ -46,10 +47,11 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
     : "the page could not load. try again in a moment.";
   return (
     <main className="mx-auto max-w-3xl px-6 py-16">
-      <h1 className="font-hand text-6xl">{heading}</h1>
+      <img src="/doodles/potSuccZigDark.svg" alt="" width={72} height={72} />
+      <h1>{heading}</h1>
       <p className="mt-4 text-muted">{detail}</p>
       {import.meta.env.DEV && error instanceof Error ? (
-        <pre className="mt-6 overflow-x-auto rounded-card border border-hairline bg-card p-4 font-mono text-sm">
+        <pre className="mt-6 overflow-x-auto border border-hairline bg-card p-4 font-mono text-sm">
           {error.stack}
         </pre>
       ) : null}

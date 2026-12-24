@@ -6,13 +6,13 @@ export function RealmRing({ realm }: { realm: string }) {
   const ring = ringAround(realm);
   if (!ring) return null;
   return (
-    <nav aria-label="realm ring" className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs">
+    <nav aria-label="realm ring" className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
       <span data-realm={ring.previous.slug}>
-        back to <TextLink to={`/${ring.previous.slug}`}>{ring.previous.brand}</TextLink>
+        back to <TextLink to={`/${ring.previous.slug}`}>{ring.previous.name}</TextLink>
       </span>
       <TextLink to={`/${realm}/random`}>a random page</TextLink>
       <span data-realm={ring.next.slug}>
-        on to <TextLink to={`/${ring.next.slug}`}>{ring.next.brand}</TextLink>
+        on to <TextLink to={`/${ring.next.slug}`}>{ring.next.name}</TextLink>
       </span>
     </nav>
   );

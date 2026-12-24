@@ -5,6 +5,7 @@ import { authErrorCode, redirectWithCookies } from "~/auth/session.server";
 import { Button } from "~/ui/Button";
 import { Field } from "~/ui/Field";
 import { TextLink } from "~/ui/TextLink";
+import { titled } from "~/ui/titled";
 import type { Route } from "./+types/sign-up";
 
 export async function loader({ request }: Route.LoaderArgs) {
@@ -27,13 +28,13 @@ export async function action({ request }: Route.ActionArgs) {
   return data({ errors, values }, { status: 400 });
 }
 
-export const meta: Route.MetaFunction = () => [{ title: "make an account · succy" }];
+export const meta: Route.MetaFunction = () => titled("make an account");
 
 export default function SignUp({ actionData }: Route.ComponentProps) {
   const errors: Partial<Record<string, string>> = actionData?.errors ?? {};
   return (
     <main className="mx-auto max-w-md px-6 py-12">
-      <h1 className="font-hand text-6xl leading-none">make an account</h1>
+      <h1>make an account</h1>
       <p className="mt-2 text-muted">one account for every realm. your tanks stay private unless you share them.</p>
       <Form method="post" className="mt-4" noValidate>
         <Field name="name" label="keeper name" autoComplete="username" error={errors["name"]} defaultValue={actionData?.values.name ?? ""} />

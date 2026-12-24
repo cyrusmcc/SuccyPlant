@@ -1,10 +1,10 @@
-# succy: design
+# nichepedia: design
 
 ## 1. The idea
 
 ### 1.1 One line
-A place to keep track of what you keep: care that keepers agree on, a log for every tank and
-enclosure, and a family tree for every line you breed.
+The wiki for whatever you got way too into: every species, line, morph and gene that people keep,
+care that keepers agree on, and a place for your own collection.
 
 ### 1.2 Pillars
 - **Care is written once.** Most species and nearly every line share care with their relatives.
@@ -15,7 +15,7 @@ enclosure, and a family tree for every line you breed.
   breeding keeps them (§3).
 - **Keepers write it, carefully.** Edits are reviewed and every value has a source or says it needs
   one (§7).
-- **Every page leads somewhere.** succy is an encyclopedia you fall into: each page hands you the
+- **Every page leads somewhere.** nichepedia is an encyclopedia you fall into: each page hands you the
   next one, through its relatives, look-alikes, tankmates and shared genes, and nothing is a dead
   end (§11). The dive is what brings keepers in; their collection is what keeps them.
 - **Room for photos.** Keepers' photos are the most alive thing on the site and get space on every
@@ -29,12 +29,12 @@ the first version.
 ## 2. Realms
 
 ### 2.1 The four realms
-Shrimp, fish, plants and reptiles, all at launch. Inverts come later. Each realm has its own name
-in the succy family (succyshrimp, succyfish, succyplant, succyreptile), its own accent colour, and
-its own set of care fields and variant kinds, defined as data (`app/realms/realms.ts`).
+Shrimp, fish, plants and reptiles, all at launch. Inverts come later. Each realm goes by its
+plain name, with its own accent colour and its own set of care fields and variant kinds, defined as
+data (`app/realms/realms.ts`).
 
 ### 2.2 Addresses
-One site at `succy.icdtea.com`, each realm at a path: `/shrimp`, `/fish`, `/plants`, `/reptiles`.
+One site, at `succy.icdtea.com` until nichepedia has an address of its own, each realm at a path: `/shrimp`, `/fish`, `/plants`, `/reptiles`.
 One account works everywhere.
 
 ### 2.3 A realm's front door
@@ -47,6 +47,16 @@ help. Other realms are in the header, nowhere else on the page.
 Shrimp and fish are separate realms on one shared model of a tank. A tank can hold both. A tankmate
 guide says which fish are safe with which shrimp (§6), and a care group may cover species from both
 realms when their water is the same.
+
+### 2.5 The home page
+The one page where every realm shows up together. It opens with what the site is and how many pages
+it has, then drawn tiles that go straight to a realm or one of its shelves, today's rabbit hole,
+the biggest genera, and the reader's trail this visit. A rabbit hole is a short, hand-picked story
+that starts on one page and names where to go next; everybody gets the same one all day.
+
+### 2.6 Search
+A box in the header on every page. It finds a page by any name it goes by, hobby, scientific or
+outdated, and finds shelves too. Results are kept in a box per realm.
 
 ## 3. Collections ⚑ WIP
 A keeper's collection is their tanks, enclosures and plants, each with what lives in it, a journal
@@ -145,6 +155,8 @@ reading test strips from a photo, and an MCP server for assistants come later.
 | 2026-12-23 | Photos come from iNaturalist as well as Commons, several to a page and on cards, open licences only | owner's direction to pull as many as we can; one picture per page left half the species and every card bare |
 | 2026-12-24 | Photos from more sources, and non-commercial ones on pages that would otherwise have fewer than three | owner's direction to pull from anywhere possible; the licence is kept with each photo, so they can be taken out if succy ever charges or carries ads |
 | 2026-12-24 | Cacti, succulents and the other missing hobby groups are imported, and a realm is browsed by shelves of genera | owner found no succulents or cacti; a list of every species stopped being readable past a thousand pages, and a to z still has it |
+| 2026-12-24 | The site is called nichepedia, and realms go by their plain names | owner chose it from three directions; succy only ever fitted succulents, and the site is a wiki first |
+| 2026-12-24 | The nichepedia look replaces the field guide: lime header, white boxes with dark title bars, blue links | owner's choice; it should read as a wiki for nerds, not a notebook |
 
 ## 10. Open questions
 - Collection fields per realm, reminder kinds and the CSV import format (§3).
@@ -163,7 +175,8 @@ The pull of an encyclopedia, built from the data so it grows with the catalogue.
 - **Indexes.** A to Z per realm, every gene, every line, newest pages.
 - **The trail.** A strip under the header shows the last pages the reader came through. It lives
   in the browser for the visit only; nothing is stored or sent.
-- **Random page,** scoped to the realm the reader is in.
+- **Random page,** a button in the header, scoped to the realm the reader is in, or to the whole
+  site outside one.
 - **Keep going.** The foot of every page offers one unseen page a hop or two away.
 - **Realm ring.** A webring row at the foot of each realm, the one way realms point at each other
   besides links between things that share a tank.
@@ -186,7 +199,7 @@ Pages are filled in layers, each credited where it shows:
 | common names, links to articles and photos | Wikidata | CC0 |
 | a short intro | Wikipedia | CC BY-SA |
 | photos | Wikimedia Commons, iNaturalist, GBIF's other publishers (Pl@ntNet and more), Openverse (Flickr and more) | per photo, with its credit line: public domain, CC0, CC BY or CC BY-SA; CC BY-NC where a page would otherwise look bare |
-| care, variants, grades, genes, tankmates | keepers and succy | succy's own |
+| care, variants, grades, genes, tankmates | keepers and nichepedia | nichepedia's own |
 
 Only groups the hobby keeps are imported, listed per realm, by a script run on the server, never a
 call per page view. A page with no care written yet says so and invites a keeper to start it. Gene
