@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 
 test("a reader climbs from a combination to its genes and down to other morphs", async ({ page }) => {
   await page.goto("/reptiles/python-regius/banana-pied");

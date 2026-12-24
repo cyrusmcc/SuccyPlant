@@ -8,13 +8,14 @@ Grouped by feature, not by kind.
 
 | path | what lives there |
 |---|---|
-| `app/root.tsx` | the HTML shell, site header and the error page |
+| `app/root.tsx` | the HTML shell, site header and footer, response headers and the error page |
 | `app/routes.ts` | the route table; route modules live in `app/routes/` |
 | `app/realms/` | the realm configs (`realms.ts`) and their Zod schema; the only place a realm's fields are defined |
 | `app/care/` | care resolution: inheriting values down group, species and variant (DESIGN.md §4.1) |
 | `app/genes/` | genes and traits of a species and the genes each variant is made of (DESIGN.md §5.5, §5.6) |
 | `app/lists/` | favourites, their private notes and named lists (DESIGN.md §12) |
 | `app/explore/` | the trail, keep going, random page and realm ring (DESIGN.md §11), and the home page with its rabbit holes (§2.5) |
+| `app/site/` | what the whole site tells the outside: the sitemap, response headers and where to report a mistake (DESIGN.md §14) |
 | `app/search/` | search across every name a page goes by (DESIGN.md §2.6) |
 | `app/catalogue/` | the catalogue tables: care groups, taxa, variants, grades, lineage, hobby names, tankmates |
 | `app/db/` | the Postgres pool (`client.server.ts`) and the migrated test database helper (`testing.ts`) |
@@ -40,8 +41,7 @@ and sets `data-realm` so the accent follows. Under it: the realm home, `care/:gr
 `a-to-z`, `newest`, `random`, `genes`, `:species`, `:species/:variant` and `:species/genes/:gene`. `:species` is any taxon, so a genus page and
 a species page are the same route (`taxon.tsx`), which lists the taxa under it. Static segments win
 over `:species`, so no taxon slug may be one of `realmPageSlugs` in `paths.ts` (seed validation refuses it), and no realm slug
-may be `healthz`, `api`, `sign-in`, `sign-up`, `sign-out`, `what-links-here`, `favourite`, `my` or
-`lists`.
+may be the first part of another route in `app/routes.ts`.
 
 Queries live in `app/catalogue/queries.server.ts`. Anything a component also needs, such as building
 care layers from rows (`layers.ts`) or wording tankmate questions (`tankmates.ts`), stays outside
@@ -104,8 +104,8 @@ a parent that doesn't exist fails the unit tests, not the deploy.
 
 Better Auth, email and password, sessions in a cookie. `getAuth()` builds it on first use from
 `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL`, on the same pool as everything else. Its own endpoints
-answer under `/api/auth/*`; the site's forms don't call them over HTTP but through `auth.api` in
-their actions, then pass its `Set-Cookie` headers on with the redirect (`session.server.ts`). The
+answer under `/api/auth/*`; the site's forms reach the same handler in process through `postToAuth`
+(`request.server.ts`), so its rate limiter counts them, then pass its `Set-Cookie` headers on with the redirect (`session.server.ts`). The
 root loader reads the session for every page so the header can greet the keeper.
 
 ## Open data

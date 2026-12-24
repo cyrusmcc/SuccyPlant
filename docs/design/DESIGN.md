@@ -157,6 +157,7 @@ reading test strips from a photo, and an MCP server for assistants come later.
 | 2026-12-24 | Cacti, succulents and the other missing hobby groups are imported, and a realm is browsed by shelves of genera | owner found no succulents or cacti; a list of every species stopped being readable past a thousand pages, and a to z still has it |
 | 2026-12-24 | The site is called nichepedia, and realms go by their plain names | owner chose it from three directions; succy only ever fitted succulents, and the site is a wiki first |
 | 2026-12-24 | The nichepedia look replaces the field guide: lime header, white boxes with dark title bars, blue links | owner's choice; it should read as a wiki for nerds, not a notebook |
+| 2026-12-24 | Accounts can be downloaded and deleted, every page foots with about and privacy, and mistakes are reported as GitHub issues (§14) | owner asked for everything release needs; people should know what is kept about them and be able to leave with it |
 
 ## 10. Open questions
 - Collection fields per realm, reminder kinds and the CSV import format (§3).
@@ -204,3 +205,12 @@ Pages are filled in layers, each credited where it shows:
 Only groups the hobby keeps are imported, listed per realm, by a script run on the server, never a
 call per page view. A page with no care written yet says so and invites a keeper to start it. Gene
 and morph content is written, never copied from other morph sites.
+
+## 14. Accounts and the small print
+Every page foots with an about page, a privacy page and a way to say something is wrong. The about
+page credits where names, words and photos come from and how a photographer gets a photo taken down.
+The privacy page says in plain words what is kept, and is only ever as true as the code: it changes
+with it. A signed-in keeper can download their name, email, favourites, notes and lists, change their password, and delete
+their account and everything in it at once. The only email nichepedia sends is a link to choose a
+new password, for keepers who ask. Search engines get a sitemap, and each page describes itself to
+them and to a link pasted in a chat.

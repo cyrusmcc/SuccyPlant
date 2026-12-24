@@ -1,15 +1,26 @@
 import { z } from "zod";
 
+const newPassword = z.string().min(10, "a password needs at least 10 characters").max(128, "keep the password under 128 characters");
+
 export const signUpForm = z.object({
   name: z.string().trim().min(2, "a name needs at least 2 characters").max(40, "keep the name under 40 characters"),
   email: z.email("that doesn't look like an email address"),
-  password: z.string().min(10, "a password needs at least 10 characters").max(128),
+  password: newPassword,
 });
 
 export const signInForm = z.object({
   email: z.email("that doesn't look like an email address"),
   password: z.string().min(1, "enter your password"),
 });
+
+export const forgotForm = z.object({ email: z.email("that doesn't look like an email address") });
+
+export const resetForm = z.object({ token: z.string().min(1), password: newPassword });
+
+export const accountForm = z.discriminatedUnion("intent", [
+  z.object({ intent: z.literal("password"), currentPassword: z.string().min(1, "enter the password you use now"), newPassword }),
+  z.object({ intent: z.literal("delete"), password: z.string().min(1, "enter your password to delete the account") }),
+]);
 
 export type FieldErrors = Partial<Record<string, string>>;
 

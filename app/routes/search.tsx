@@ -5,7 +5,7 @@ import { getDb } from "~/db/client.server";
 import { search } from "~/search/search.server";
 import { Box } from "~/ui/Box";
 import { TextLink } from "~/ui/TextLink";
-import { titled } from "~/ui/titled";
+import { unlisted } from "~/ui/titled";
 import type { Route } from "./+types/search";
 
 const words = z.string().trim().min(1).max(80);
@@ -15,7 +15,7 @@ export async function loader({ request }: Route.LoaderArgs) {
   return parsed.success ? { q: parsed.data, found: await search(getDb(), parsed.data) } : { q: "", found: [] };
 }
 
-export const meta: Route.MetaFunction = () => titled("search");
+export const meta: Route.MetaFunction = () => unlisted("search");
 
 export default function Search({ loaderData }: Route.ComponentProps) {
   const { q, found } = loaderData;

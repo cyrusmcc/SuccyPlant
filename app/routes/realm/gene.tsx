@@ -12,7 +12,7 @@ import { Recipe } from "~/genes/ui/Recipe";
 import { notFound, realmFrom } from "~/realms/params";
 import { TextLink } from "~/ui/TextLink";
 import { Box } from "~/ui/Box";
-import { titled } from "~/ui/titled";
+import { described } from "~/ui/titled";
 import { Breadcrumb } from "~/realms/ui/Breadcrumb";
 import type { Route } from "./+types/gene";
 
@@ -25,7 +25,11 @@ export async function loader({ request, params }: Route.LoaderArgs) {
   return { realm, ...page, path, foot: await pageFoot(db, path, request) };
 }
 
-export const meta: Route.MetaFunction = ({ loaderData: data }) => titled(data.gene.name, data.realm.name);
+export const meta: Route.MetaFunction = ({ loaderData: data }) => described({
+    title: [data.gene.name, data.realm.name],
+    description: `${data.gene.name}, a gene in ${data.speciesName}: ${data.gene.look}`,
+    image: data.built.find((v) => v.cover)?.cover?.url,
+  });
 
 export default function Gene({ loaderData }: Route.ComponentProps) {
   const { realm, gene, taxon, speciesName, built, pairedWith, path, foot } = loaderData;

@@ -18,7 +18,7 @@ import { getDb } from "~/db/client.server";
 import { notFound, realmFrom } from "~/realms/params";
 import { TextLink } from "~/ui/TextLink";
 import { Box } from "~/ui/Box";
-import { titled } from "~/ui/titled";
+import { described } from "~/ui/titled";
 import { Breadcrumb } from "~/realms/ui/Breadcrumb";
 import type { Route } from "./+types/taxon";
 
@@ -49,7 +49,14 @@ export async function loader({ request, params }: Route.LoaderArgs) {
   };
 }
 
-export const meta: Route.MetaFunction = ({ loaderData: data }) => titled(data.names[0] ?? data.taxon.scientificName, data.realm.name);
+export const meta: Route.MetaFunction = ({ loaderData: data }) => {
+  const name = data.names[0] ?? data.taxon.scientificName;
+  return described({
+    title: [name, data.realm.name],
+    description: data.taxon.summary || `${name}: photos, relatives and where it sits among the ${data.realm.name} people keep.`,
+    image: data.photos[0]?.url,
+  });
+};
 
 export default function Taxon({ loaderData }: Route.ComponentProps) {
   const { realm, taxon, photos, group, parent, children, names, variants, layers, tankmates, summary, shelves, genes, path, foot } =

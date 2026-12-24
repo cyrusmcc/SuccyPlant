@@ -1,16 +1,18 @@
 import { data, Form, redirect } from "react-router";
-import { currentKeeper, getAuth } from "~/auth/auth.server";
+import { currentKeeper } from "~/auth/auth.server";
 import { fieldErrors, signInForm, textField } from "~/auth/forms";
+import { canSendMail } from "~/auth/mail.server";
+import { postToAuth, TOO_MANY_TRIES } from "~/auth/request.server";
 import { redirectWithCookies } from "~/auth/session.server";
 import { Button } from "~/ui/Button";
 import { Field } from "~/ui/Field";
 import { TextLink } from "~/ui/TextLink";
-import { titled } from "~/ui/titled";
+import { unlisted } from "~/ui/titled";
 import type { Route } from "./+types/sign-in";
 
 export async function loader({ request }: Route.LoaderArgs) {
   if (await currentKeeper(request)) return redirect("/");
-  return null;
+  return { canReset: canSendMail() };
 }
 
 export async function action({ request }: Route.ActionArgs) {
@@ -19,14 +21,15 @@ export async function action({ request }: Route.ActionArgs) {
   const values = { email: textField(form, "email") };
   if (!parsed.success) return data({ errors: fieldErrors(parsed.error), values }, { status: 400 });
 
-  const response = await getAuth().api.signInEmail({ body: parsed.data, headers: request.headers, asResponse: true });
+  const response = await postToAuth(request, "/sign-in/email", parsed.data);
   if (response.ok) return redirectWithCookies("/", response);
+  if (response.status === 429) return data({ errors: { form: TOO_MANY_TRIES }, values }, { status: 429 });
   return data({ errors: { form: "that email and password don't match an account." }, values }, { status: 400 });
 }
 
-export const meta: Route.MetaFunction = () => titled("sign in");
+export const meta: Route.MetaFunction = () => unlisted("sign in");
 
-export default function SignIn({ actionData }: Route.ComponentProps) {
+export default function SignIn({ loaderData, actionData }: Route.ComponentProps) {
   const errors: Partial<Record<string, string>> = actionData?.errors ?? {};
   return (
     <main className="mx-auto max-w-md px-6 py-12">
@@ -46,6 +49,11 @@ export default function SignIn({ actionData }: Route.ComponentProps) {
       <p className="mt-6 text-sm">
         new here? <TextLink to="/sign-up">make an account</TextLink>
       </p>
+      {loaderData.canReset ? (
+        <p className="mt-2 text-sm">
+          <TextLink to="/forgot-password">forgot your password?</TextLink>
+        </p>
+      ) : null}
     </main>
   );
 }
