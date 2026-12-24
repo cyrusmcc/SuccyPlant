@@ -8,7 +8,7 @@ import { SectionShelves } from "~/catalogue/ui/SectionShelves";
 import { PageFoot } from "~/catalogue/ui/PageFoot";
 import { TextLink } from "~/ui/TextLink";
 import { Box } from "~/ui/Box";
-import { titled } from "~/ui/titled";
+import { described } from "~/ui/titled";
 import type { Route } from "./+types/home";
 
 export async function loader({ params }: Route.LoaderArgs) {
@@ -19,7 +19,7 @@ export async function loader({ params }: Route.LoaderArgs) {
   return { realm, ...overview, questions };
 }
 
-export const meta: Route.MetaFunction = ({ loaderData: data }) => titled(data.realm.name);
+export const meta: Route.MetaFunction = ({ loaderData: data }) => described({ title: [data.realm.name], description: `${data.realm.name} on nichepedia: ${data.realm.tagline}` });
 
 export default function RealmHome({ loaderData }: Route.ComponentProps) {
   const { realm, groups, sections, questions } = loaderData;

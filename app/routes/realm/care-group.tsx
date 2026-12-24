@@ -15,7 +15,7 @@ import { getDb } from "~/db/client.server";
 import { notFound, realmFrom } from "~/realms/params";
 import { TextLink } from "~/ui/TextLink";
 import { Box } from "~/ui/Box";
-import { titled } from "~/ui/titled";
+import { described } from "~/ui/titled";
 import { Breadcrumb } from "~/realms/ui/Breadcrumb";
 import type { Route } from "./+types/care-group";
 
@@ -53,7 +53,7 @@ export async function loader({ request, params }: Route.LoaderArgs) {
   };
 }
 
-export const meta: Route.MetaFunction = ({ loaderData: data }) => titled(data.group.name, data.realm.name);
+export const meta: Route.MetaFunction = ({ loaderData: data }) => described({ title: [data.group.name, data.realm.name], description: data.group.summary, image: data.cover?.url });
 
 export default function CareGroup({ loaderData }: Route.ComponentProps) {
   const { realm, group, cover, layers, members, tankmates, summary, shelves, path, foot } = loaderData;

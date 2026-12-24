@@ -4,7 +4,7 @@ import { getDb } from "~/db/client.server";
 import { listPage } from "~/lists/queries.server";
 import { notFound } from "~/realms/params";
 import { TextLink } from "~/ui/TextLink";
-import { titled } from "~/ui/titled";
+import { unlisted } from "~/ui/titled";
 import type { Route } from "./+types/list";
 
 export async function loader({ request, params }: Route.LoaderArgs) {
@@ -14,7 +14,7 @@ export async function loader({ request, params }: Route.LoaderArgs) {
   return page;
 }
 
-export const meta: Route.MetaFunction = ({ loaderData: data }) => titled(data.list.name);
+export const meta: Route.MetaFunction = ({ loaderData: data }) => unlisted(data.list.name);
 
 export default function List({ loaderData }: Route.ComponentProps) {
   const { list, keeper, mine, items } = loaderData;

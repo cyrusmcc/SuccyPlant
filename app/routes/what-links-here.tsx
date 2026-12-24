@@ -4,7 +4,7 @@ import { linksTo } from "~/catalogue/links.server";
 import { getDb } from "~/db/client.server";
 import { notFound } from "~/realms/params";
 import { TextLink } from "~/ui/TextLink";
-import { titled } from "~/ui/titled";
+import { unlisted } from "~/ui/titled";
 import type { Route } from "./+types/what-links-here";
 
 const target = z.string().regex(/^\/[a-z0-9/-]+$/);
@@ -23,7 +23,7 @@ export async function loader({ request }: Route.LoaderArgs) {
   return { to: parsed.data, pages: [...byPage.entries()].map(([path, p]) => ({ path, ...p })) };
 }
 
-export const meta: Route.MetaFunction = () => titled("what links here");
+export const meta: Route.MetaFunction = () => unlisted("what links here");
 
 export default function WhatLinksHere({ loaderData }: Route.ComponentProps) {
   const { to, pages } = loaderData;

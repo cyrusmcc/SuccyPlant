@@ -6,7 +6,7 @@ import { favouriteForm } from "~/lists/forms";
 import { pageTitle, setFavourite } from "~/lists/queries.server";
 import { notFound } from "~/realms/params";
 import { TextLink } from "~/ui/TextLink";
-import { titled } from "~/ui/titled";
+import { unlisted } from "~/ui/titled";
 import type { Route } from "./+types/favourite";
 
 export async function action({ request }: Route.ActionArgs) {
@@ -25,7 +25,7 @@ export function loader() {
   return redirect("/my/lists");
 }
 
-export const meta: Route.MetaFunction = () => titled("favourites");
+export const meta: Route.MetaFunction = () => unlisted("favourites");
 
 export default function Favourite({ actionData }: Route.ComponentProps) {
   return (

@@ -1,9 +1,20 @@
-import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration, useRouteLoaderData } from "react-router";
+import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation, useRouteLoaderData } from "react-router";
 import type { Route } from "./+types/root";
 import "./app.css";
 import { currentKeeper } from "./auth/auth.server";
 import { Trail } from "./explore/ui/Trail";
+import { requireEnv } from "./env.server";
+import { securityHeaders } from "./site/headers.server";
+import { SiteFooter } from "./ui/SiteFooter";
 import { SiteHeader } from "./ui/SiteHeader";
+
+export const middleware: Route.MiddlewareFunction[] = [
+  async (_args, next) => {
+    const response = await next();
+    for (const [name, value] of Object.entries(securityHeaders)) response.headers.set(name, value);
+    return response;
+  },
+];
 
 export const meta: Route.MetaFunction = () => [
   { title: "nichepedia" },
@@ -11,23 +22,29 @@ export const meta: Route.MetaFunction = () => [
 ];
 
 export async function loader({ request }: Route.LoaderArgs) {
-  return { keeper: await currentKeeper(request) };
+  const keeper = await currentKeeper(request);
+  return { keeper: keeper ? { name: keeper.name } : null, origin: requireEnv("BETTER_AUTH_URL") };
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  const site = useRouteLoaderData<typeof loader>("root");
+  const { pathname } = useLocation();
   return (
     <html lang="en">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" type="image/svg+xml" href="/doodles/cactus.svg" />
+        <meta property="og:site_name" content="nichepedia" />
+        {site ? <link rel="canonical" href={new URL(pathname, site.origin).href} /> : null}
         <Meta />
         <Links />
       </head>
       <body className="min-h-dvh">
-        <SiteHeader keeper={useRouteLoaderData<typeof loader>("root")?.keeper ?? null} />
+        <SiteHeader keeper={site?.keeper ?? null} />
         <Trail />
         {children}
+        <SiteFooter />
         <ScrollRestoration />
         <Scripts />
       </body>

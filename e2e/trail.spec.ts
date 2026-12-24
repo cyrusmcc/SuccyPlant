@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 
 test("the trail remembers the pages a reader came through, and only for this visit", async ({ page, context }) => {
   await page.goto("/shrimp/caridina-cantonensis");

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 
 test("each realm's pages carry that realm's accent, not the default one", async ({ page }) => {
   for (const [realm, token] of [["plants", "--color-leaf"], ["fish", "--color-sky"]] as const) {

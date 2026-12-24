@@ -24,8 +24,18 @@ breach in Germany. The fonts ship in the bundle instead.
 ### Better Auth for accounts, with its telemetry off
 Self-hosted, stores everything in our own Postgres through the Drizzle adapter, and needs no
 third-party service. Its anonymous usage telemetry is switched off; nothing about keepers leaves the
-server. Email verification and password reset are not on yet: both need a mail provider, which is
-still to be chosen.
+server. Email verification is not on. Password reset is on only where a mail provider is configured.
+
+### Our forms go through Better Auth's handler, not `auth.api`
+`auth.api` skips Better Auth's rate limiter, so the sign-in form allowed unlimited password guesses
+while `/api/auth` allowed three every ten seconds. `postToAuth` hands the same request to the handler
+in process. The limiter counts by the address in `x-forwarded-for`, which Traefik sets to the visitor's
+own; a second proxy in front would need `advanced.ipAddress.trustedProxies`, or everyone shares one
+count. Counts are in memory, which is right for one server.
+
+### Resend for the one email, called with `fetch`
+One plain POST, so no client library. Without `RESEND_API_KEY` and `MAIL_FROM` the site runs and does
+not offer resets, so nothing blocks on having a mail account.
 
 ### Realms at paths, not subdomains
 One cookie and one deploy, and a keeper moving between realms stays signed in without cross-domain

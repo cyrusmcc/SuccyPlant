@@ -9,7 +9,7 @@ import { FavouriteRow } from "~/lists/ui/FavouriteRow";
 import { ListRow } from "~/lists/ui/ListRow";
 import { Button } from "~/ui/Button";
 import { Box } from "~/ui/Box";
-import { titled } from "~/ui/titled";
+import { unlisted } from "~/ui/titled";
 import type { Route } from "./+types/my-lists";
 
 export async function loader({ request }: Route.LoaderArgs) {
@@ -27,7 +27,7 @@ export async function action({ request }: Route.ActionArgs) {
   return done ? { errors: {} } : data({ errors: { form: "that isn't yours to change." } }, { status: 403 });
 }
 
-export const meta: Route.MetaFunction = () => titled("your lists");
+export const meta: Route.MetaFunction = () => unlisted("your lists");
 
 export default function MyLists({ loaderData, actionData }: Route.ComponentProps) {
   const { favourites, lists } = loaderData;

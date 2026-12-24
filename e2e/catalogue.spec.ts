@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 
 test("a keeper walks from a realm to a line and sees its care is shared", async ({ page }) => {
   await page.goto("/shrimp");

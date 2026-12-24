@@ -19,7 +19,7 @@ import { notFound, realmFrom } from "~/realms/params";
 import { PhotoSlot } from "~/ui/PhotoSlot";
 import { TextLink } from "~/ui/TextLink";
 import { Box } from "~/ui/Box";
-import { titled } from "~/ui/titled";
+import { described } from "~/ui/titled";
 import { Breadcrumb } from "~/realms/ui/Breadcrumb";
 import type { Route } from "./+types/variant";
 
@@ -40,7 +40,11 @@ export async function loader({ request, params }: Route.LoaderArgs) {
   };
 }
 
-export const meta: Route.MetaFunction = ({ loaderData: data }) => titled(data.variant.name, data.realm.name);
+export const meta: Route.MetaFunction = ({ loaderData: data }) => described({
+    title: [data.variant.name, data.realm.name],
+    description: data.variant.identification || `${data.variant.name}, a ${data.variant.kind} of ${data.taxon.scientificName}: how to tell it, its family tree and its care.`,
+    image: data.photos[0]?.url,
+  });
 
 export default function Variant({ loaderData }: Route.ComponentProps) {
   const { realm, taxon, group, names, variant, photos, variantNames, parents, children, grades, layers } = loaderData;

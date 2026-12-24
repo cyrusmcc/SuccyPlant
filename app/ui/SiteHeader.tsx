@@ -22,7 +22,12 @@ export function SiteHeader({ keeper }: { keeper: { name: string } | null }) {
         <div className="flex items-center gap-4 text-sm lg:order-last">
           {keeper ? (
             <>
-              <span>hi {keeper.name}</span>
+              <span>
+                hi{" "}
+                <Link to="/account" className={inkLink}>
+                  {keeper.name}
+                </Link>
+              </span>
               <Link to="/my/lists" className={inkLink}>
                 your lists
               </Link>
