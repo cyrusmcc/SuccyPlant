@@ -4,6 +4,7 @@ import { tankmateQuestions } from "~/catalogue/tankmates";
 import { getDb } from "~/db/client.server";
 import { realmFrom } from "~/realms/params";
 import { Cover } from "~/catalogue/ui/Photo";
+import { SectionShelves } from "~/catalogue/ui/SectionShelves";
 import { PageFoot } from "~/catalogue/ui/PageFoot";
 import { TextLink } from "~/ui/TextLink";
 import type { Route } from "./+types/home";
@@ -19,7 +20,7 @@ export async function loader({ params }: Route.LoaderArgs) {
 export const meta: Route.MetaFunction = ({ loaderData: data }) => [{ title: `${data.realm.brand} · succy` }];
 
 export default function RealmHome({ loaderData }: Route.ComponentProps) {
-  const { realm, groups, species, questions } = loaderData;
+  const { realm, groups, sections, questions } = loaderData;
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
       <h1 className="font-hand text-7xl leading-none">{realm.brand}</h1>
@@ -57,19 +58,7 @@ export default function RealmHome({ loaderData }: Route.ComponentProps) {
         </section>
       ) : null}
 
-      <section aria-labelledby="everything" className="mt-10">
-        <h2 id="everything" className="font-hand text-4xl">
-          everything in {realm.name}
-        </h2>
-        <ul className="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
-          {species.map((s) => (
-            <li key={s.id}>
-              <TextLink to={`/${realm.slug}/${s.slug}`}>{s.names[0] ?? s.scientificName}</TextLink>
-              {s.names.length > 0 ? <span className="ml-2 text-sm italic text-muted">{s.scientificName}</span> : null}
-            </li>
-          ))}
-        </ul>
-      </section>
+      <SectionShelves realm={realm.slug} sections={sections} />
       <PageFoot realm={realm.slug} path={`/${realm.slug}`} foot={{ linksHere: 0, nearby: [] }} />
     </main>
   );

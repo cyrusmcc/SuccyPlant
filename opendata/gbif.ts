@@ -46,10 +46,10 @@ export async function genusKey(get: FetchJson, name: string, hint: GroupHint): P
   return inClass[0]?.key;
 }
 
-/** Accepted species under a genus in the backbone, up to a limit. */
-export async function speciesUnder(get: FetchJson, key: number, limit: number): Promise<GbifSpecies[]> {
+/** Every accepted species under a genus in the backbone. */
+export async function speciesUnder(get: FetchJson, key: number): Promise<GbifSpecies[]> {
   const found: GbifSpecies[] = [];
-  for (let offset = 0; found.length < limit; offset += 100) {
+  for (let offset = 0; ; offset += 100) {
     const p = page.parse(
       await get(`${API}/species/search?datasetKey=${BACKBONE}&higherTaxonKey=${key}&rank=SPECIES&status=ACCEPTED&limit=100&offset=${offset}`),
     );
@@ -58,10 +58,18 @@ export async function speciesUnder(get: FetchJson, key: number, limit: number): 
     }
     if (p.endOfRecords || p.results.length === 0) break;
   }
-  return found.slice(0, limit);
+  return found;
 }
 
 export async function synonymsOf(get: FetchJson, key: number): Promise<string[]> {
   const p = synonymPage.parse(await get(`${API}/species/${key}/synonyms?limit=50`));
   return [...new Set(p.results.flatMap((r) => (r.canonicalName ? [r.canonicalName.toLowerCase()] : [])))];
+}
+
+const match = z.object({ usageKey: z.number().optional(), acceptedUsageKey: z.number().optional(), rank: z.string().optional(), matchType: z.string() });
+
+/** The accepted species a name means today, following a synonym to the name it moved to. */
+export async function speciesKey(get: FetchJson, name: string, hint: GroupHint): Promise<number | undefined> {
+  const m = match.parse(await get(`${API}/species/match?strict=true&rank=SPECIES&kingdom=${hint.kingdom}&name=${encodeURIComponent(name)}`));
+  return m.matchType === "EXACT" && m.rank === "SPECIES" ? (m.acceptedUsageKey ?? m.usageKey) : undefined;
 }

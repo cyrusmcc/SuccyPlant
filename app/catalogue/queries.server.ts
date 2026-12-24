@@ -1,28 +1,14 @@
-import { and, asc, eq, inArray, isNotNull, or, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import type { Db } from "~/db/client.server";
 import type { RealmSlug } from "~/realms/schema";
 import { groupLayer, taxonLayer, variantLayer } from "./layers";
+import { namesFor } from "./names.server";
 import { groupCovers, photosOf, taxonCovers, variantCovers } from "./photos.server";
-import { careGroups, grades, hobbyNames, tankmates, taxa, variantParents, variants } from "./schema";
+import { realmSections } from "./sections.server";
+import { careGroups, grades, tankmates, taxa, variantParents, variants } from "./schema";
 
-async function namesFor(db: Db, column: "taxonId" | "variantId", ids: number[]): Promise<Map<number, string[]>> {
-  const byId = new Map<number, string[]>();
-  if (ids.length === 0) return byId;
-  const rows = await db
-    .select({ name: hobbyNames.name, taxonId: hobbyNames.taxonId, variantId: hobbyNames.variantId })
-    .from(hobbyNames)
-    .where(inArray(hobbyNames[column], ids))
-    .orderBy(asc(hobbyNames.id));
-  for (const row of rows) {
-    const id = row[column];
-    if (id === null) continue;
-    byId.set(id, [...(byId.get(id) ?? []), row.name]);
-  }
-  return byId;
-}
-
-/** What a list of taxa shows. A realm lists hundreds, and the page carries every column it is given. */
+/** What a list of taxa shows. A genus can list hundreds, and the page carries every column it is given. */
 const listed = { id: taxa.id, slug: taxa.slug, scientificName: taxa.scientificName };
 
 export async function realmOverview(db: Db, realm: RealmSlug) {
@@ -31,12 +17,6 @@ export async function realmOverview(db: Db, realm: RealmSlug) {
     .from(careGroups)
     .where(sql`${realm} = any(${careGroups.realms})`)
     .orderBy(asc(careGroups.name));
-  const species = await db
-    .select(listed)
-    .from(taxa)
-    .where(and(eq(taxa.realm, realm), or(eq(taxa.rank, "species"), isNotNull(taxa.careGroupId))))
-    .orderBy(asc(taxa.scientificName));
-  const names = await namesFor(db, "taxonId", species.map((s) => s.id));
   const covers = await groupCovers(db, realm, groups.map((g) => g.id));
   const [mates] = await db
     .select({ n: sql<number>`count(*)::int` })
@@ -45,7 +25,7 @@ export async function realmOverview(db: Db, realm: RealmSlug) {
     .where(eq(taxa.realm, realm));
   return {
     groups: groups.map((g) => ({ ...g, cover: covers.get(g.id) })),
-    species: species.map((s) => ({ ...s, names: names.get(s.id) ?? [] })),
+    sections: await realmSections(db, realm),
     hasTankmates: (mates?.n ?? 0) > 0,
   };
 }

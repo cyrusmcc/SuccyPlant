@@ -55,8 +55,7 @@ How it is set up:
   UTC, keep 14, and are stored locally only.
 - **Application:** repository `cyrusmcc/SuccyPlant`, spelled with that casing because Coolify's
   push webhooks match on it. Build pack Dockerfile, port 3000, auto-deploy on push. It follows
-  `claude/project-thread-plsrjt`; when that branch merges, switch the app's branch to `main` or it
-  keeps deploying the old one.
+  `main`, so merging a pull request is what puts it live.
 - **Health check:** `/healthz` on host `127.0.0.1`. Docker containers have no IPv6 by default, and
   on Alpine `localhost` resolves to `::1` first, so a probe of `localhost` finds nothing listening.
 - **Environment:** `DATABASE_URL`, `BETTER_AUTH_SECRET` (generated once with
@@ -69,6 +68,6 @@ How it is set up:
   `node_modules/.bin/tsx scripts/seed.ts --first-deploy`. It refuses if the catalogue already has
   anything in it, so running it again is harmless.
 - **Open data:** `node_modules/.bin/tsx scripts/import-open-data.ts --dry-run [realm...]` reads
-  GBIF, Wikidata, Wikipedia, Commons and iNaturalist for the hobby groups in `opendata/groups.ts` and prints what
+  the open sources for the genera in `app/realms/sections.ts` and prints what
   it found without writing. Without `--dry-run` it adds missing species as stubs and fills only empty
   fields, so it is safe to run again; take a database backup first all the same.

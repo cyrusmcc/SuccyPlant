@@ -1,16 +1,25 @@
-// DESIGN.md §13: photos keepers and naturalists shared on iNaturalist under an open licence.
+// DESIGN.md §13: photos keepers and naturalists shared on iNaturalist.
 import { z } from "zod";
 import type { Photo } from "~/catalogue/schema";
 import type { FetchJson } from "./fetch";
+import { isOpen } from "./licence";
 
 const API = "https://api.inaturalist.org/v1";
 const BATCH = 30;
 
-// iNaturalist's default licence is CC BY-NC, and many photos have none at all: neither is open.
-const OPEN_LICENCES: Readonly<Record<string, string>> = { cc0: "cc0", "cc-by": "cc by 4.0", "cc-by-sa": "cc by-sa 4.0" };
+// A photo with no licence, or one that forbids changes (cropping included), is left out.
+const LICENCES: Readonly<Record<string, string>> = {
+  cc0: "cc0",
+  "cc-by": "cc by 4.0",
+  "cc-by-sa": "cc by-sa 4.0",
+  "cc-by-nc": "cc by-nc 4.0",
+  "cc-by-nc-sa": "cc by-nc-sa 4.0",
+};
+const codes = (open: boolean) => Object.keys(LICENCES).filter((code) => isOpen(LICENCES[code] ?? "") === open).join(",");
 
 const inatPhoto = z.object({ id: z.number(), url: z.string().nullish(), license_code: z.string().nullish(), attribution: z.string().nullish() });
 const taxaAnswer = z.object({ results: z.array(z.object({ id: z.number(), taxon_photos: z.array(z.object({ photo: inatPhoto })).default([]) })) });
+const named = z.object({ results: z.array(z.object({ id: z.number(), name: z.string(), matched_term: z.string().nullish() })) });
 const observations = z.object({ results: z.array(z.object({ photos: z.array(inatPhoto).default([]) })) });
 
 /** The photographer in an attribution such as "(c) jo, some rights reserved (CC BY)". */
@@ -21,7 +30,7 @@ export function photographer(attribution: string): string {
 }
 
 function credited(p: z.infer<typeof inatPhoto>): Photo | undefined {
-  const licence = OPEN_LICENCES[p.license_code ?? ""];
+  const licence = LICENCES[p.license_code ?? ""];
   const credit = photographer(p.attribution ?? "");
   if (!p.url || licence === undefined || credit === "") return undefined;
   return {
@@ -33,7 +42,7 @@ function credited(p: z.infer<typeof inatPhoto>): Photo | undefined {
   };
 }
 
-/** The open photos among those chosen to stand for each taxon, keyed by iNaturalist taxon. */
+/** The usable photos among those chosen to stand for each taxon, keyed by iNaturalist taxon. */
 export async function taxonPhotos(get: FetchJson, ids: readonly number[]): Promise<Map<number, Photo[]>> {
   const found = new Map<number, Photo[]>();
   for (let i = 0; i < ids.length; i += BATCH) {
@@ -43,9 +52,17 @@ export async function taxonPhotos(get: FetchJson, ids: readonly number[]): Promi
   return found;
 }
 
-/** Open photos from the best-liked confirmed sightings, one from each so they aren't all of one animal. */
-export async function sightingPhotos(get: FetchJson, id: number, limit: number): Promise<Photo[]> {
-  const licences = Object.keys(OPEN_LICENCES).join(",");
-  const url = `${API}/observations?taxon_id=${id}&photo_license=${licences}&quality_grade=research&order_by=votes&per_page=${limit}`;
+/** The taxon iNaturalist knows by a name, old names included, when Wikidata doesn't link one. */
+export async function taxonNamed(get: FetchJson, name: string): Promise<number | undefined> {
+  const found = named.parse(await get(`${API}/taxa?rank=species&is_active=true&per_page=5&q=${encodeURIComponent(name)}`));
+  return found.results.find((t) => [t.name, t.matched_term].some((n) => n?.toLowerCase() === name.toLowerCase()))?.id;
+}
+
+/**
+ * Photos from the best-liked sightings whose name someone else agreed with, one from each so they
+ * aren't all of one animal. Not only "research grade", which leaves out everything grown or kept.
+ */
+export async function sightingPhotos(get: FetchJson, id: number, open: boolean): Promise<Photo[]> {
+  const url = `${API}/observations?taxon_id=${id}&photo_license=${codes(open)}&identifications=most_agree&order_by=votes&per_page=8`;
   return observations.parse(await get(url)).results.flatMap((o) => o.photos.flatMap((p) => credited(p) ?? []).slice(0, 1));
 }

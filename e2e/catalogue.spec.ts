@@ -14,6 +14,18 @@ test("a keeper walks from a realm to a line and sees its care is shared", async 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("crystal black");
 });
 
+test("a reader browses cacti from the plants page to a species", async ({ page }) => {
+  await page.goto("/plants");
+  await page.getByRole("navigation", { name: "shelves" }).getByRole("link", { name: "cacti" }).click();
+  const cacti = page.getByRole("region", { name: "cacti" });
+  await expect(cacti).toContainText("bunny ears cactus");
+  await expect(cacti).not.toContainText("snake plant");
+  await cacti.getByRole("link", { name: "opuntia" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("opuntia");
+  await page.getByRole("region", { name: "in this genus" }).getByRole("link", { name: "bunny ears cactus" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("bunny ears cactus");
+});
+
 test("a species with its own care says how it differs", async ({ page }) => {
   await page.goto("/shrimp/caridina-mariae");
   await expect(page.getByText("mostly the same as soft water caridina, with one difference below.")).toBeVisible();

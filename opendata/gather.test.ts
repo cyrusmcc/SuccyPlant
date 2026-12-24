@@ -4,14 +4,16 @@ import { commonsFile, sampleFetch } from "./fixtures/caridina";
 import { gatherGenus } from "./gather";
 import { genusKey } from "./gbif";
 import { photographer } from "./inaturalist";
-import { speciesPhotos } from "./photos";
+import { fromUrl, isOpen, isUsable } from "./licence";
+import { photoFinder } from "./photos";
 import { query } from "./wikidata";
 import { plainText } from "./wikimedia";
 
+const sample = { limit: 300, find: photoFinder(sampleFetch) };
 const shrimp = { kingdom: "Animalia", class: "Malacostraca" };
 describe("gathering a genus from the open sources", () => {
   it("keeps only species with an article, with names, synonyms, intro and credited photos", async () => {
-    const genus = await gatherGenus(sampleFetch, "caridina", shrimp, 300);
+    const genus = await gatherGenus(sampleFetch, "caridina", shrimp, sample);
     expect(genus?.gbifKey).toBe(100);
     expect(genus?.species.map((s) => s.name)).toEqual(["caridina cantonensis", "caridina multidentata"]);
     expect(genus?.species[1]).toEqual({
@@ -52,16 +54,39 @@ describe("gathering a genus from the open sources", () => {
         },
       ],
     });
-    expect(genus?.species[0]?.photos).toEqual([]);
+  });
+
+  it("asks wider for a bare page, matching the whole name, with non-commercial photos last", async () => {
+    const genus = await gatherGenus(sampleFetch, "caridina", shrimp, sample);
+    expect(genus?.species[0]?.photos.map((p) => [p.credit, p.licence, p.source])).toEqual([
+      ["H. Open", "cc by 4.0", "gbif"],
+      ["J. Flickr", "cc by-sa 2.0", "flickr"],
+      ["F. Hobbyist", "cc by-nc 4.0", "gbif"],
+    ]);
+  });
+
+  it("leaves out species an earlier run finished", async () => {
+    const genus = await gatherGenus(sampleFetch, "caridina", shrimp, { ...sample, done: new Set(["caridina cantonensis"]) });
+    expect(genus?.species.map((s) => s.name)).toEqual(["caridina multidentata"]);
+  });
+
+  it("knows an open licence from a non-commercial one, and refuses the rest", () => {
+    expect(["cc0", "public domain", "cc by 4.0", "cc by-sa 3.0 de"].every(isOpen)).toBe(true);
+    expect(isOpen("cc by-nc 4.0")).toBe(false);
+    expect(isUsable("cc by-nc-sa 4.0")).toBe(true);
+    expect(["cc by-nd 4.0", "cc by-nc-nd 4.0", "gfdl", ""].some(isUsable)).toBe(false);
+    expect(fromUrl("https://creativecommons.org/licenses/by-nc/4.0/")).toBe("cc by-nc 4.0");
+    expect(fromUrl("http://creativecommons.org/publicdomain/zero/1.0/legalcode")).toBe("cc0");
+    expect(fromUrl("© someone")).toBeUndefined();
   });
 
   it("stops at the limit", async () => {
-    expect((await gatherGenus(sampleFetch, "caridina", shrimp, 1))?.species.map((s) => s.name)).toEqual(["caridina cantonensis"]);
+    expect((await gatherGenus(sampleFetch, "caridina", shrimp, { ...sample, limit: 1 }))?.species.map((s) => s.name)).toEqual(["caridina cantonensis"]);
   });
 
   it("skips a genus GBIF can't match exactly", async () => {
     expect(await genusKey(sampleFetch, "nowhere", shrimp)).toBeUndefined();
-    expect(await gatherGenus(sampleFetch, "nowhere", shrimp, 300)).toBeUndefined();
+    expect(await gatherGenus(sampleFetch, "nowhere", shrimp, sample)).toBeUndefined();
   });
 
   it("picks the genus in the realm's kingdom and class when the name is shared", async () => {
@@ -86,9 +111,9 @@ describe("gathering a genus from the open sources", () => {
   it("gives a page no more than its share, and lets iNaturalist in beside a big Commons category", async () => {
     const many = { query: { pages: Object.fromEntries(Array.from({ length: 20 }, (_, i) => [i, commonsFile(`x ${i + 10}.jpg`, "a", "CC0")])) } };
     const inat = (id: number): Photo => ({ url: "u", page: `inat/${id}`, credit: "b", licence: "cc0", source: "inaturalist" });
-    const get = () => Promise.resolve(many);
+    const find = photoFinder((url) => Promise.resolve(url.includes("categorymembers") ? many : { results: [] }));
     const sources = async (n: number) =>
-      (await speciesPhotos(get, { id: "Q", names: [], category: "x" }, Array.from({ length: n }, (_, i) => inat(i)))).map((p) => p.source === "inaturalist" ? "i" : "c").join("");
+      (await find({ name: "X y", gbifKey: 1, category: "x" }, Array.from({ length: n }, (_, i) => inat(i)))).map((p) => p.source === "inaturalist" ? "i" : "c").join("");
     expect(await sources(10)).toBe("cccciiii");
     expect(await sources(1)).toBe("cccciccc");
   });

@@ -1,10 +1,14 @@
 import { range, type SeedTaxon } from "./types";
 
 export const reptileTaxa: SeedTaxon[] = [
+  { realm: "reptiles", rank: "genus", scientificName: "eublepharis", slug: "eublepharis" },
+  { realm: "reptiles", rank: "genus", scientificName: "correlophus", slug: "correlophus" },
+  { realm: "reptiles", rank: "genus", scientificName: "python", slug: "python" },
   {
     realm: "reptiles",
     rank: "species",
     scientificName: "eublepharis macularius",
+    parent: "eublepharis",
     slug: "eublepharis-macularius",
     summary: "the leopard gecko. ground-dwelling, from dry scrubland, active at dusk.",
     names: ["leopard gecko", "leo"],
@@ -25,6 +29,7 @@ export const reptileTaxa: SeedTaxon[] = [
     realm: "reptiles",
     rank: "species",
     scientificName: "correlophus ciliatus",
+    parent: "correlophus",
     slug: "correlophus-ciliatus",
     summary: "the crested gecko. climbing, from new caledonia, happy at room temperature.",
     names: ["crested gecko", "crestie"],
@@ -39,6 +44,7 @@ export const reptileTaxa: SeedTaxon[] = [
     realm: "reptiles",
     rank: "species",
     scientificName: "python regius",
+    parent: "python",
     slug: "python-regius",
     summary: "the ball python. a calm, heavy-bodied snake from west africa.",
     names: ["ball python", "royal python"],

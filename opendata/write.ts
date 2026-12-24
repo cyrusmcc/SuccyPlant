@@ -1,12 +1,11 @@
 // DESIGN.md §13: imported layers fill gaps and never overwrite what keepers or the seed wrote.
-import { and, eq, max } from "drizzle-orm";
-import { rebuildLinks } from "~/catalogue/links.server";
+import { and, count, eq, max } from "drizzle-orm";
 import { realmPageSlugs } from "~/catalogue/paths";
 import { hobbyNames, type Photo, photos, taxa, variants } from "~/catalogue/schema";
 import type { Db } from "~/db/client.server";
 import type { RealmSlug } from "~/realms/schema";
 import type { ImportedGenus, ImportedSpecies } from "./gather";
-import { PHOTOS_PER_PAGE } from "./photos";
+import { FEW, PHOTOS_PER_PAGE } from "./photos";
 import type { ImportedVariant } from "./variant-photos";
 import { WIKIPEDIA_SOURCE } from "./wikimedia";
 
@@ -96,7 +95,6 @@ export async function writeImport(db: Db, realm: RealmSlug, genera: readonly Imp
       for (const s of genus.species) counts[await writeSpecies(tx, realm, parentId, s)] += 1;
     }
   });
-  await rebuildLinks(db);
   return counts;
 }
 
@@ -115,4 +113,28 @@ export async function writeVariantPhotos(db: Db, realm: RealmSlug, gathered: rea
     }
     return added;
   });
+}
+
+/** Every species in the realm with how many photos it has. */
+async function photoCounts(db: Db, realm: RealmSlug) {
+  return db
+    .select({ id: taxa.id, name: taxa.scientificName, gbifKey: taxa.gbifKey, photos: count(photos.id) })
+    .from(taxa)
+    .leftJoin(photos, eq(photos.taxonId, taxa.id))
+    .where(and(eq(taxa.realm, realm), eq(taxa.rank, "species")))
+    .groupBy(taxa.id);
+}
+
+/** Species an earlier import finished with, so running again only does what is left. */
+export async function finishedSpecies(db: Db, realm: RealmSlug): Promise<Set<string>> {
+  return new Set((await photoCounts(db, realm)).filter((s) => s.gbifKey !== null && s.photos >= FEW).map((s) => s.name));
+}
+
+/** Species that still look bare, for a second look by name alone. */
+export async function bareSpecies(db: Db, realm: RealmSlug): Promise<{ id: number; name: string }[]> {
+  return (await photoCounts(db, realm)).filter((s) => s.photos < FEW);
+}
+
+export async function writePhotos(db: Db, taxonId: number, found: readonly Photo[]): Promise<number> {
+  return db.transaction((tx) => addPhotos(tx, { taxonId }, found));
 }

@@ -55,18 +55,25 @@ will rebuild it the same way until that is measurably too slow.
 A hobby genus can hold hundreds of species that only taxonomists know (Ficus has over 800). Having
 an article is a plain, checkable sign that people keep or talk about a species, and it is also
 where the intro comes from, so a kept species never arrives without one. The list of genera in
-`opendata/groups.ts` is the other half of the filter.
+`app/realms/sections.ts` is the other half of the filter.
 
 ### Photos are linked from their source, not copied
-Each imported photo is shown from Commons' or iNaturalist's own copy with its author, licence and a link back,
+Each imported photo is shown from the source's own copy with its author, licence and a link back,
 which is what the licences ask. Copying files in would mean storage and keeping credits in step
 with their sources, for no gain until keepers upload photos of their own.
 
-### Only photos under a licence that asks for credit and nothing more
-Public domain, CC0, CC BY and CC BY-SA. iNaturalist's default is CC BY-NC, so most of its photos are
-left out: whether a site is commercial is an argument, and succy may want to earn its keep one day.
-The shrimp game's reference pictures are left out too, since they belong to the breeders and
-photographers named on them.
+### Open licences first, non-commercial ones only to fill a bare page
+Public domain, CC0, CC BY and CC BY-SA photos can stay whatever succy becomes, so they come first.
+iNaturalist's default is CC BY-NC, and with open licences alone two pages in five had no photo, so a
+page with fewer than three open photos may use them while succy is free and carries no ads. The
+licence is stored with each photo, so `delete from photos where licence like '%-nc%'` undoes it.
+Photos that forbid changes are left out, since cards crop them, and so is anything with no licence:
+a search engine or a shop finding a picture isn't permission. The shrimp game's reference pictures
+belong to the breeders and photographers named on them, so they are out too.
+
+### Openverse is asked at most 180 times a run
+Without an account it allows about two hundred requests a day. It is only asked about pages every
+other source left bare, and a run that uses up its share carries on without it.
 
 ## Testing
 

@@ -10,7 +10,9 @@ const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
  * than one page, are matched but left plain, so no shorter name inside them gets linked instead.
  */
 export function linkify(text: string, terms: readonly Term[], self?: string): Segment[] {
-  const usable = terms.filter((t) => t.phrase.trim().length > 1);
+  // A realm has thousands of names and a text mentions a few, so only those go into the pattern.
+  const lower = text.toLowerCase();
+  const usable = terms.filter((t) => t.phrase.trim().length > 1 && lower.includes(t.phrase.toLowerCase()));
   if (usable.length === 0 || text === "") return [{ text }];
   const targets = new Map<string, Set<string>>();
   for (const t of usable) {
