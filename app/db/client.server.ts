@@ -9,7 +9,8 @@ import * as lists from "~/lists/schema";
 export const schema = { ...catalogue, ...genes, ...lists, ...auth };
 
 export function createDb(connectionString: string) {
-  const pool = new pg.Pool({ connectionString });
+  // An idle connection would hold a stopping server open for ten seconds, refusing every visit still sent to it.
+  const pool = new pg.Pool({ connectionString, allowExitOnIdle: true });
   return { db: drizzle(pool, { schema }), pool };
 }
 
