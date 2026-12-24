@@ -63,5 +63,11 @@ test("a keeper favourites pages from two realms, lists them and shares the list"
   await stranger.goto("/plants/ficus");
   await expect(stranger.getByText(/\d+ keepers? ha(s|ve) this as a favourite/)).toBeVisible();
   await expect(stranger.getByRole("link", { name })).toBeVisible();
+
+  await page.getByRole("button", { name: `make ${name} private` }).click();
+  await expect(page.getByRole("button", { name: `share ${name}` })).toBeVisible();
+  await stranger.reload();
+  await expect(stranger.getByRole("heading", { level: 1 })).toHaveText("ficus");
+  await expect(stranger.getByRole("link", { name })).toHaveCount(0);
   await stranger.close();
 });
