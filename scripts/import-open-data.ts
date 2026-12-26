@@ -2,9 +2,8 @@
 import { rebuildLinks } from "~/catalogue/links.server";
 import { createDb } from "~/db/client.server";
 import { requireEnv } from "~/env.server";
-import { isRealmSlug, realms } from "~/realms/realms";
 import type { RealmSlug } from "~/realms/schema";
-import { generaOf } from "~/realms/sections";
+import { type Chosen, chosenFrom } from "../opendata/chosen";
 import { eachPassingOver } from "../opendata/each";
 import { politeFetch } from "../opendata/fetch";
 import { gatherGenus, gatherPhotos } from "../opendata/gather";
@@ -14,10 +13,7 @@ import { gatherVariants, variantFiles } from "../opendata/variant-photos";
 import { bareSpecies, finishedSpecies, writeImport, writePhotos, writeVariantPhotos } from "../opendata/write";
 
 const dryRun = process.argv.includes("--dry-run");
-const asked = process.argv.slice(2).filter((a) => !a.startsWith("--"));
-const unknown = asked.filter((a) => !isRealmSlug(a));
-if (unknown.length > 0) throw new Error(`not a realm: ${unknown.join(", ")}`);
-const chosen = (asked.length > 0 ? asked : realms.map((r) => r.slug)).filter(isRealmSlug);
+const chosen = chosenFrom(process.argv.slice(2).filter((a) => !a.startsWith("--")));
 
 const get = politeFetch();
 const find = photoFinder(get);
@@ -25,11 +21,11 @@ const failed: string[] = [];
 const { db, pool } = createDb(requireEnv("DATABASE_URL"));
 
 /** One genus at a time, each saved before the next is read, so a run that stops keeps what it did. */
-async function importGenera(realm: RealmSlug): Promise<Set<string>> {
+async function importGenera({ realm, genera }: Chosen): Promise<Set<string>> {
   const done = await finishedSpecies(db, realm);
   const seen = new Set(done);
   if (done.size > 0) console.log(`${realm}: ${done.size} species already have their photos, left alone`);
-  const missed = await eachPassingOver(generaOf(realm), async (name) => {
+  const missed = await eachPassingOver(genera, async (name) => {
     const genus = await gatherGenus(get, name, groupHints[realm], { limit: SPECIES_PER_GROUP, find, done });
     if (!genus) {
       console.log(`${realm}: gbif has no genus ${name}, skipped`);
@@ -63,14 +59,17 @@ async function fillBare(realm: RealmSlug, seen: ReadonlySet<string>): Promise<vo
 }
 
 try {
-  for (const realm of chosen) {
-    await fillBare(realm, await importGenera(realm));
+  for (const choice of chosen) {
+    const { realm } = choice;
+    const seen = await importGenera(choice);
+    if (!choice.whole) continue;
+    await fillBare(realm, seen);
     const lines = await gatherVariants(get, variantFiles[realm]);
     console.log(`${realm}: ${lines.reduce((n, l) => n + l.photos.length, 0)} photos of lines and morphs`);
     if (!dryRun) console.log(`${realm}: ${await writeVariantPhotos(db, realm, lines)} line and morph photos added`);
   }
   if (failed.length > 0) {
-    console.error(`passed over ${failed.length}, run again to retry them: ${failed.join(", ")}`);
+    console.error(`passed over ${failed.length}, run again for realm/genus to retry them: ${failed.join(", ")}`);
     process.exitCode = 1;
   }
 } finally {
