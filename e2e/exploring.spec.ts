@@ -25,7 +25,10 @@ test("a to z lists everything in the realm by letter", async ({ page }) => {
   await page.goto("/reptiles");
   await page.getByRole("link", { name: "everything, a to z" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("everything in reptiles, a to z");
-  await expect(page.getByRole("region", { name: "p" })).toContainText("piebald");
+  await page.getByRole("navigation", { name: "letters" }).getByRole("link", { name: "p", exact: true }).click();
+  await expect(page).toHaveURL("/reptiles/a-to-z/p");
+  await expect(page.getByRole("region", { name: "p", exact: true })).toContainText("piebald");
+  expect((await page.goto("/reptiles/a-to-z/nope"))?.status()).toBe(404);
   await page.goto("/what-links-here?to=/reptiles/nothing-here");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("nothing lives here");
 });

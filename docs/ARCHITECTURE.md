@@ -38,7 +38,7 @@ from the loader's data. `/healthz` answers `ok` for the deploy's health check.
 
 Every realm page sits under `app/routes/realm/layout.tsx`, which turns an unknown realm into a 404
 and sets `data-realm` so the accent follows. Under it: the realm home, `care/:group`, `tankmates`,
-`a-to-z`, `newest`, `random`, `genes`, `:species`, `:species/:variant` and `:species/genes/:gene`. `:species` is any taxon, so a genus page and
+`a-to-z/:letter?`, `newest`, `random`, `genes`, `:species`, `:species/:variant` and `:species/genes/:gene`. `:species` is any taxon, so a genus page and
 a species page are the same route (`taxon.tsx`), which lists the taxa under it. Static segments win
 over `:species`, so no taxon slug may be one of `realmPageSlugs` in `paths.ts` (seed validation refuses it), and no realm slug
 may be the first part of another route in `app/routes.ts`.
