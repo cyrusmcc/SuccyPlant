@@ -38,12 +38,13 @@ async function entries(db: Db, realm: RealmSlug): Promise<IndexEntry[]> {
   ];
 }
 
+/** Names that start with anything but a letter are together under "other". */
 export async function aToZ(db: Db, realm: RealmSlug): Promise<{ letter: string; entries: IndexEntry[] }[]> {
   const sorted = (await entries(db, realm)).sort((a, b) => a.name.localeCompare(b.name));
   const byLetter = new Map<string, IndexEntry[]>();
   for (const e of sorted) {
     const first = e.name.charAt(0).toLowerCase();
-    const letter = /[a-z]/.test(first) ? first : "#";
+    const letter = /[a-z]/.test(first) ? first : "other";
     byLetter.set(letter, [...(byLetter.get(letter) ?? []), e]);
   }
   return [...byLetter.entries()].map(([letter, list]) => ({ letter, entries: list }));

@@ -25,7 +25,7 @@ export default [
     index("routes/realm/home.tsx"),
     route("care/:group", "routes/realm/care-group.tsx"),
     route("tankmates", "routes/realm/tankmates.tsx"),
-    route("a-to-z", "routes/realm/a-to-z.tsx"),
+    route("a-to-z/:letter?", "routes/realm/a-to-z.tsx"),
     route("newest", "routes/realm/newest.tsx"),
     route("random", "routes/realm/random.ts"),
     route("genes", "routes/realm/genes.tsx"),

@@ -37,6 +37,12 @@ count. Counts are in memory, which is right for one server.
 One plain POST, so no client library. Without `RESEND_API_KEY` and `MAIL_FROM` the site runs and does
 not offer resets, so nothing blocks on having a mail account.
 
+### The database pool lets the process exit when idle
+On a deploy the old container gets SIGTERM and stops accepting visits at once, but the pool's idle
+connections kept it running for ten more seconds, and visits still sent to it failed. With
+`allowExitOnIdle` it finishes the requests it has and is gone. Closing the pool on the signal instead
+would cut off a request between two queries.
+
 ### Realms at paths, not subdomains
 One cookie and one deploy, and a keeper moving between realms stays signed in without cross-domain
 session work.
